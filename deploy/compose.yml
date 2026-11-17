@@ -1,0 +1,25 @@
+name: volsu-vitrina
+
+services:
+  web:
+    image: volsu-vitrina:${VITRINA_REVISION:?Set VITRINA_REVISION}
+    restart: unless-stopped
+    init: true
+    mem_limit: 384m
+    cpus: 0.5
+    pids_limit: 128
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks:
+      proxy:
+        aliases: [volsu-vitrina]
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  proxy:
+    external: true
+    name: firefly_default

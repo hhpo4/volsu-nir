@@ -1,0 +1,10 @@
+:root {
+  --color-page: #f5f6f7;
+  --color-surface: #ffffff;
+  --color-text: #202a32;
+  --color-muted: #52616d;
+  --color-action: #003c6b;
+  --color-border: #d4dce2;
+  --radius-card: 1rem;
+  --content-width: 68rem;
+}
