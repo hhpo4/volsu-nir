@@ -1,0 +1,108 @@
+name: Vitrina
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Lint, types and production image
+        run: docker build --build-arg SOURCE_REVISION="$GITHUB_SHA" -t "volsu-vitrina:$GITHUB_SHA" .
+      - name: Check production routes and assets
+        run: |
+          set -euo pipefail
+          docker run -d --name vitrina-check --memory=384m --cpus=0.5 --pids-limit=128 \
+            --cap-drop=ALL --security-opt=no-new-privileges \
+            -p 127.0.0.1:5195:3000 "volsu-vitrina:$GITHUB_SHA"
+          for attempt in {1..30}; do
+            state=$(docker inspect vitrina-check --format '{{.State.Health.Status}}')
+            [ "$state" != healthy ] || break
+            sleep 2
+          done
+          test "$state" = healthy
+          VITRINA_URL=http://127.0.0.1:5195 SOURCE_REVISION="$GITHUB_SHA" node scripts/smoke.mjs
+          VITRINA_REVISION="$GITHUB_SHA" docker compose -f deploy/compose.yml config -q
+          bash -n deploy/release.sh
+      - name: Container logs
+        if: failure()
+        run: docker logs vitrina-check
+      - name: Stop check container
+        if: always()
+        run: docker rm -f vitrina-check
+      - name: Pack checked image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          mkdir delivery
+          docker save "volsu-vitrina:$GITHUB_SHA" | gzip > delivery/image.tar.gz
+          (cd delivery && sha256sum image.tar.gz > image.tar.gz.sha256)
+          cp deploy/compose.yml deploy/release.sh scripts/smoke.mjs delivery/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: vitrina-${{ github.sha }}
+          path: delivery/
+          retention-days: 7
+          compression-level: 0
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.VITRINA_DEPLOY_ENABLED == 'true'
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency:
+      group: vitrina-production
+      cancel-in-progress: false
+    env:
+      VITRINA_HOST: ${{ vars.VITRINA_HOST }}
+      VITRINA_USER: ${{ vars.VITRINA_USER }}
+      VITRINA_URL: ${{ vars.VITRINA_URL }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: vitrina-${{ github.sha }}
+          path: delivery
+      - name: Deliver current main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VITRINA_SSH_KEY: ${{ secrets.VITRINA_SSH_KEY }}
+          VITRINA_KNOWN_HOSTS: ${{ secrets.VITRINA_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [ "$current" != "$GITHUB_SHA" ]; then
+            echo 'A newer main exists; deployment skipped.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          : "${VITRINA_HOST:?Set VITRINA_HOST}"
+          : "${VITRINA_USER:?Set VITRINA_USER}"
+          : "${VITRINA_URL:?Set VITRINA_URL}"
+          : "${VITRINA_SSH_KEY:?Set VITRINA_SSH_KEY}"
+          : "${VITRINA_KNOWN_HOSTS:?Set VITRINA_KNOWN_HOSTS}"
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$VITRINA_SSH_KEY" > "$HOME/.ssh/vitrina_key"
+          printf '%s\n' "$VITRINA_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/vitrina_key" "$HOME/.ssh/known_hosts"
+          remote="$VITRINA_USER@$VITRINA_HOST"
+          release="/opt/volsu-vitrina/releases/$GITHUB_SHA"
+          ssh_args=(-i "$HOME/.ssh/vitrina_key" -o BatchMode=yes -o StrictHostKeyChecking=yes)
+          ssh "${ssh_args[@]}" "$remote" "mkdir -p '$release'"
+          scp "${ssh_args[@]}" delivery/* "$remote:$release/"
+          printf -v public_url '%q' "$VITRINA_URL"
+          ssh "${ssh_args[@]}" "$remote" "cd '$release' && VITRINA_URL=$public_url bash release.sh '$GITHUB_SHA'" < /dev/null
+          deployed=$(ssh "${ssh_args[@]}" -n "$remote" 'cat /opt/volsu-vitrina/.deployed-revision')
+          test "$deployed" = "$GITHUB_SHA"
+          echo "Deployed and checked: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove runner key
+        if: always()
+        run: rm -f "$HOME/.ssh/vitrina_key"

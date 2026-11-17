@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "program-engineering",
+    "name": "Программная инженерия",
+    "profile": "Разработка программного обеспечения",
+    "degree": "Бакалавриат",
+    "studyForm": "Очная",
+    "duration": "4 года",
+    "source": {
+      "url": "https://postupi.volsu.ru/program-engineering",
+      "checkedAt": "2026-11-17"
+    }
+  }
+]
