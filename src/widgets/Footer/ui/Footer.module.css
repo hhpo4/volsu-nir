@@ -1,5 +1,108 @@
 .footer {
-  color: var(--color-muted);
-  margin-block: 4rem 2rem;
-  font-size: 0.875rem;
+  --muted: color-mix(in oklab, var(--color-on-action) 72%, var(--color-brand));
+  margin-top: 8px;
+  background: var(--color-brand);
+  color: var(--color-on-action);
+  line-height: normal;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 0.8fr;
+  gap: 28px;
+  padding-block: 40px 28px;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 54px;
+  filter: brightness(0) invert(1);
+}
+
+.description {
+  max-width: 260px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.label {
+  margin: 4px 0 12px;
+  color: var(--muted);
+  font: var(--font-strong-caption);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.columns a,
+.address {
+  display: block;
+  padding-block: 4px;
+  color: var(--color-on-action);
+  font-size: var(--text-supporting);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.columns a:hover {
+  color: var(--color-blue-light);
+}
+
+.columns a:focus-visible {
+  outline-color: var(--color-blue-light);
+}
+
+.copyright {
+  padding-block: 16px 22px;
+  border-top: 1px solid color-mix(in oklab, var(--color-on-action) 20%, var(--color-brand));
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+
+@media (max-width: 980px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding-block: 12px;
+  }
+
+  .identity .logo {
+    height: auto;
+    width: min(100%, 150px);
+  }
+
+  .description,
+  .address,
+  .admissions,
+  .volsu,
+  .contacts .label {
+    display: none;
+  }
+
+  .contacts {
+    text-align: right;
+  }
+
+  .contacts a {
+    display: flex;
+    min-height: 36px;
+    align-items: center;
+    justify-content: flex-end;
+    padding-block: 4px;
+    font-size: var(--text-small);
+  }
+
+  .copyright {
+    padding-block: 10px 12px;
+    line-height: 1.4;
+  }
 }

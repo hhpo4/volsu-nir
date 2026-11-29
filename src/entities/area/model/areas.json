@@ -1,0 +1,61 @@
+[
+  {
+    "slug": "programming",
+    "name": "Программисты",
+    "image": "itclass.jpg",
+    "page": {
+      "description": "Разработка, данные, информационные системы. Везде нужны русский язык и профильная математика, третий предмет — физика или информатика.",
+      "imageAlt": "Студенты на занятии в компьютерном классе"
+    },
+    "directionCount": 6,
+    "institutes": [
+      "ИМИТ"
+    ]
+  },
+  {
+    "slug": "engineering",
+    "name": "Инженеры",
+    "image": "area-eng.jpg",
+    "directionCount": 13,
+    "institutes": [
+      "ФТИ"
+    ]
+  },
+  {
+    "slug": "engineering-economics",
+    "name": "Инженеры-экономисты",
+    "image": "area-engecon.jpg",
+    "directionCount": 5,
+    "institutes": [
+      "ИЭУ"
+    ]
+  },
+  {
+    "slug": "natural-sciences",
+    "name": "Естественнонаучные",
+    "image": "area-nature.jpg",
+    "directionCount": 5,
+    "institutes": [
+      "ИЕН"
+    ]
+  },
+  {
+    "slug": "social-sciences-humanities",
+    "name": "Социогуманитарные",
+    "image": "area-socio.jpg",
+    "directionCount": 20,
+    "institutes": [
+      "ИФМКК",
+      "ИИМОСТ"
+    ]
+  },
+  {
+    "slug": "law",
+    "name": "Юристы",
+    "image": "area-law.jpg",
+    "directionCount": 2,
+    "institutes": [
+      "Право"
+    ]
+  }
+]

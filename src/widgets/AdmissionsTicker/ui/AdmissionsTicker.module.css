@@ -1,0 +1,45 @@
+.ticker {
+  position: relative;
+  z-index: 3;
+  padding-block: 11px;
+  overflow: hidden;
+  background: var(--color-brand);
+  color: var(--color-on-action);
+  font: var(--font-ticker);
+  white-space: nowrap;
+}
+
+.track {
+  display: inline-block;
+  animation: ticker 46s linear infinite;
+}
+
+.item {
+  margin-inline: 20px;
+}
+
+.item b {
+  color: var(--color-blue-light);
+}
+
+.track i {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  background: var(--color-blue-light);
+  clip-path: polygon(0 9%, 100% 0, 84% 100%);
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .ticker {
+    display: none;
+  }
+}

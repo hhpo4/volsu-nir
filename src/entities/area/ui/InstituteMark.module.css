@@ -1,0 +1,16 @@
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-bold);
+  color: var(--color-muted);
+  letter-spacing: 0.02em;
+}
+
+.mark i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+}

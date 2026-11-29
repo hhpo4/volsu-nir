@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Direction } from "@/entities/direction";
-import { ROUTES } from "@/shared/config";
+import { ANCHORS, ROUTES } from "@/shared/config";
 import styles from "./DirectionPage.module.css";
 
 type Props = { direction: Direction };
@@ -9,7 +9,7 @@ export function DirectionPage({ direction }: Props) {
   return (
     <>
       <nav className={styles.back} aria-label="Возврат">
-        <Link href={ROUTES.directions}>← Все направления</Link>
+        <Link href={`${ROUTES.home}${ANCHORS.areas}`}>← Все направления</Link>
       </nav>
       <section aria-labelledby="direction-title">
         <h1 id="direction-title">{direction.name}</h1>

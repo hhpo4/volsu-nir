@@ -1,0 +1,24 @@
+.body {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+}
+
+.main {
+  min-width: 0;
+  flex: 1;
+}
+
+.skipLink {
+  position: fixed;
+  z-index: 30;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 1.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--color-surface);
+  transform: translateY(calc(-100% - 0.5rem));
+}
+
+.skipLink:focus {
+  transform: translateY(0);
+}

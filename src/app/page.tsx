@@ -1,6 +1,5 @@
-import { getDirections } from "@/entities/direction";
-import { DirectionsPage } from "@/pages/DirectionsPage";
+import { HomePage } from "@/pages/HomePage";
 
 export default function Page() {
-  return <DirectionsPage directions={getDirections()} />;
+  return <HomePage />;
 }

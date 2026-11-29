@@ -1,10 +1,172 @@
 :root {
-  --color-page: #f5f6f7;
-  --color-surface: #ffffff;
-  --color-text: #202a32;
-  --color-muted: #52616d;
-  --color-action: #003c6b;
-  --color-border: #d4dce2;
+  /* Белый и глубокий синий для поверхностей, текста и затемнения фото. */
+  --color-white: #ffffff;
+  --color-deep-blue: #0a1f38;
+  --color-overlay-ink: #0a1428;
+
+  /* Светлые поверхности для контента, синий для действия и активной панели. */
+  --color-brand: #0d4272;
+  --color-action: var(--color-brand);
+  --color-on-action: var(--color-white);
+  --color-on-brand-muted: color-mix(in oklab, var(--color-on-action) 72%, var(--color-brand));
+  --color-on-image: var(--color-white);
+  --color-page: #f5f6f6;
+  --color-surface: var(--color-white);
+  --color-surface-blue: #dce6ef;
+  --color-blue-light: #c1d4e5;
+
+  /* Текст и границы */
+  --color-text: color-mix(in oklab, var(--color-brand) 62%, #000);
+  --color-muted: color-mix(in oklab, var(--color-text) 74%, var(--color-surface));
+  --color-meta: color-mix(in oklab, var(--color-text) 65%, var(--color-surface));
+  --color-border: color-mix(in oklab, var(--color-text) 13%, var(--color-surface));
+
+  /* Маркер заголовка */
+  --color-heading-accent: #ddbddb;
+  --color-on-heading-accent: #49225f;
+
+  /* Состояния калькулятора */
+  --color-score-enough-text: #237544;
+  --color-score-enough-background: rgb(35 117 68 / 9%);
+  --color-score-borderline-text: #825c0b;
+  --color-score-borderline-background: #fbedcc;
+  --color-score-low-text: #9f3930;
+  --color-score-low-background: #f9e6e3;
+  --color-input-error-on-blue: #ffb4ab;
+  --color-input-warning-on-blue: #ffe1a6;
+  --color-input-focus: #a4c8e8;
+  --color-focus-on-blue: #7cabd3;
+  --color-toggle-track: #a3b6c7;
+  --color-brand-highlight: #174f7f;
+
+  /* Golos Text — чтение и управление. Unbounded — заголовки. */
+  --font-body: var(--font-golos, system-ui), system-ui, sans-serif;
+  --font-display: var(--font-unbounded, system-ui), var(--font-body);
+
+  /* Крупность по роли. Адаптивные значения заголовков задаются здесь. */
+  --text-page-title: clamp(2.375rem, 4vw, 3.5rem);
+  --text-section-title: clamp(2.125rem, 4.2vw, 3.5rem);
+  --text-section-title-compact: clamp(1.875rem, 4vw, 3rem);
+  --text-section-title-feature: clamp(2.375rem, 4.4vw, 3.75rem);
+  --text-card-title: 1.375rem;
+  --text-panel-title: 1.25rem;
+  --text-dialog-title: clamp(1.0125rem, 4.5vw, 1.25rem);
+  --text-summary-title: clamp(1.0625rem, 4.5vw, 1.25rem);
+  --text-lead: 1.1875rem;
+  --text-body: 1rem;
+  --text-control: 0.9375rem;
+  --text-supporting: 0.875rem;
+  --text-small: 0.8125rem;
+  --text-caption: 0.75rem;
+
+  --text-default-heading: clamp(2rem, 5vw, 3.5rem);
+  --text-size-10: 0.625rem;
+  --text-size-11: 0.6875rem;
+  --text-size-17: 1.0625rem;
+  --text-size-18: 1.125rem;
+  --text-size-19: 1.1875rem;
+  --text-size-22: 1.375rem;
+  --text-size-24: 1.5rem;
+  --text-size-26: 1.625rem;
+
+  /* Начертания и полные стили для повторного использования. */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-heading-compact: 650;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+
+  --font-button: var(--weight-bold) var(--text-control) var(--font-body);
+  --font-calculator-heading: var(--weight-heavy) var(--text-size-22)/1.2 var(--font-display);
+  --font-card-heading: var(--weight-heavy) var(--text-card-title)/1.1 var(--font-display);
+  --font-compact-control: var(--weight-semibold) var(--text-supporting) var(--font-body);
+  --font-compact-copy: var(--weight-regular) var(--text-supporting)/1.35 var(--font-body);
+  --font-compact-photo-heading: var(--weight-bold) var(--text-control)/1.2 var(--font-body);
+  --font-compact-select: var(--weight-medium) var(--text-supporting)/1.3 var(--font-body);
+  --font-control-icon: var(--weight-bold) var(--text-panel-title) var(--font-body);
+  --font-control-value: var(--weight-medium) var(--text-supporting) var(--font-body);
+  --font-dismiss-icon: var(--weight-regular) var(--text-size-26)/1 var(--font-body);
+  --font-eyebrow: var(--weight-bold) var(--text-small)/1 var(--font-body);
+  --font-feature-heading: var(--weight-heavy) var(--text-section-title-feature)/0.98 var(--font-display);
+  --font-hint: var(--weight-medium) var(--text-supporting)/1.4 var(--font-body);
+  --font-info-copy: var(--weight-regular) var(--text-supporting)/1.5 var(--font-body);
+  --font-info-icon: var(--weight-heavy) var(--text-size-18)/1 var(--font-body);
+  --font-page-heading: var(--weight-heavy) var(--text-page-title)/1.05 var(--font-display);
+  --font-panel-heading: var(--weight-heavy) var(--text-panel-title) var(--font-display);
+  --font-photo-heading: var(--weight-heavy) var(--text-panel-title)/1.1 var(--font-display);
+  --font-score-input: var(--weight-medium) var(--text-size-18)/1.375rem var(--font-body);
+  --font-section-heading: var(--weight-heavy) var(--text-section-title)/1 var(--font-display);
+  --font-select-option: var(--weight-regular) var(--text-supporting)/1.3 var(--font-body);
+  --font-short-label: var(--weight-bold) var(--text-caption)/1 var(--font-body);
+  --font-small-control: var(--weight-semibold) var(--text-small) var(--font-body);
+  --font-strong-caption: var(--weight-bold) var(--text-caption) var(--font-body);
+  --font-subject: var(--weight-medium) var(--text-control)/1.25 var(--font-body);
+  --font-summary-heading: var(--weight-heavy) var(--text-summary-title)/1.2 var(--font-display);
+  --font-supporting-copy: var(--weight-regular) var(--text-supporting)/1.4 var(--font-body);
+  --font-tab: var(--weight-bold) var(--text-supporting)/1.25 var(--font-body);
+  --font-ticker: var(--weight-bold) var(--text-supporting) var(--font-display);
+
+  /* Тени по типу поверхности. */
+  --shadow-info-popover: 0 14px 40px rgb(10 20 40 / 25%);
+  --shadow-navigation: 0 1rem 2rem rgb(10 30 60 / 8%);
+  --shadow-dialog: 0 30px 80px rgba(0, 0, 0, 0.35);
+  --shadow-floating-control: 0 4px 14px rgba(0, 0, 0, 0.25);
+  --shadow-floating-control-compact: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --shadow-score-hint: 0 3px 12px rgba(5, 35, 62, 0.16);
+  --shadow-select-popover: 0 6px 16px rgba(0, 20, 40, 0.2);
+  --shadow-summary-card: 0 6px 14px rgb(10 31 56 / 12%);
+  --shadow-calculator-panel: 0 5px 16px rgb(10 31 56 / 16%);
+
+  /* Градиенты фотографий, панелей, маркера и маски первого экрана. */
+  --gradient-calculator-panel: linear-gradient(150deg, var(--color-brand-highlight), var(--color-brand) 52%);
+  --gradient-heading-marker: linear-gradient( transparent 56%, var(--color-heading-accent) 56% 90%, transparent 90% );
+  --gradient-hero-copy-overlay: linear-gradient(90deg, color-mix(in srgb, var(--color-surface) 84%, transparent), color-mix(in srgb, var(--color-surface) 72%, transparent) 38%, color-mix(in srgb, var(--color-surface) 10%, transparent));
+  --gradient-hero-copy-overlay-mobile: linear-gradient(180deg, color-mix(in srgb, var(--color-deep-blue) 84%, transparent), color-mix(in srgb, var(--color-deep-blue) 70%, transparent) 44%, transparent 69%);
+  --gradient-hero-overlay-fade: linear-gradient(#000 60%, transparent 86%);
+  --gradient-hero-photo-fade: linear-gradient(180deg, #000 0%, #000 30%, rgb(0 0 0 / 70%) 48%, rgb(0 0 0 / 30%) 63%, rgb(0 0 0 / 8%) 75%, transparent 86%);
+  --gradient-hero-photo-fade-medium: linear-gradient(180deg, #000 0, #000 140px, rgb(0 0 0 / 65%) 240px, rgb(0 0 0 / 18%) 340px, transparent 430px);
+  --gradient-hero-photo-fade-mobile: linear-gradient(#000 calc(100% - 24px), transparent);
+  --gradient-tour-photo-overlay: linear-gradient( 180deg, transparent 45%, color-mix(in oklab, var(--color-brand) 88%, #000) 100% );
+  --gradient-tour-photo-overlay-medium: linear-gradient( 180deg, transparent 25%, color-mix(in srgb, var(--color-deep-blue) 96%, transparent) 100% );
+  --gradient-tour-photo-overlay-mobile: linear-gradient(180deg, transparent 12%, color-mix(in srgb, var(--color-deep-blue) 90%, transparent) 100%);
+
   --radius-card: 1rem;
-  --content-width: 68rem;
+  --content-width: 77.5rem;
+  --content-gutter: 1.5rem;
+  --header-height: 5.25rem;
+}
+
+@media (max-width: 980px) {
+  :root {
+    --header-height: 4rem;
+    --text-page-title: clamp(1.6875rem, 3.45vw, 2rem);
+    --text-section-title: 1.875rem;
+    --text-section-title-compact: clamp(1.75rem, 3.35vw, 2rem);
+    --text-section-title-feature: 2.125rem;
+    --text-card-title: clamp(1.125rem, 2.25vw, 1.375rem);
+    --text-lead: 1.0625rem;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --text-card-title: 1.125rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --mobile-section-space: 28px;
+    --text-page-title: clamp(1.375rem, 5.75vw, 1.8125rem);
+    --text-section-title: clamp(1.5rem, 6vw, 1.875rem);
+    --text-section-title-compact: clamp(1.375rem, 5.6vw, 1.6875rem);
+    --text-section-title-feature: clamp(1.5rem, 6.4vw, 1.875rem);
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --text-card-title: clamp(0.855rem, 3.8vw, 0.9375rem);
+  }
 }

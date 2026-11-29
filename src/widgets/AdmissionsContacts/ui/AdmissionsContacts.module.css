@@ -1,0 +1,196 @@
+.section {
+  padding-block: 52px;
+  line-height: normal;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 2.25rem;
+  padding: 48px;
+  border-radius: 2rem;
+  background: var(--color-brand);
+  color: var(--color-on-action);
+}
+
+.title {
+  margin: 0;
+  font: var(--font-feature-heading);
+  letter-spacing: -0.03em;
+}
+
+.description {
+  max-width: 360px;
+  margin: 16px 0 0;
+  color: var(--color-on-brand-muted);
+  font-size: var(--text-size-17);
+}
+
+.channels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.channel {
+  display: flex;
+  min-height: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 1.125rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.channel:hover strong {
+  text-decoration: underline;
+}
+
+.channel:focus-visible {
+  outline-color: var(--color-surface);
+  border-radius: 1.125rem;
+}
+
+.spacedRows .channel:focus-visible {
+  background: var(--color-surface-blue);
+  outline-color: var(--color-action);
+  outline-offset: -3px;
+}
+
+.spacedRows .channel:hover strong {
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spacedRows .channel:hover {
+    background: var(--color-surface-blue);
+  }
+}
+
+.icon {
+  display: grid;
+  flex: 0 0 2.375rem;
+  height: 2.375rem;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in oklab, currentColor 12%, transparent);
+}
+
+.glyph {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: currentColor;
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+}
+
+.channels strong,
+.channels small {
+  display: block;
+}
+
+.channels strong { font-size: var(--text-control); }
+
+.channels small {
+  font-size: var(--text-caption);
+  opacity: 0.7;
+}
+
+@media (max-width: 980px) {
+  .section {
+    padding-block: 48px;
+  }
+
+  .panel,
+  .channels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel { padding: 28px; }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-block: var(--mobile-section-space);
+    background: var(--color-surface);
+  }
+
+  .panel {
+    gap: 16px;
+    padding: 18px 16px;
+    border-radius: 22px;
+  }
+
+  .title {
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .description {
+    margin-top: 8px;
+    font-size: var(--text-supporting);
+    line-height: 1.4;
+  }
+
+  .channels {
+    gap: 0;
+    border-radius: 14px;
+    background: var(--color-surface);
+  }
+
+  .channels li + li {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .channels.spacedRows {
+    gap: 4px;
+    background: transparent;
+  }
+
+  .spacedRows li + li {
+    border: 0;
+  }
+
+  .channel {
+    gap: 10px;
+    padding: 8px 10px;
+    min-height: 52px;
+    border-radius: 10px;
+    background: transparent;
+  }
+
+  .spacedRows .channel {
+    background: var(--color-surface);
+  }
+
+  .icon {
+    flex-basis: 32px;
+    height: 32px;
+  }
+
+  .glyph {
+    width: 18px;
+    height: 18px;
+  }
+
+  .channels strong {
+    font-size: var(--text-supporting);
+  }
+
+  .channels small {
+    margin-top: 2px;
+  }
+
+  .channel:focus-visible {
+    outline-color: var(--color-action);
+    outline-offset: -3px;
+  }
+}

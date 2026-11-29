@@ -1,0 +1,12 @@
+{
+  "university": {
+    "community": "ВолГУ ВКонтакте",
+    "communityUrl": "https://vk.com/official_volsu",
+    "description": "Приёмная комиссия поможет выбрать направление и ответит про экзамены."
+  },
+  "imit": {
+    "community": "Абитуриенты ИМИТ ВолГУ",
+    "communityUrl": "https://vk.com/fmit_abiturient",
+    "description": "Приёмная комиссия ответит про экзамены, документы и общежитие."
+  }
+}
