@@ -1,0 +1,499 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { achievementPoints, entryMinimum } from "@/entities/admissions";
+import { subjectNames } from "@/entities/admissions";
+import type {
+  AdmissionRules,
+  Subject,
+} from "@/entities/admissions";
+import {
+  setAdmissionScore,
+  useAdmissionState,
+} from "@/entities/admissions";
+import { ANCHORS, ROUTES } from "@/shared/config";
+import { ArrowRight } from "@/shared/ui/ArrowRight";
+import { Button, ButtonLink } from "@/shared/ui/Button";
+import { Achievements } from "./Achievements";
+import styles from "./Calculator.module.css";
+
+const subjects = Object.keys(subjectNames) as Subject[];
+const shortNames: Partial<Record<Subject, string>> = {
+  rus: "Русский",
+  lang: "Иностранный",
+  soc: "Общество",
+};
+const compactNames: Partial<Record<Subject, string>> = {
+  math: "Матем.",
+  inf: "Информ.",
+  bio: "Биол.",
+  soc: "Общ-во",
+  lit: "Литер.",
+  geo: "Геогр.",
+  lang: "Ин. язык",
+};
+const subjectHint = "Нажми на предмет и впиши балл.";
+const invalidMessage = "Впиши целое число от 0 до 100.";
+
+function alignSubjectNote(cell: HTMLElement) {
+  const note = cell.querySelector<HTMLElement>("span[id]");
+  if (!note) return;
+  note.style.setProperty("--note-shift", "0px");
+  if (!note.getClientRects().length) return;
+  const bounds = note.getBoundingClientRect();
+  const shift = Math.max(
+    16 - bounds.left,
+    Math.min(0, window.innerWidth - 16 - bounds.right),
+  );
+  note.style.setProperty("--note-shift", `${shift}px`);
+}
+
+type CalculatorProps = { rules: AdmissionRules; href?: string };
+
+export function AdmissionsCalculator({
+  rules,
+  href = `${ROUTES.navigator}${ANCHORS.results}`,
+  compactOnMobile = false,
+}: CalculatorProps & { compactOnMobile?: boolean }) {
+  if (!compactOnMobile) return <InlineCalculator rules={rules} href={href} />;
+
+  return (
+    <>
+      <div className={styles.desktopEditor}>
+        <InlineCalculator rules={rules} href={href} />
+      </div>
+      <MobileCalculator rules={rules} href={href} />
+    </>
+  );
+}
+
+function MobileCalculator({ rules, href }: { rules: AdmissionRules; href: string }) {
+  const state = useAdmissionState();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [editing, setEditing] = useState(false);
+  const titleId = useId();
+  const scoreEntries = subjects.filter(
+    (subject) => (state.scores[subject] ?? 0) >= entryMinimum(subject, rules),
+  );
+  const bonus = Math.min(achievementPoints(state, rules), rules.achievementsCap);
+
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 640px)");
+    const closeOnDesktop = () => {
+      if (!mobile.matches) dialog.current?.close();
+    };
+    mobile.addEventListener("change", closeOnDesktop);
+    return () => mobile.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  return (
+    <div className={styles.mobileEditor}>
+      <div className={styles.scoreSummary}>
+        <h3>Баллы ЕГЭ и достижения</h3>
+        <div className={styles.scoreSummaryStats}>
+          {scoreEntries.length === 0 ? (
+            <span>Баллы ЕГЭ пока не введены</span>
+          ) : (
+            scoreEntries.slice(0, 3).map((subject) => (
+              <span key={subject}>{shortNames[subject] ?? subjectNames[subject]} <b>{state.scores[subject]}</b></span>
+            ))
+          )}
+          {scoreEntries.length > 3 && <span>Ещё {scoreEntries.length - 3}</span>}
+          <span>Достижения <b>+{bonus}</b></span>
+        </div>
+        <div className={styles.scoreSummaryActions}>
+          <Button
+            ref={trigger}
+            aria-haspopup="dialog"
+            onClick={() => {
+              dialog.current?.showModal();
+              setEditing(true);
+            }}
+          >
+            {scoreEntries.length ? "Изменить баллы" : "Ввести баллы"}
+          </Button>
+          <ButtonLink variant="secondary" href={href}>Направления <ArrowRight /></ButtonLink>
+        </div>
+      </div>
+      <dialog
+        ref={dialog}
+        className={styles.editorDialog}
+        aria-labelledby={titleId}
+        onClose={() => {
+          setEditing(false);
+          trigger.current?.focus({ preventScroll: true });
+        }}
+      >
+        <div className={styles.editorBar}>
+          <h2 id={titleId}>Баллы ЕГЭ и достижения</h2>
+          <button type="button" aria-label="Закрыть" onClick={() => dialog.current?.close()}>
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        {editing && <InlineCalculator rules={rules} href={href} inDialog />}
+      </dialog>
+    </div>
+  );
+}
+
+function InlineCalculator({
+  rules,
+  href,
+  inDialog = false,
+}: {
+  rules: AdmissionRules;
+  href: string;
+  inDialog?: boolean;
+}) {
+  const state = useAdmissionState();
+  const [showAchievements, setShowAchievements] = useState(false);
+  const [changedStep, setChangedStep] = useState(false);
+  const [draft, setDraft] = useState<Partial<Record<Subject, string>>>({});
+  const [step, setStep] = useState<Subject>();
+  const panel = useRef<HTMLDivElement>(null);
+  const stack = useRef<HTMLDivElement>(null);
+  const forward = useRef<HTMLButtonElement>(null);
+  const back = useRef<HTMLButtonElement>(null);
+  const inputRefs = useRef<Partial<Record<Subject, HTMLInputElement | null>>>(
+    {},
+  );
+  const pressedSubject = useRef<{ subject: Subject; active: boolean } | null>(
+    null,
+  );
+  const id = useId();
+  const points = achievementPoints(state, rules);
+  const bonus = Math.min(points, rules.achievementsCap);
+  const valid = (value: string) => !value || /^\d{1,3}$/.test(value);
+  const enteredValue = (subject: Subject) =>
+    draft[subject] ?? String(state.scores[subject] ?? "");
+  const hasInvalid = Object.values(draft).some((value) => !valid(value ?? ""));
+  const warnings = subjects.filter((subject) => {
+    const value = enteredValue(subject);
+    return value !== "" && Number(value) < rules.minimums[subject];
+  });
+  const warning = step && warnings.includes(step) ? step : warnings[0];
+  const minimumNote = (subject: Subject, value: string) => {
+    const name = shortNames[subject] ?? subjectNames[subject];
+    const minimum = entryMinimum(subject, rules);
+    if (Number(value) < minimum) return `${name}: от ${minimum}. Балл не учтён.`;
+    if (subject === "rus") return `${name}: от ${rules.minimums[subject]}, для политологии — от ${minimum}.`;
+    return `${name}: от ${rules.minimums[subject]}, по отдельным направлениям — от ${minimum}.`;
+  };
+  const warningText = warning ? minimumNote(warning, enteredValue(warning)) : "";
+  const warningRejected = warning && Number(enteredValue(warning)) < entryMinimum(warning, rules);
+
+  const clearDraft = (subject: Subject) =>
+    setDraft((current) => {
+      const next = { ...current };
+      delete next[subject];
+      return next;
+    });
+  const switchStep = (next: boolean) => {
+    setChangedStep(true);
+    setShowAchievements(next);
+    if (inDialog) {
+      if (stack.current) stack.current.scrollTop = 0;
+      return;
+    }
+    window.requestAnimationFrame(() => {
+      const element = panel.current;
+      if (
+        element &&
+        element.getBoundingClientRect().top <
+          (document.querySelector("header")?.offsetHeight ?? 0) + 16
+      ) {
+        element.scrollIntoView({
+          block: "start",
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "instant"
+            : "smooth",
+        });
+      }
+      const control = (next ? back : forward).current;
+      const focusTarget = control?.getClientRects().length
+        ? control
+        : element?.querySelector<HTMLElement>(next ? "h4" : "h3");
+      focusTarget?.focus({ preventScroll: true });
+    });
+  };
+
+  return (
+    <div
+      className={`${styles.scope} ${inDialog ? styles.editorMode : ""}`}
+      data-calculator
+      data-editor-view={inDialog ? (showAchievements ? "achievements" : "scores") : undefined}
+    >
+      {inDialog && (
+        <div
+          className={styles.editorTabs}
+          role="tablist"
+          aria-label="Раздел калькулятора"
+          onKeyDown={(event) => {
+            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+            event.preventDefault();
+            const next = event.key === "End" || (event.key !== "Home" && !showAchievements);
+            switchStep(next);
+            event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next ? 1 : 0]?.focus();
+          }}
+        >
+          <button
+            type="button"
+            role="tab"
+            id={`${id}-scores-tab`}
+            aria-controls={`${id}-scores-panel`}
+            aria-selected={!showAchievements}
+            tabIndex={showAchievements ? -1 : 0}
+            onClick={() => switchStep(false)}
+          >ЕГЭ</button>
+          <button
+            type="button"
+            role="tab"
+            id={`${id}-achievements-tab`}
+            aria-controls={`${id}-achievements-panel`}
+            aria-selected={showAchievements}
+            tabIndex={showAchievements ? 0 : -1}
+            onClick={() => switchStep(true)}
+          >Достижения</button>
+        </div>
+      )}
+      <div
+        ref={stack}
+        className={`${styles.calcStack} ${showAchievements ? styles.achActive : ""}`}
+      >
+        <div
+          ref={panel}
+          className={`${styles.calc2} ${styles.tilt} ${showAchievements ? styles.showAch : ""}`}
+        >
+          <div
+            className={styles.calcFace}
+            inert={showAchievements}
+            role={inDialog ? "tabpanel" : undefined}
+            id={inDialog ? `${id}-scores-panel` : undefined}
+            aria-labelledby={inDialog ? `${id}-scores-tab` : undefined}
+            tabIndex={inDialog && !showAchievements ? 0 : undefined}
+          >
+            <div className={styles.calcHead}>
+              <h3 tabIndex={-1}>Твои баллы ЕГЭ</h3>
+              <p className={styles.sub2}>{subjectHint}</p>
+            </div>
+            <div className={styles.calcBody}>
+              <div className={styles.sgrid}>
+                {subjects.map((subject) => {
+                  const value = enteredValue(subject);
+                  const invalid = !valid(value);
+                  const below = value !== "" && Number(value) < rules.minimums[subject];
+                  const rejected = below && Number(value) < entryMinimum(subject, rules);
+                  const active = value !== "" || step === subject;
+                  const name = subjectNames[subject];
+                  const noteId = `${id}-${subject}`;
+                  return (
+                    <div
+                      key={subject}
+                      data-k={subject}
+                      onMouseEnter={(event) =>
+                        alignSubjectNote(event.currentTarget)
+                      }
+                      onFocus={(event) => alignSubjectNote(event.currentTarget)}
+                      className={[
+                        styles.sc,
+                        active && styles.on,
+                        below && !rejected && styles.warn,
+                        (invalid || rejected) && styles.bad,
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={active}
+                        aria-label={name}
+                        onPointerDown={() => {
+                          pressedSubject.current = { subject, active };
+                        }}
+                        onClick={(event) => {
+                          const previous = pressedSubject.current;
+                          pressedSubject.current = null;
+                          if (
+                            event.detail && previous?.subject === subject
+                              ? previous.active
+                              : active
+                          ) {
+                            clearDraft(subject);
+                            setStep(undefined);
+                            setAdmissionScore(subject, undefined);
+                          } else {
+                            setStep(subject);
+                            window.requestAnimationFrame(() =>
+                              inputRefs.current[subject]?.focus(),
+                            );
+                          }
+                        }}
+                      >
+                        <span className={compactNames[subject] ? styles.subjectCaption : undefined}>
+                          {shortNames[subject] ?? name}
+                        </span>
+                        {compactNames[subject] && (
+                          <span className={styles.compactSubject}>{compactNames[subject]}</span>
+                        )}
+                      </button>
+                      <input
+                        ref={(element) => {
+                          inputRefs.current[subject] = element;
+                        }}
+                        aria-label={`Балл: ${name}`}
+                        aria-describedby={noteId}
+                        inputMode="numeric"
+                        maxLength={3}
+                        placeholder="100"
+                        aria-invalid={invalid || rejected}
+                        value={value}
+                        onFocus={() => setStep(subject)}
+                        onChange={(event) => {
+                          const input = event.currentTarget.value.trim();
+                          const next =
+                            /^\d+$/.test(input) && Number(input) > 100
+                              ? "100"
+                              : input;
+                          setDraft((current) => ({
+                            ...current,
+                            [subject]: next,
+                          }));
+                          setAdmissionScore(
+                            subject,
+                            valid(next) && Number(next) >= entryMinimum(subject, rules)
+                              ? Number(next)
+                              : undefined,
+                          );
+                          const cell = event.currentTarget.parentElement;
+                          if (cell)
+                            window.requestAnimationFrame(() =>
+                              alignSubjectNote(cell),
+                            );
+                        }}
+                        onBlur={() => {
+                          setStep((current) =>
+                            current === subject ? undefined : current,
+                          );
+                          if (!invalid && !rejected) clearDraft(subject);
+                        }}
+                      />
+                      <span
+                        className={styles.scNote}
+                        id={noteId}
+                        hidden={!invalid && !below}
+                      >
+                        {invalid
+                          ? invalidMessage
+                          : minimumNote(subject, value)}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+              <div
+                className={styles.calcErr}
+                aria-live="polite"
+                data-invalid={hasInvalid || warningRejected || undefined}
+                data-warning={warnings.length > 0 || undefined}
+              >
+                {hasInvalid ? invalidMessage : warningText}
+                {!hasInvalid && !warningText && (
+                  <span className={styles.mobileScoreHint}>{subjectHint}</span>
+                )}
+                {!hasInvalid &&
+                  warnings.length > 1 &&
+                  ` · ещё ${warnings.length - 1}`}
+              </div>
+            </div>
+            <div className={styles.calcFoot}>
+              <Button
+                variant="secondary"
+                ref={forward}
+                className={styles.next}
+                onClick={() => switchStep(true)}
+              >
+                Достижения
+                <ArrowRight />
+              </Button>
+              <ButtonLink className={styles.go} href={href}>
+                Направления <ArrowRight />
+              </ButtonLink>
+            </div>
+          </div>
+          <section
+            className={`${styles.achPop} ${showAchievements ? styles.open : ""}`}
+            role={inDialog ? "tabpanel" : undefined}
+            id={inDialog ? `${id}-achievements-panel` : undefined}
+            aria-labelledby={inDialog ? `${id}-achievements-tab` : undefined}
+            aria-label={inDialog ? undefined : "Индивидуальные достижения"}
+            tabIndex={inDialog && showAchievements ? 0 : undefined}
+            hidden={!showAchievements}
+            inert={!showAchievements}
+            onKeyDown={(event) => {
+              if (
+                !inDialog &&
+                event.key === "Escape" &&
+                !event.currentTarget.querySelector(":popover-open")
+              )
+                switchStep(false);
+            }}
+          >
+            <div>
+              <div className={styles.top}>
+                <h4 tabIndex={-1}>Достижения</h4>
+                <span
+                  className={styles.tot}
+                  aria-live="polite"
+                  aria-label={`Выбрано ${points}, максимум ${rules.achievementsCap} баллов`}
+                >
+                  {inDialog ? `${points} / ${rules.achievementsCap}` : points > 0 && `${points}/${rules.achievementsCap}`}
+                </span>
+              </div>
+              {!inDialog && (
+                <p className={styles.achMobileTotal} aria-live="polite">
+                  Учтено <strong>{bonus} из {rules.achievementsCap} баллов</strong>
+                </p>
+              )}
+            </div>
+            <Achievements rules={rules.achievements} state={state} />
+            <div className={styles.calcFoot}>
+              <Button
+                variant="secondary"
+                ref={back}
+                className={styles.back}
+                onClick={() => switchStep(false)}
+              >
+                <ArrowRight /> Баллы
+              </Button>
+              <ButtonLink className={styles.go} href={href}>
+                Направления <ArrowRight />
+              </ButtonLink>
+            </div>
+          </section>
+        </div>
+        <button
+          type="button"
+          className={styles.achShelf}
+          onClick={() => switchStep(!showAchievements)}
+        >
+          <span className={styles.desktopShelfLabel}>
+            {showAchievements
+              ? "Баллы ЕГЭ"
+              : changedStep
+                ? "Достижения"
+                : "Следом — достижения"}
+          </span>
+          <span className={styles.mobileShelfLabel}>
+            {showAchievements ? "Баллы ЕГЭ" : "Достижения"}
+          </span>
+          {!showAchievements && bonus > 0 && (
+            <b className={styles.achChip}>+{bonus}</b>
+          )}
+          <ArrowRight />
+        </button>
+      </div>
+    </div>
+  );
+}

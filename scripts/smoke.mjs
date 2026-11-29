@@ -15,15 +15,12 @@ async function page(path, status, text) {
   return html;
 }
 
-const catalog = await page("/", 200, "Направления обучения");
-assert.ok(catalog.includes('href="/directions/program-engineering"'));
-const direction = await page("/directions/program-engineering", 200, "Программная инженерия");
-assert.ok(direction.includes('href="/"'));
-assert.ok(direction.includes("https://postupi.volsu.ru/program-engineering"));
-await page("/directions/unknown", 404, "Страница не найдена");
-await page("/unknown", 404, "Страница не найдена");
+const home = await page("/", 200, "Куда ты поступишь");
+assert.ok(home.includes('id="schedule"'), "Сроки приёма");
+assert.ok(home.includes('id="ask"'), "Контакты");
+await page("/unknown", 404, 'id="route-status-title"');
 
-const assets = [...new Set([...catalog.matchAll(/(?:src|href)="([^" ]*\/_next\/static\/[^" ]+)"/g)].map((m) => m[1]))];
+const assets = [...new Set([...home.matchAll(/(?:src|href)="([^" ]*\/_next\/static\/[^" ]+)"/g)].map((m) => m[1]))];
 assert.ok(assets.length > 0, "Static assets are present");
 for (const asset of assets) {
   const response = await fetch(new URL(asset.replaceAll("&amp;", "&"), base), {

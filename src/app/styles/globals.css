@@ -1,15 +1,23 @@
 @import "./variables.css";
 
-
 * {
   box-sizing: border-box;
 }
+html {
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
 body {
   margin: 0;
   background: var(--color-page);
   color: var(--color-text);
-  font-family: Arial, sans-serif;
-  font-size: 1rem;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
   line-height: 1.6;
 }
 a {
@@ -29,28 +37,23 @@ h2,
 p {
   margin-top: 0;
 }
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-heavy);
+}
 h1 {
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: var(--text-default-heading);
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
 h2 {
-  font-size: 1.5rem;
+  font-size: var(--text-size-24);
   line-height: 1.3;
 }
 .container {
-  width: min(var(--content-width), calc(100% - 2.5rem));
+  width: 100%;
+  max-width: var(--content-width);
+  padding-inline: var(--content-gutter);
   margin-inline: auto;
-}
-
-.skipLink {
-  position: absolute;
-  top: 0.5rem;
-  left: 1rem;
-  padding: 0.5rem 1rem;
-  background: var(--color-surface);
-  transform: translateY(-200%);
-}
-.skipLink:focus {
-  transform: translateY(0);
 }

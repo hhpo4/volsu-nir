@@ -1,0 +1,1210 @@
+{
+  "_sources": {
+    "institutes": "Структура: https://volsu.ru/struct/institutes/ (19.11.2026). Цвета: гайд первокурсника профкома ВолГУ (18.11). В гайде старая структура: ИЭУ взял цвет ИЭФ, ФТИ — цвет ИПТ. Это предположение прототипа, не проверено.",
+    "achievements": "Порядок учёта индивидуальных достижений, https://volsu.ru/Abitur/Индивидуальные%20достижения.pdf, п. 4.5, бакалавриат и специалитет; сумма общих достижений не больше 10 (п. 4.1). Скачано 19.11.2026: sources/2026-11-19-volsu/ach.pdf",
+    "calendar": "Календарь абитуриента 2026, https://volsu.ru/Abitur/Календарь%20абитуриента%202026.pdf, бакалавриат, бюджет. Скачано 19.11.2026: sources/2026-11-19-volsu/cal.pdf",
+    "facts": "Бюджет и средний проходной за 3 года ИТ-направлений — принятая v6 (Penpot, 12.11). Для остальных направлений есть только проходной 2025 с лендингов postupi 08.11. Бюджет общего конкурса МКН/МОАИС уточнён 24.11 по официальной памятке, см. group_budget.",
+    "rules": "Правила приёма 2026 (скан, 58 с.): https://volsu.ru/Abitur/Правила%20приема-2026.pdf. Памятка «для сайта v8», https://volsu.ru/Abitur/для%20сайта%20v8%2030-06.pdf, блок «Вступительные испытания вместо ЕГЭ», скачано 19.11.2026: sources/2026-11-19-volsu/pamyatka-dlya-saita-v8.pdf",
+    "minimums": "Приложения 4 и 6 к Правилам приёма ВолГУ 2026: https://volsu.ru/Abitur/Приложения%20к%20Правилам%20приема%20-%202026%20(1---7).pdf; проверено 23.11.2026, снимок sources/2026-11-23-volsu/admission-current-2026.pdf. Русский язык: 40, исключение Политология 36; физика 41, информатика 46, обществознание 45, остальные предметы 40.",
+    "group_budget": "Памятка для сайта v8 30-06.pdf, https://volsu.ru/Abitur/для%20сайта%20v8%2030-06.pdf, с. 3: общий конкурс «Компьютерные и информационные науки», 107 мест (27 МКН + 80 МОАИС); сохранённый текст sources/2026-11-19-volsu/pamyatka-dlya-saita-v8.txt, строки 118–131."
+  },
+  "data": {
+    "achievements": [
+      {
+        "id": "medal",
+        "name": "Аттестат с отличием или медаль",
+        "short": "Медаль / с отличием",
+        "options": [
+          [
+            "Золотая медаль",
+            10
+          ],
+          [
+            "Серебряная медаль",
+            10
+          ],
+          [
+            "С отличием",
+            10
+          ]
+        ]
+      },
+      {
+        "id": "gto",
+        "name": "Знак ГТО",
+        "options": [
+          [
+            "золотой",
+            3
+          ],
+          [
+            "серебряный",
+            2
+          ],
+          [
+            "бронзовый",
+            2
+          ]
+        ],
+        "short": "ГТО"
+      },
+      {
+        "id": "volunteer",
+        "name": "Волонтёрство (dobro.ru)",
+        "pts": 3,
+        "short": "Волонтёрство"
+      },
+      {
+        "id": "olymp",
+        "name": "Олимпиада не ниже региональной",
+        "options": [
+          [
+            "победитель",
+            8
+          ],
+          [
+            "призёр",
+            6
+          ]
+        ],
+        "each": true,
+        "short": "Олимпиада"
+      },
+      {
+        "id": "step",
+        "name": "Олимпиада «Шаг в ВолГУ»",
+        "options": [
+          [
+            "победитель",
+            5
+          ],
+          [
+            "призёр",
+            3
+          ]
+        ],
+        "short": "«Шаг в ВолГУ»"
+      },
+      {
+        "id": "abil",
+        "name": "Абилимпикс: победитель или призёр",
+        "pts": 6,
+        "short": "Абилимпикс"
+      },
+      {
+        "id": "army",
+        "name": "Военная служба, в том числе СВО",
+        "pts": 10,
+        "short": "Военная служба или СВО"
+      }
+    ],
+    "achievementsCap": 10,
+    "calendar": [
+      {
+        "date": "20 июня",
+        "sharedWithPriority": true,
+        "description": "начало приёма документов"
+      },
+      {
+        "date": "20 июля",
+        "description": "конец приёма для сдающих экзамены в ВолГУ",
+        "label": "Последний день подачи",
+        "internalExamDeadline": true
+      },
+      {
+        "date": "25 июля",
+        "sharedWithPriority": true,
+        "egeDeadline": true,
+        "description": "конец приёма для поступающих по ЕГЭ",
+        "label": "Последний день подачи по ЕГЭ"
+      },
+      {
+        "date": "27 июля",
+        "sharedWithPriority": true,
+        "description": "конкурсные списки"
+      },
+      {
+        "date": "5 августа",
+        "description": "последний день согласий на зачисление, общий конкурс",
+        "label": "Последний день подачи согласия"
+      },
+      {
+        "date": "7 августа",
+        "description": "приказ о зачислении"
+      }
+    ],
+    "internalExamDates": [
+      {
+        "date": "1–4 июля",
+        "description": "вступительные испытания по расписанию"
+      },
+      {
+        "date": "10–14 июля",
+        "description": "вступительные испытания по расписанию"
+      },
+      {
+        "date": "21–25 июля",
+        "description": "вступительные испытания по расписанию"
+      }
+    ],
+    "additionalCalendar": [
+      {
+        "cohort": "priority",
+        "title": "Без вступительных испытаний и по квотам",
+        "dates": [
+          [
+            "1 августа",
+            "Подать согласие до 12:00 мск"
+          ],
+          [
+            "3 августа",
+            "Приказ о зачислении"
+          ]
+        ]
+      },
+      {
+        "cohort": "paid",
+        "title": "Платное обучение",
+        "dates": [
+          [
+            "20 июня",
+            "Начало приёма документов"
+          ],
+          [
+            "20 августа",
+            "Подать документы до 17:00"
+          ],
+          [
+            "21–23 августа",
+            "Вступительные испытания"
+          ],
+          [
+            "24 августа",
+            "Конкурсные списки"
+          ],
+          [
+            "26 августа",
+            "Подать согласие и оплатить до 17:00"
+          ],
+          [
+            "28 августа",
+            "Приказ о зачислении"
+          ]
+        ]
+      }
+    ],
+    "groups": {
+      "mkn": {
+        "avg": 171,
+        "budget": 107
+      }
+    },
+    "areas": [
+      {
+        "name": "Программисты",
+        "img": "img/itclass.jpg",
+        "href": "/areas/programming"
+      },
+      {
+        "name": "Инженеры",
+        "img": "img/area-eng.jpg"
+      },
+      {
+        "name": "Инженеры-экономисты",
+        "img": "img/area-engecon.jpg"
+      },
+      {
+        "name": "Естественнонаучные",
+        "img": "img/area-nature.jpg"
+      },
+      {
+        "name": "Социогуманитарные",
+        "img": "img/area-socio.jpg"
+      },
+      {
+        "name": "Юристы",
+        "img": "img/area-law.jpg"
+      }
+    ],
+    "minimums": {
+      "rus": 40,
+      "math": 40,
+      "phys": 41,
+      "inf": 46,
+      "chem": 40,
+      "bio": 40,
+      "soc": 45,
+      "hist": 40,
+      "lit": 40,
+      "geo": 40,
+      "lang": 40
+    },
+    "minimumOverrides": {
+      "politologiya": {
+        "rus": 36
+      }
+    },
+    "directions": [
+      {
+        "slug": "bioinzheneriya-i-bioinformatika",
+        "name": "Биоинженерия и биоинформатика",
+        "area": "Естественнонаучные",
+        "req": [
+          "rus",
+          "bio"
+        ],
+        "choice": [
+          "math",
+          "phys",
+          "inf",
+          "chem"
+        ],
+        "score": 191,
+        "budget": null,
+        "inst": "ИЕН",
+        "group": null
+      },
+      {
+        "slug": "biologiya",
+        "name": "Биология",
+        "area": "Естественнонаучные",
+        "req": [
+          "rus",
+          "bio"
+        ],
+        "choice": [
+          "math",
+          "phys",
+          "inf",
+          "chem"
+        ],
+        "score": 175,
+        "budget": null,
+        "inst": "ИЕН",
+        "group": null
+      },
+      {
+        "slug": "biotehnicheskie-sistemy-i-tehnologii",
+        "name": "Биотехнические системы и технологии",
+        "area": "Инженеры",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf",
+          "chem",
+          "bio"
+        ],
+        "score": 143,
+        "budget": 37,
+        "inst": "ФТИ",
+        "group": null
+      },
+      {
+        "slug": "computer_security",
+        "name": "Компьютерная безопасность",
+        "area": "Инженеры",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf"
+        ],
+        "score": 154,
+        "budget": 64,
+        "inst": "ФТИ",
+        "group": null
+      },
+      {
+        "slug": "ekologiya-i-prirodopolzovanie",
+        "name": "Экология и природопользование",
+        "area": "Естественнонаучные",
+        "req": [
+          "rus",
+          "geo"
+        ],
+        "choice": [
+          "math",
+          "phys",
+          "inf",
+          "chem",
+          "bio"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ИЕН",
+        "group": null
+      },
+      {
+        "slug": "ekonomicheskaya-bezopasnost",
+        "name": "Экономическая безопасность",
+        "area": "Инженеры-экономисты",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "inf",
+          "hist",
+          "soc"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ИЭУ",
+        "group": null
+      },
+      {
+        "slug": "ekonomika",
+        "name": "Экономика",
+        "area": "Инженеры-экономисты",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "inf",
+          "hist",
+          "soc",
+          "geo",
+          "lang"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ИЭУ",
+        "group": null
+      },
+      {
+        "slug": "filologiya",
+        "name": "Филология",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "lit"
+        ],
+        "choice": [
+          "hist",
+          "soc",
+          "lang"
+        ],
+        "score": 247,
+        "budget": null,
+        "inst": "ИФМКК",
+        "group": null
+      },
+      {
+        "slug": "fotonika-i-optoinformatika",
+        "name": "Фотоника и оптоинформатика",
+        "area": "Инженеры",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf",
+          "chem",
+          "bio"
+        ],
+        "score": 148,
+        "budget": 37,
+        "inst": "ФТИ",
+        "group": null
+      },
+      {
+        "slug": "fundamentalnaya-i-prikladnaya-lingvistika",
+        "name": "Фундаментальная и прикладная лингвистика",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "lang"
+        ],
+        "choice": [
+          "math",
+          "inf",
+          "hist",
+          "soc",
+          "lit"
+        ],
+        "score": 258,
+        "budget": null,
+        "inst": "ИФМКК",
+        "group": null
+      },
+      {
+        "slug": "geologiya",
+        "name": "Геология",
+        "area": "Естественнонаучные",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf",
+          "chem",
+          "geo"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ИЕН",
+        "group": null
+      },
+      {
+        "slug": "gostinichnoe-delo",
+        "name": "Гостиничное дело",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "soc"
+        ],
+        "choice": [
+          "hist",
+          "geo",
+          "lang"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": null,
+        "group": null
+      },
+      {
+        "slug": "infokommunikacionnye-tehnologii-i-sistemy-svyazi",
+        "name": "Инфокоммуникационные технологии и системы связи",
+        "area": "Инженеры",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf",
+          "chem"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ФТИ",
+        "group": null
+      },
+      {
+        "slug": "informacionnaya-bezopasnost-avtomatizirovannyh-sistem",
+        "name": "Информационная безопасность автоматизированных систем",
+        "area": "Инженеры",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf"
+        ],
+        "score": 154,
+        "budget": 64,
+        "inst": "ФТИ",
+        "group": null
+      },
+      {
+        "slug": "informacionnaya-bezopasnost-telekommunikacionnyh-sistem",
+        "name": "Информационная безопасность телекоммуникационных систем",
+        "area": "Инженеры",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf"
+        ],
+        "score": 154,
+        "budget": null,
+        "inst": "ФТИ",
+        "group": null
+      },
+      {
+        "slug": "informacionnaya-bezopasnost",
+        "name": "Информационная безопасность",
+        "area": "Инженеры",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ФТИ",
+        "group": null
+      },
+      {
+        "slug": "informatika-i-vychislitelnaya-tehnika",
+        "name": "Информатика и вычислительная техника",
+        "area": "Программисты",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf"
+        ],
+        "score": 176,
+        "budget": 28,
+        "inst": "ИМИТ",
+        "group": null,
+        "avg": 181
+      },
+      {
+        "slug": "istoriya",
+        "name": "История",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "hist"
+        ],
+        "choice": [
+          "inf",
+          "soc",
+          "lit",
+          "geo",
+          "lang"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ИИМОСТ",
+        "group": null
+      },
+      {
+        "slug": "kartografiya-i-geoinformatika",
+        "name": "Картография и геоинформатика",
+        "area": "Естественнонаучные",
+        "req": [
+          "rus",
+          "geo"
+        ],
+        "choice": [
+          "math",
+          "phys",
+          "inf",
+          "bio"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ИЕН",
+        "group": null
+      },
+      {
+        "slug": "lingvistika-mezhdynarodny",
+        "name": "Лингвистика",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "lang"
+        ],
+        "choice": [
+          "hist",
+          "soc",
+          "lit"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ИФМКК",
+        "group": null
+      },
+      {
+        "slug": "lingvistika",
+        "name": "Лингвистика",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "lang"
+        ],
+        "choice": [
+          "hist",
+          "soc",
+          "lit"
+        ],
+        "score": 270,
+        "budget": null,
+        "inst": "ИФМКК",
+        "group": null
+      },
+      {
+        "slug": "matematicheskoe-obespechenie-i-administrirovanie-informacionnyh-sistem",
+        "name": "Математическое обеспечение и администрирование информационных систем",
+        "area": "Программисты",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf"
+        ],
+        "score": null,
+        "budget": 80,
+        "inst": "ИМИТ",
+        "group": "mkn"
+      },
+      {
+        "slug": "matematika-i-kompyuternye-nauki",
+        "name": "Математика и компьютерные науки",
+        "area": "Программисты",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf"
+        ],
+        "score": 160,
+        "budget": 27,
+        "inst": "ИМИТ",
+        "group": "mkn"
+      },
+      {
+        "slug": "mezhdunarodnye-otnosheniya",
+        "name": "Международные отношения",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "hist"
+        ],
+        "choice": [
+          "math",
+          "inf",
+          "soc",
+          "geo",
+          "lang"
+        ],
+        "score": 240,
+        "budget": null,
+        "inst": "ИИМОСТ",
+        "group": null
+      },
+      {
+        "slug": "nanotehnologii-i-mikrosistemnaya-tehnika",
+        "name": "Нанотехнологии и микросистемная техника",
+        "area": "Инженеры",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf",
+          "chem"
+        ],
+        "score": 137,
+        "budget": null,
+        "inst": "ФТИ",
+        "group": null
+      },
+      {
+        "slug": "pedagogicheskoe-obrazovanie-prof-molodezh",
+        "name": "Педагогическое образование",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "soc"
+        ],
+        "choice": [
+          "math",
+          "phys",
+          "inf",
+          "chem",
+          "bio",
+          "hist",
+          "lit",
+          "geo",
+          "lang"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ИИМОСТ",
+        "group": null
+      },
+      {
+        "slug": "pedagogicheskoe-obrazovanie-s-dvumya-profilyami-podgotovki-profil-angliyskiy-yazyk-i-nemeckiy-yazyk",
+        "name": "Педагогическое образование",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "lang"
+        ],
+        "choice": [
+          "math",
+          "phys",
+          "inf",
+          "chem",
+          "bio",
+          "hist",
+          "soc",
+          "lit",
+          "geo"
+        ],
+        "score": 198,
+        "budget": null,
+        "inst": "ИФМКК",
+        "group": null
+      },
+      {
+        "slug": "pedagogicheskoe-obrazovanie-s-dvumya-profilyami-podgotovki-profil-russkiy-yazyk-i-literatura",
+        "name": "Педагогическое образование (русский язык и литература)",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "soc"
+        ],
+        "choice": [
+          "math",
+          "phys",
+          "inf",
+          "chem",
+          "bio",
+          "hist",
+          "lit",
+          "geo",
+          "lang"
+        ],
+        "score": 165,
+        "budget": null,
+        "inst": "ИФМКК",
+        "group": null
+      },
+      {
+        "slug": "pedagogicheskoe-obrazovanie-vospitanie-i-dop-obrazovanie",
+        "name": "Педагогическое образование (Воспитание и дополнительное образование)",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "soc"
+        ],
+        "choice": [
+          "math",
+          "phys",
+          "inf",
+          "chem",
+          "bio",
+          "hist",
+          "lit",
+          "geo",
+          "lang"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ИИМОСТ",
+        "group": null
+      },
+      {
+        "slug": "pedagogicheskoe-organizacia-prof-obuchenia",
+        "name": "Педагогическое образование",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "soc"
+        ],
+        "choice": [
+          "math",
+          "phys",
+          "inf",
+          "chem",
+          "bio",
+          "hist",
+          "lit",
+          "geo",
+          "lang"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ИИМОСТ",
+        "group": null
+      },
+      {
+        "slug": "po-an-isp",
+        "name": "Педагогическое образование",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "lang"
+        ],
+        "choice": [
+          "math",
+          "phys",
+          "inf",
+          "chem",
+          "bio",
+          "hist",
+          "soc",
+          "lit",
+          "geo"
+        ],
+        "score": 217,
+        "budget": null,
+        "inst": "ИФМКК",
+        "group": null
+      },
+      {
+        "slug": "politologiya",
+        "name": "Политология",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "hist"
+        ],
+        "choice": [
+          "math",
+          "inf",
+          "soc",
+          "geo",
+          "lang"
+        ],
+        "score": 184,
+        "budget": null,
+        "inst": "ИИМОСТ",
+        "group": null
+      },
+      {
+        "slug": "prikladnaya-informatika",
+        "name": "Прикладная информатика",
+        "area": "Программисты",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf"
+        ],
+        "score": null,
+        "budget": 28,
+        "inst": "ИМИТ",
+        "group": null
+      },
+      {
+        "slug": "prikladnaya-matematika-i-informatika",
+        "name": "Прикладная математика и информатика",
+        "area": "Программисты",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf"
+        ],
+        "score": 181,
+        "budget": 90,
+        "inst": "ИМИТ",
+        "group": null,
+        "avg": 201
+      },
+      {
+        "slug": "prikladnye-matematika-i-fizika",
+        "name": "Прикладные математика и физика, Прикладная математика и информатика",
+        "area": "Инженеры",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf",
+          "chem"
+        ],
+        "score": 126,
+        "budget": null,
+        "inst": "ФТИ",
+        "group": null
+      },
+      {
+        "slug": "program-engineering",
+        "name": "Программная инженерия",
+        "area": "Программисты",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf"
+        ],
+        "score": 176,
+        "budget": 142,
+        "inst": "ИМИТ",
+        "group": null,
+        "avg": 181,
+        "href": "/directions/program-engineering"
+      },
+      {
+        "slug": "prokurorskaya-deyatelnost",
+        "name": "Судебная и прокурорская деятельность (Прокурорская деятельность)",
+        "area": "Юристы",
+        "req": [
+          "rus",
+          "soc"
+        ],
+        "choice": [
+          "inf",
+          "hist"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": null,
+        "group": null
+      },
+      {
+        "slug": "psicho-pedagogicheskoe-obrazovanie",
+        "name": "Психолого-педагогическое образование",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "soc"
+        ],
+        "choice": [
+          "math",
+          "bio"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ИИМОСТ",
+        "group": null
+      },
+      {
+        "slug": "psihologiya",
+        "name": "Психология",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "bio"
+        ],
+        "choice": [
+          "math",
+          "soc"
+        ],
+        "score": 250,
+        "budget": null,
+        "inst": null,
+        "group": null
+      },
+      {
+        "slug": "radioelektronnye-sistemy-i-kompleksy",
+        "name": "Радиоэлектронные системы и комплексы",
+        "area": "Инженеры",
+        "req": [
+          "rus",
+          "phys"
+        ],
+        "choice": [
+          "math",
+          "inf",
+          "chem"
+        ],
+        "score": 133,
+        "budget": null,
+        "inst": "ФТИ",
+        "group": null
+      },
+      {
+        "slug": "radiofizika",
+        "name": "Радиофизика, Информатика и вычислительная техника",
+        "area": "Инженеры",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf",
+          "chem"
+        ],
+        "score": 126,
+        "budget": null,
+        "inst": "ФТИ",
+        "group": null
+      },
+      {
+        "slug": "radiotehnika",
+        "name": "Радиотехника, Информатика и вычислительная техника",
+        "area": "Инженеры",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf",
+          "chem"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ФТИ",
+        "group": null
+      },
+      {
+        "slug": "reklama-i-svyazi-s-obshchestvennostyu",
+        "name": "Реклама и связи с общественностью",
+        "area": "Инженеры-экономисты",
+        "req": [
+          "rus",
+          "soc"
+        ],
+        "choice": [
+          "inf",
+          "hist",
+          "lit",
+          "lang"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ИЭУ",
+        "group": null
+      },
+      {
+        "slug": "socialnaya-rabota-cifrovye-tekhnologii-v-socialnoj-sfere",
+        "name": "Социальная работа",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "soc"
+        ],
+        "choice": [
+          "hist",
+          "lit"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ИИМОСТ",
+        "group": null
+      },
+      {
+        "slug": "socialnaya-rabota",
+        "name": "Социальная работа",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "soc"
+        ],
+        "choice": [
+          "hist",
+          "lit"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ИИМОСТ",
+        "group": null
+      },
+      {
+        "slug": "statistika",
+        "name": "Статистика, Экономика",
+        "area": "Инженеры-экономисты",
+        "req": [
+          "rus",
+          "math",
+          "inf"
+        ],
+        "choice": [],
+        "score": 150,
+        "budget": null,
+        "inst": "ИЭУ",
+        "group": null
+      },
+      {
+        "slug": "sudebnaya-ekspertiza",
+        "name": "Судебная экспертиза",
+        "area": "Инженеры",
+        "req": [
+          "rus",
+          "soc"
+        ],
+        "choice": [
+          "inf",
+          "hist"
+        ],
+        "score": 210,
+        "budget": null,
+        "inst": "ФТИ",
+        "group": null
+      },
+      {
+        "slug": "turizm",
+        "name": "Туризм",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "soc"
+        ],
+        "choice": [
+          "hist",
+          "geo",
+          "lang"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "ИИМОСТ",
+        "group": null
+      },
+      {
+        "slug": "uk",
+        "name": "Управление качеством",
+        "area": "Инженеры-экономисты",
+        "req": [
+          "rus",
+          "math"
+        ],
+        "choice": [
+          "phys",
+          "inf",
+          "chem"
+        ],
+        "score": 191,
+        "budget": null,
+        "inst": "ИЭУ",
+        "group": null
+      },
+      {
+        "slug": "yurisprudenciya",
+        "name": "Юриспруденция",
+        "area": "Юристы",
+        "req": [
+          "rus",
+          "soc"
+        ],
+        "choice": [
+          "math",
+          "inf",
+          "hist",
+          "lang"
+        ],
+        "score": null,
+        "budget": null,
+        "inst": "Право",
+        "group": null
+      },
+      {
+        "slug": "zhurnalistika",
+        "name": "Журналистика",
+        "area": "Социогуманитарные",
+        "req": [
+          "rus",
+          "lit"
+        ],
+        "choice": [
+          "hist",
+          "soc",
+          "geo",
+          "lang"
+        ],
+        "score": 242,
+        "budget": null,
+        "inst": "ИФМКК",
+        "group": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+.label {
+  display: inline-block;
+  padding: 0 0.16em 0.04em;
+  border-radius: 0.875rem;
+  background: var(--color-heading-accent);
+  color: var(--color-on-heading-accent);
+  transform: rotate(-2.5deg);
+}
+
+.marker {
+  color: var(--color-deep-blue);
+  background: var(--gradient-heading-marker);
+  padding-inline: 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

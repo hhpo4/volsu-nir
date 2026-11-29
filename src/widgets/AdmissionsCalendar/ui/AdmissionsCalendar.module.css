@@ -1,0 +1,201 @@
+.schedule {
+  padding-block: 44px;
+  background: var(--color-surface);
+}
+
+.schedule .scheduleHeading {
+  font-size: var(--text-section-title-compact);
+  font-weight: var(--weight-heading-compact);
+  line-height: 1.12;
+}
+
+.scheduleDates {
+  --timeline-dot: 7px;
+  --timeline-indent: 16px;
+  --timeline-gap: 6px;
+  position: relative;
+  display: grid;
+  gap: var(--timeline-gap);
+  margin: 0;
+  padding: 0 0 0 var(--timeline-indent);
+  list-style: none;
+  font-size: var(--text-supporting);
+  line-height: 1.4;
+}
+
+.scheduleDates > li {
+  position: relative;
+}
+
+.scheduleDates > li:not(:last-child)::before {
+  position: absolute;
+  inset-block: 0 calc(-1 * var(--timeline-gap));
+  inset-inline-start: calc(3px - var(--timeline-indent));
+  width: 1px;
+  background: var(--color-border);
+  content: "";
+}
+
+.scheduleDates > li:first-child::before {
+  inset-block-start: 8px;
+}
+
+.scheduleDates > li:last-child::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(3px - var(--timeline-indent));
+  width: 1px;
+  height: 8px;
+  background: var(--color-border);
+  content: "";
+}
+
+.timelineRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(5rem, 24vw, 7rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+}
+
+.timelineRow::after {
+  position: absolute;
+  inset-block-start: 7px;
+  inset-inline-start: calc(-1 * var(--timeline-indent));
+  width: var(--timeline-dot);
+  height: var(--timeline-dot);
+  border-radius: 50%;
+  background: var(--color-brand);
+  content: "";
+}
+
+.scheduleDates strong {
+  color: var(--color-brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.scheduleColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "budget paid" "priority exams";
+  gap: 12px 16px;
+  margin: 16px 0 8px;
+}
+
+.scheduleColumn {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--color-page);
+}
+
+.scheduleColumn[data-cohort="budget"] { grid-area: budget; }
+.scheduleColumn[data-cohort="priority"] { grid-area: priority; }
+.scheduleColumn[data-cohort="paid"] {
+  --schedule-date-column: 7rem;
+  grid-area: paid;
+}
+.scheduleColumn[data-cohort="exams"] { grid-area: exams; }
+
+.scheduleColumnTitle {
+  margin: 0 0 10px;
+  color: var(--color-brand);
+  font-size: var(--text-body);
+  line-height: 1.25;
+}
+
+.scheduleLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: var(--text-supporting);
+  font-weight: var(--weight-semibold);
+}
+
+.scheduleToggle { display: none; }
+
+@media (760px < width <= 980px) {
+  .schedule { padding-block: 32px; }
+
+  .scheduleColumns {
+    gap: 8px 12px;
+    margin-block: 12px 4px;
+  }
+
+  .scheduleColumn { padding: 12px; }
+  .scheduleColumnTitle { margin-bottom: 8px; }
+
+  .scheduleDates { --timeline-gap: 4px; }
+
+  .timelineRow {
+    grid-template-columns: var(--schedule-date-column, 6.125rem) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .scheduleColumns {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "budget" "priority" "paid" "exams";
+    gap: 12px;
+  }
+
+  .scheduleColumn { padding: 0; }
+
+  .scheduleHeadingRow {
+    position: relative;
+    border-radius: inherit;
+  }
+
+  .scheduleColumnTitle {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 33px 10px 12px;
+    border-radius: inherit;
+  }
+
+  .scheduleToggle {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    width: 100%;
+    padding: 0 14px;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .scheduleToggle::after {
+    width: 9px;
+    height: 9px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+    content: "";
+  }
+
+  .scheduleToggle[aria-expanded="true"]::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+
+  .scheduleToggle:focus-visible {
+    outline: 2px solid var(--color-action);
+    outline-offset: -3px;
+  }
+
+  .scheduleDetails { padding: 0 12px 12px; }
+
+  .scheduleColumn[data-expanded="false"] .scheduleDetails { display: none; }
+
+  .timelineRow {
+    grid-template-columns: clamp(4.75rem, 21vw, 6.5rem) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .schedule { padding-block: var(--mobile-section-space); }
+}

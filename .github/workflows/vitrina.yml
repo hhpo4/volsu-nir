@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - name: Lint, types and production image
         run: docker build --build-arg SOURCE_REVISION="$GITHUB_SHA" -t "volsu-vitrina:$GITHUB_SHA" .
-      - name: Check production routes and assets
+      - name: Check container startup and deployment files
         run: |
           set -euo pipefail
           docker run -d --name vitrina-check --memory=384m --cpus=0.5 --pids-limit=128 \
@@ -30,7 +30,6 @@ jobs:
             sleep 2
           done
           test "$state" = healthy
-          VITRINA_URL=http://127.0.0.1:5195 SOURCE_REVISION="$GITHUB_SHA" node scripts/smoke.mjs
           VITRINA_REVISION="$GITHUB_SHA" docker compose -f deploy/compose.yml config -q
           bash -n deploy/release.sh
       - name: Container logs

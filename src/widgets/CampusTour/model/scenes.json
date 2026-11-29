@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1",
+    "name": "Учебные лаборатории",
+    "src": "/images/campus/panoramas/labs.jpg",
+    "thumbnail": "/images/campus/labs.jpg"
+  },
+  {
+    "id": "2",
+    "name": "Общежитие",
+    "src": "/images/campus/panoramas/dorm.jpg",
+    "thumbnail": "/images/campus/dorm.jpg"
+  },
+  {
+    "id": "3",
+    "name": "Общественные пространства",
+    "src": "/images/campus/panoramas/spaces.jpg",
+    "thumbnail": "/images/campus/spaces.jpg"
+  },
+  {
+    "id": "4",
+    "name": "Спорткомплекс",
+    "src": "/images/campus/panoramas/sport.jpg",
+    "thumbnail": "/images/campus/sport.jpg"
+  }
+]

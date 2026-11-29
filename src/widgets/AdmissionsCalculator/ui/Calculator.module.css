@@ -1,0 +1,1171 @@
+.mobileEditor {
+  display: none;
+}
+
+.scoreSummary {
+  position: relative;
+  z-index: 1;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--color-brand);
+  color: var(--color-on-action);
+}
+
+.scoreSummary h3 {
+  margin: 0 0 8px;
+  font: var(--font-summary-heading);
+}
+
+.scoreSummaryStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+  color: color-mix(in oklab, var(--color-on-action) 82%, var(--color-brand));
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+.scoreSummaryStats b {
+  color: var(--color-on-action);
+}
+
+.scoreSummaryActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  --button-padding: 8px;
+}
+
+.scoreSummaryActions :is(button, a) {
+  gap: 4px;
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: var(--text-supporting);
+  white-space: normal;
+}
+
+.scoreSummaryActions button {
+  --color-action: var(--color-surface);
+  --color-on-action: var(--color-brand);
+  --button-hover-mix: var(--color-surface-blue);
+}
+
+.scoreSummaryActions a {
+  color: var(--color-on-action);
+  background: rgb(255 255 255 / 12%);
+}
+
+.scoreSummaryActions a:hover {
+  background: rgb(255 255 255 / 22%);
+}
+
+.scoreSummaryActions :is(button, a):focus-visible {
+  outline: 2px solid var(--color-surface);
+  outline-offset: 2px;
+}
+
+html:has(.editorDialog[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.editorDialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0 16px max(16px, env(safe-area-inset-bottom));
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: var(--color-page);
+  color: var(--color-text);
+}
+
+.editorDialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.editorBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: max(8px, env(safe-area-inset-top)) 0 8px;
+  background: var(--color-page);
+}
+
+.editorBar h2 {
+  margin: 0;
+  font-size: var(--text-dialog-title);
+}
+
+.editorBar button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-action);
+  cursor: pointer;
+  flex: 0 0 44px;
+  font: var(--font-dismiss-icon);
+}
+
+.editorTabs {
+  --tab-corner: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--tab-corner);
+}
+
+.editorTabs button {
+  position: relative;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--color-surface-blue);
+  color: var(--color-muted);
+  font: var(--font-tab);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.editorBar button:hover {
+  background: var(--color-surface-blue);
+}
+
+.editorTabs button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.editorTabs button[aria-selected="true"] {
+  z-index: 1;
+  color: var(--editor-tab-text);
+  background: var(--editor-surface);
+}
+
+.editorTabs button:last-child[aria-selected="true"]::before,
+.editorTabs button:first-child[aria-selected="true"]::after {
+  position: absolute;
+  bottom: 0;
+  width: var(--tab-corner);
+  height: var(--tab-corner);
+  --tab-curve: radial-gradient(
+    circle at var(--tab-curve-origin),
+    transparent calc(var(--tab-corner) - 0.5px),
+    var(--editor-surface) var(--tab-corner)
+  );
+  background: var(--tab-curve);
+  pointer-events: none;
+  content: "";
+}
+
+.editorTabs button:last-child[aria-selected="true"]::before {
+  right: 100%;
+  --tab-curve-origin: top left;
+}
+
+.editorTabs button:first-child[aria-selected="true"]::after {
+  left: 100%;
+  --tab-curve-origin: top right;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scope.editorMode .calcStack,
+  .editorTabs button {
+    transition: color 150ms ease, background-color 150ms ease;
+  }
+}
+
+@keyframes editor-panel-in {
+  from {
+    opacity: 0.68;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.scope {
+  --brand: var(--color-brand);
+  --inst: var(--color-blue-light);
+  --on-brand: var(--color-on-action);
+  --brand-line: color-mix(in oklab, var(--on-brand) 20%, var(--brand));
+  --brand-mute: var(--color-on-brand-muted);
+  --paper: var(--color-surface);
+  --warm: var(--color-page);
+  --under: var(--color-surface-blue);
+  --ink: var(--color-text);
+  --ink-2: var(--color-muted);
+  --ink-3: var(--color-meta);
+  --line: var(--color-border);
+  --r: 22px;
+  min-width: 0;
+  line-height: normal;
+}
+.scope button {
+  cursor: pointer;
+}
+.scope .calcStack {
+  position: relative;
+  padding-bottom: 46px;
+}
+.scope .calc2 {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  padding: 18px;
+  border-radius: 26px;
+  background: var(--brand);
+  color: var(--on-brand);
+  scroll-margin-top: 104px;
+}
+.scope .calc2.tilt {
+  transform: rotate(1.2deg);
+}
+.scope .calcFace,
+.scope .achPop {
+  grid-area: 1 / 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.scope .calc2.showAch .calcFace {
+  visibility: hidden;
+  pointer-events: none;
+}
+.scope .calc2.showAch {
+  background: var(--paper);
+  color: var(--ink);
+}
+.scope .achPop {
+  --on-brand: var(--ink);
+  --brand-mute: var(--ink-2);
+  --brand-line: var(--line);
+}
+.scope .calcHead h3 {
+  margin: 0 0 6px;
+  font: var(--font-calculator-heading);
+}
+.scope .calcHead .sub2 {
+  margin: 0;
+  font-size: var(--text-supporting);
+  line-height: 1.4;
+  color: var(--brand-mute);
+}
+.scope .calcBody {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 0 3px;
+  margin: 0 -3px;
+}
+.scope .sgrid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 7px;
+}
+.scope .sc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  position: relative;
+  max-width: 100%;
+  min-height: 40px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-white) 7%, transparent);
+  transition: background 0.16s;
+}
+.scope .sc > button {
+  min-width: 0;
+  min-height: 40px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: var(--font-subject);
+  text-align: left;
+}
+.scope .sc > button span {
+  min-width: 0;
+}
+.scope .sc input {
+  display: none;
+  box-sizing: content-box;
+  width: 3ch;
+  height: 22px;
+  margin: 0 7px 0 0;
+  padding: 2px 3px;
+  border: 0;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--color-white) 6%, transparent);
+  color: var(--on-brand);
+  font: var(--font-score-input);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.scope .sc input::placeholder {
+  font: inherit;
+  color: var(--brand-mute);
+  opacity: 1;
+}
+.scope .sc.on {
+  background: color-mix(in srgb, var(--color-white) 27%, transparent);
+}
+.scope .sc.on input {
+  display: block;
+}
+.scope .sc input:focus {
+  outline: 2px solid var(--color-input-focus);
+  outline-offset: 1px;
+}
+.scope .sc.bad input {
+  color: var(--color-input-error-on-blue);
+  background: color-mix(in srgb, var(--color-input-error-on-blue) 8%, transparent);
+}
+.scope .sc.warn input {
+  color: var(--color-input-warning-on-blue);
+  background: color-mix(in srgb, var(--color-input-warning-on-blue) 8%, transparent);
+}
+.scope .sc:focus-within,
+.scope .sc:hover {
+  z-index: 5;
+}
+.scope .scNote {
+  display: none;
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  z-index: 1;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 64px));
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--font-hint);
+  transform: translateX(var(--note-shift, 0px));
+  box-shadow: var(--shadow-score-hint);
+  pointer-events: none;
+}
+.scope .sc:focus-within .scNote:not([hidden]),
+.scope .sc:hover .scNote:not([hidden]) {
+  display: block;
+}
+.scope .calc2 button:focus-visible,
+.scope .calc2 a:focus-visible,
+.scope .achShelf:focus-visible {
+  outline: 2px solid var(--color-focus-on-blue);
+  outline-offset: 3px;
+}
+.scope .calcErr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.scope .calcFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  padding-top: 12px;
+  margin-top: auto;
+  border-top: 1px solid var(--brand-line);
+}
+.scope .calcFoot a,
+.scope .calcFoot button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 10px;
+  font: var(--font-compact-control);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.scope .calcFoot svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.scope .calcFoot .back svg {
+  transform: rotate(180deg);
+}
+.scope .calcFoot .next {
+  color: var(--on-brand);
+  background: color-mix(in srgb, var(--color-white) 10%, transparent);
+}
+.scope .calcFoot .go {
+  margin-left: auto;
+  background: var(--paper);
+  color: var(--brand);
+}
+.scope .calcFoot .back {
+  color: var(--on-brand);
+  background: color-mix(in srgb, var(--color-white) 10%, transparent);
+}
+.scope .achShelf {
+  position: absolute;
+  inset: auto 12px 0;
+  height: 52px;
+  padding: 18px 16px 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 0 0 20px 20px;
+  background: var(--under);
+  color: var(--brand);
+  font: var(--font-compact-control);
+  text-align: left;
+  transform: rotate(-1.2deg);
+}
+.scope .achShelf > svg {
+  margin-left: auto;
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.scope .calcStack.achActive .achShelf {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.scope .calcStack.achActive .achShelf > svg {
+  transform: rotate(180deg);
+}
+.scope .achChip {
+  border-radius: 6px;
+  padding: 2px 6px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font: var(--font-strong-caption);
+}
+.scope [data-ach-chip][hidden] {
+  display: none;
+}
+.scope .achPop[hidden] {
+  display: flex;
+  visibility: hidden;
+  pointer-events: none;
+}
+.scope .achPop.open {
+  animation: card-in 0.22s ease-out;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.scope .achPop .top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.scope .achPop h4 {
+  margin: 0;
+  font: var(--font-calculator-heading);
+}
+.scope .achPop .tot {
+  font: var(--font-control-icon);
+  color: var(--brand);
+  white-space: nowrap;
+}
+.scope .achList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3px 16px;
+  min-height: 0;
+  align-content: start;
+}
+.scope .achOlymp {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.scope .achLabel {
+  font: var(--font-supporting-copy);
+  color: var(--ink);
+}
+.scope .olympCaption {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.scope .achUnit {
+  border: 0;
+  margin: 0;
+  padding: 2px 0;
+  min-width: 0;
+}
+.scope .achCheck {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-brand) 5%, transparent);
+  cursor: pointer;
+  font-size: var(--text-supporting);
+}
+.scope .achCheck input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.scope .achCheck .toggleTrack {
+  width: 28px;
+  height: 16px;
+  border-radius: 20px;
+  background: var(--color-toggle-track);
+  padding: 2px;
+  transition: background 0.15s;
+}
+.scope .achCheck .toggleTrack::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-white);
+  transition: transform 0.15s;
+}
+.scope .achCheck input:checked ~ .toggleTrack {
+  background: var(--brand);
+}
+.scope .achCheck input:checked ~ .toggleTrack::before {
+  transform: translateX(12px);
+}
+.scope .achCheck:has(input:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.scope .achCheck b {
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+.scope .achSelect {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-supporting);
+  min-height: 36px;
+}
+.scope .achSelect > span {
+  flex: 1;
+  min-width: 0;
+}
+.scope .achSelect .achPicker {
+  width: 60%;
+}
+.scope .achPicker summary > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.scope .achPicker {
+  position: relative;
+  min-width: 0;
+  color: var(--on-brand);
+}
+.scope .achPicker > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-brand) 7%, transparent);
+  color: inherit;
+  font: var(--font-compact-select);
+  list-style: none;
+  cursor: pointer;
+}
+.scope .achPicker > summary::-webkit-details-marker {
+  display: none;
+}
+.scope .achPicker > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin: -4px 2px 0 4px;
+}
+.scope .achPicker[open] {
+  z-index: 4;
+}
+.scope .achPicker[open] > summary {
+  background: color-mix(in srgb, var(--color-brand) 12%, transparent);
+}
+.scope .achPicker[open] > summary::after {
+  transform: rotate(225deg);
+  margin-top: 3px;
+}
+.scope .achOptions {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: auto;
+  right: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: min(270px, calc(100vw - 64px));
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: var(--shadow-select-popover);
+}
+.scope .achPicker.up .achOptions {
+  top: auto;
+  bottom: calc(100% + 5px);
+}
+.scope .achOptions button {
+  display: block;
+  width: 100%;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: 6px;
+  text-align: left;
+  color: var(--on-brand);
+  background: transparent;
+  font: var(--font-select-option);
+  white-space: nowrap;
+}
+.scope .achOptions button[aria-selected="true"],
+.scope .achOptions button:hover,
+.scope .achOptions button:focus-visible {
+  background: color-mix(in srgb, var(--color-brand) 9%, transparent);
+}
+.scope .achPicker summary:focus-visible {
+  outline: 2px solid var(--color-input-focus);
+  outline-offset: 2px;
+}
+.scope .achCounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.scope .achCountRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-brand) 5%, transparent);
+  font-size: var(--text-supporting);
+  line-height: 1.3;
+}
+.scope .achCountRow b {
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  color: var(--brand);
+  white-space: nowrap;
+}
+.scope .achCounter {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  background: transparent;
+  border-radius: 7px;
+}
+.scope .achCounter button {
+  width: 27px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--on-brand);
+  background: none;
+  font-size: var(--text-size-19);
+}
+.scope .achCounter button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-brand) 9%, transparent);
+}
+.scope .achCounter button:active:not(:disabled) {
+  background: color-mix(in srgb, var(--color-brand) 16%, transparent);
+}
+.scope .achCounter button:disabled {
+  opacity: 0.3;
+}
+.scope .achCounter input {
+  width: 23px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  text-align: center;
+  background: transparent;
+  color: var(--on-brand);
+  font: var(--font-control-value);
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.scope .achCounter input::-webkit-inner-spin-button,
+.scope .achCounter input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.scope .achPop .calcFoot {
+  border-top-color: var(--brand-line);
+}
+.scope .achPop .calcFoot .go {
+  background: var(--brand);
+  color: var(--color-white);
+}
+.scope .achPop .calcFoot .back {
+  background: color-mix(in srgb, var(--color-brand) 7%, transparent);
+  color: var(--brand);
+}
+@media (prefers-reduced-motion: reduce) {
+  .scope .achPop.open {
+    animation: none;
+  }
+}
+.scope .mobileShelfLabel,
+.scope .compactSubject,
+.scope .mobileScoreHint,
+.scope .achMobileLabel,
+.scope .achMobileTotal {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .scope .calc2.tilt {
+    transform: none;
+  }
+
+  .scope .achList {
+    gap: 3px 12px;
+  }
+
+  .scope .sgrid {
+    gap: 6px;
+  }
+}
+
+@media (640px < width <= 980px) {
+  .desktopEditor .scope .achPop[hidden],
+  .desktopEditor .scope .calc2.showAch .calcFace {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .desktopEditor {
+    display: none;
+  }
+
+  .mobileEditor {
+    display: block;
+  }
+
+  .scope .calcStack {
+    padding-bottom: 47px;
+  }
+
+  .scope .achShelf {
+    inset-inline: 9px;
+    height: 57px;
+    padding: 15px 15px 7px;
+    transform: rotate(-1.4deg);
+    box-shadow: var(--shadow-summary-card);
+  }
+
+  .scope .desktopShelfLabel,
+  .scope .calcFoot .next,
+  .scope .calcFoot .back,
+  .scope .achPop[hidden],
+  .scope .calc2.showAch .calcFace {
+    display: none;
+  }
+
+  .scope.editorMode {
+    --editor-surface: var(--color-brand);
+    --editor-tab-text: var(--color-on-action);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-self: start;
+    max-height: 100%;
+    min-height: 0;
+  }
+
+  .scope.editorMode[data-editor-view="achievements"] {
+    --editor-surface: var(--color-surface);
+    --editor-tab-text: var(--color-action);
+  }
+
+  .scope.editorMode .calcStack {
+    min-height: 0;
+    padding-bottom: 0;
+    border-radius: 0 0 18px 18px;
+    background: var(--editor-surface);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .scope.editorMode .calc2 {
+    padding: 12px;
+  }
+
+  .scope.editorMode .calc2,
+  .scope.editorMode .calc2.showAch {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .scope.editorMode .calcHead {
+    display: none;
+  }
+
+  .scope.editorMode .sc :is(button, input) {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .scope.editorMode .sc.on {
+    background: rgb(255 255 255 / 15%);
+  }
+
+  .scope.editorMode .sc input {
+    width: 38px;
+    background: rgb(255 255 255 / 16%);
+  }
+
+  .scope.editorMode .sc input:focus {
+    background: var(--paper);
+    color: var(--brand);
+    outline: 2px solid var(--inst);
+    outline-offset: 0;
+  }
+
+  .scope.editorMode .sc input:focus::placeholder {
+    color: var(--color-muted);
+  }
+
+  .scope.editorMode .sc.bad input:focus {
+    background: var(--color-score-low-background);
+    color: var(--color-score-low-text);
+  }
+
+  .scope.editorMode .sc.warn input:focus {
+    background: var(--color-score-borderline-background);
+    color: var(--color-score-borderline-text);
+  }
+
+  .scope.editorMode .achPop.open {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scope.editorMode .calcFace,
+    .scope.editorMode .achPop.open {
+      animation: editor-panel-in 150ms ease-out;
+    }
+  }
+
+  .scope.editorMode .achPop .tot {
+    display: inline;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .scope.editorMode .achShelf {
+    display: none;
+  }
+
+  .scope.editorMode .calcFoot {
+    border-top: 0;
+    padding-top: 4px;
+  }
+
+  .scope .calc2 {
+    padding: 16px;
+    border-radius: 20px;
+    background: var(--gradient-calculator-panel);
+    box-shadow: var(--shadow-calculator-panel);
+    scroll-margin-top: 12px;
+  }
+
+  .scope .calc2.showAch {
+    background: var(--paper);
+  }
+
+  .scope .calcHead h3,
+  .scope .achPop h4 {
+    font-size: var(--text-panel-title);
+  }
+
+  .scope .calcHead .sub2 {
+    display: none;
+  }
+
+  .scope .calcBody {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    margin: 0;
+  }
+
+  .scope .calcErr {
+    position: static;
+    order: -1;
+    width: auto;
+    min-height: 32px;
+    height: auto;
+    margin-bottom: 6px;
+    clip-path: none;
+    color: var(--brand-mute);
+    font-size: var(--text-small);
+    line-height: 16px;
+    white-space: normal;
+  }
+
+  .scope .mobileScoreHint {
+    display: inline;
+  }
+
+  .scope .calcErr[data-warning] { color: var(--color-input-warning-on-blue); }
+  .scope .calcErr[data-invalid] { color: var(--color-input-error-on-blue); }
+
+  .scope .sgrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .scope .sc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 8px;
+    padding-inline: 8px;
+  }
+
+  .scope .sc > button {
+    min-height: 48px;
+    grid-column: 1 / -1;
+    padding: 8px 0;
+    font-size: var(--text-supporting);
+  }
+
+  .scope .sc > button span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .scope .sc.on > button {
+    grid-column: 1;
+  }
+
+  .scope .sc input {
+    width: 36px;
+    height: 36px;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-size: var(--text-body);
+    background: color-mix(in srgb, var(--color-white) 15%, transparent);
+  }
+
+  .scope .sc:is(:focus-within, :hover) .scNote:not([hidden]) {
+    display: none;
+  }
+
+  .scope .calcFoot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scope .calcFoot a,
+  .scope .calcFoot button {
+    padding: 8px 6px;
+    gap: 4px;
+    font-size: var(--text-small);
+    white-space: normal;
+  }
+
+  .scope .calcFoot .go {
+    margin-left: 0;
+  }
+
+  .scope .calcFoot svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .scope .mobileShelfLabel {
+    display: inline;
+  }
+
+  .scope .achPop .tot,
+  .scope .achDesktopLabel {
+    display: none;
+  }
+
+  .scope .achMobileLabel {
+    display: inline;
+  }
+
+  .scope .achMobileTotal {
+    display: block;
+    margin: 6px 0 0;
+    color: var(--ink-2);
+    font: var(--font-compact-copy);
+  }
+
+  .scope .achList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .scope .achUnit {
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .scope .achCheck,
+  .scope .achSelect {
+    min-height: 52px;
+    padding: 4px 0;
+    font-weight: var(--weight-semibold);
+    background: none;
+  }
+
+  .scope .achSelect {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(92px, 42%);
+    gap: 8px;
+  }
+
+  .scope .achFieldLabel > .achLabel {
+    font-weight: var(--weight-semibold);
+  }
+
+  .scope .achPicker > summary {
+    min-height: 44px;
+  }
+
+  .scope .achSelect .achPicker {
+    width: 100%;
+  }
+
+  .scope .achSelect:has(.achPicker[open]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scope .achPicker .achOptions {
+    position: static;
+    width: 100%;
+    max-width: none;
+    margin-top: 4px;
+    border: 1px solid var(--line);
+    box-shadow: none;
+  }
+
+  .scope .achOlymp {
+    padding-top: 10px;
+  }
+
+  .scope .olympCaption .achLabel {
+    font-weight: var(--weight-semibold);
+  }
+
+  .scope .achPicker summary > span,
+  .scope .achOptions button {
+    white-space: normal;
+  }
+
+  .scope .achOptions button {
+    min-height: 44px;
+  }
+
+  .scope .achCounts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .scope .achCountRow {
+    min-height: 52px;
+    padding: 4px 8px;
+  }
+
+  .scope .achCounter button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .scope .achCounter input {
+    width: 26px;
+    height: 44px;
+    font-size: var(--text-body);
+  }
+}
+@media (max-width: 420px) {
+  .scope .sc > button {
+    font-size: var(--text-small);
+  }
+
+  .scope .sc input {
+    width: 34px;
+  }
+}
+
+@media (max-width: 400px) {
+  .scope .sc.on .subjectCaption {
+    display: none;
+  }
+
+  .scope .sc.on .compactSubject {
+    display: inline;
+  }
+}
+
+@media (max-width: 360px) {
+  .scope .sc .subjectCaption {
+    display: none;
+  }
+
+  .scope .sc .compactSubject {
+    display: inline;
+  }
+}
+
+.scope .achShelf[hidden] {
+  display: none;
+}

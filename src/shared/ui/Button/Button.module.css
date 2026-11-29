@@ -1,0 +1,44 @@
+.button {
+  display: var(--button-display, inline-flex);
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--button-padding, 15px 24px);
+  border-radius: 999px;
+  border: 0;
+  font: var(--font-button);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button:where(button) {
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+.secondary {
+  background: var(--color-surface-blue);
+  color: var(--color-action);
+}
+
+.secondary:hover {
+  background: var(--color-blue-light);
+}
+
+.primary:hover {
+  background: color-mix(
+    in oklab,
+    var(--color-action) 86%,
+    var(--button-hover-mix, var(--color-on-action))
+  );
+}
+
+.button svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}

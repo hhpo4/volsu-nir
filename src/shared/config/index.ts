@@ -1,1 +1,1 @@
-export { ROUTES } from "./routes";
+export { ANCHORS, ROUTES, SECTION_IDS } from "./routes";

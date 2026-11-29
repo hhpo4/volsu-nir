@@ -1,0 +1,64 @@
+.info {
+  position: relative;
+  top: -0.12em;
+  display: inline-block;
+  flex: none;
+  color: var(--color-brand);
+}
+
+.info > button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface-blue);
+  color: inherit;
+  font: var(--font-info-icon);
+  cursor: pointer;
+}
+
+.inline {
+  top: 0;
+  margin-left: 3px;
+  vertical-align: middle;
+}
+
+.inline > button {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  font: var(--font-short-label);
+}
+
+.inline > button::after {
+  position: absolute;
+  inset: -6px;
+  content: "";
+}
+
+.content:popover-open {
+  position: fixed;
+  inset: auto;
+  z-index: 5;
+  display: block;
+  width: 260px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 120px);
+  margin: 8px 0 0;
+  padding: 12px 14px;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 14px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: var(--font-info-copy);
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: var(--shadow-info-popover);
+  position-area: bottom span-right;
+  position-try-fallbacks:
+    flip-inline,
+    flip-block,
+    flip-inline flip-block;
+}

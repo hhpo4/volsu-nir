@@ -1,23 +1,103 @@
 .header {
-  padding-block: 1.25rem;
-  margin-bottom: clamp(2rem, 5vw, 4rem);
+  position: sticky;
+  z-index: 20;
+  inset-block-start: 0;
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
+  line-height: normal;
 }
 
 .inner {
   display: flex;
-  flex-wrap: wrap;
+  min-height: var(--header-height);
   align-items: center;
-  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+  gap: 1.5rem;
 }
 
 .brand {
-  font-size: 1.5rem;
-  font-weight: 700;
-  text-decoration: none;
+  display: block;
+  width: fit-content;
 }
 
-.label {
+.logo {
+  display: block;
+  width: auto;
+  height: 3.375rem;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--text-control);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.625rem;
   color: var(--color-muted);
+}
+
+.navLink:hover,
+.navLink[aria-current="page"],
+.navLink[data-active="true"] {
+  background: color-mix(in oklab, var(--color-brand) 9%, var(--color-surface));
+  color: var(--color-brand);
+}
+
+.askLink {
+  --button-padding: 13px 20px;
+  --button-hover-mix: #000;
+  margin-left: 20px;
+}
+
+.toggle {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .toggle {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--color-page);
+    color: var(--color-text);
+    font: var(--font-control-icon);
+    cursor: pointer;
+  }
+
+  .toggle:focus-visible {
+    outline: 3px solid var(--color-action);
+    outline-offset: 4px;
+  }
+
+  .menu {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.625rem;
+    padding: 0.625rem var(--content-gutter) 1rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-navigation);
+  }
+
+  .navigation[data-open="true"] .menu {
+    display: flex;
+  }
+
+  .askLink {
+    --button-display: none;
+  }
 }
