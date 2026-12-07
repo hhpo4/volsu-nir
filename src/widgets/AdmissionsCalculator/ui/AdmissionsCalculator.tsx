@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { achievementPoints, entryMinimum } from "@/entities/admissions";
 import { subjectNames } from "@/entities/admissions";
 import type {
@@ -49,6 +49,11 @@ function alignSubjectNote(cell: HTMLElement) {
 }
 
 type CalculatorProps = { rules: AdmissionRules; onScoresChange?: () => void; scoreHint?: string };
+/**
+ * Своя лицевая сторона вместо ввода баллов ЕГЭ (например, для внутренних экзаменов).
+ * Достижения на обороте остаются общими: они учитываются при любом способе поступления.
+ */
+type CalculatorFace = { content: ReactNode; name: string };
 type MobileSummary = "full" | "scores";
 
 export function AdmissionsCalculator({
@@ -58,8 +63,15 @@ export function AdmissionsCalculator({
   mobileSummary = "full",
   onScoresChange,
   scoreHint,
-}: CalculatorProps & { href?: string | null; compactOnMobile?: boolean; mobileSummary?: MobileSummary }) {
+  face,
+}: CalculatorProps & {
+  href?: string | null;
+  compactOnMobile?: boolean;
+  mobileSummary?: MobileSummary;
+  face?: CalculatorFace;
+}) {
   const editorProps = { rules, href, onScoresChange, scoreHint };
+  if (face) return <InlineCalculator {...editorProps} face={face} />;
   if (!compactOnMobile) return <InlineCalculator {...editorProps} />;
 
   return (
@@ -172,10 +184,12 @@ function InlineCalculator({
   onResults,
   onScoresChange,
   scoreHint,
+  face,
 }: CalculatorProps & {
   href: string | null;
   inDialog?: boolean;
   onResults?: () => void;
+  face?: CalculatorFace;
 }) {
   const state = useAdmissionState();
   const EditorHeading = inDialog ? "h3" : "h2";
@@ -285,7 +299,7 @@ function InlineCalculator({
             aria-selected={!showAchievements}
             tabIndex={showAchievements ? -1 : 0}
             onClick={() => switchStep(false)}
-          >ЕГЭ</button>
+          >{face?.name ?? "ЕГЭ"}</button>
           <button
             type="button"
             role="tab"
@@ -313,6 +327,10 @@ function InlineCalculator({
             aria-labelledby={inDialog ? `${id}-scores-tab` : undefined}
             tabIndex={inDialog && !showAchievements ? 0 : undefined}
           >
+            {face ? (
+              face.content
+            ) : (
+              <>
             <div className={styles.calcHead}>
               <EditorHeading className={styles.editorHeading} tabIndex={-1}>Твои баллы ЕГЭ</EditorHeading>
               <p className={styles.sub2}>{scoreHint ?? subjectHint}</p>
@@ -446,6 +464,8 @@ function InlineCalculator({
                   ` · ещё ${warnings.length - 1}`}
               </div>
             </div>
+              </>
+            )}
             <div className={styles.calcFoot}>
               <Button
                 variant="secondary"
@@ -505,7 +525,7 @@ function InlineCalculator({
                 className={styles.back}
                 onClick={() => switchStep(false)}
               >
-                <ArrowRight /> Баллы
+                <ArrowRight /> {face?.name ?? "Баллы"}
               </Button>
               {resultsAction}
             </div>
@@ -518,13 +538,13 @@ function InlineCalculator({
         >
           <span className={styles.desktopShelfLabel}>
             {showAchievements
-              ? "Баллы ЕГЭ"
+              ? face?.name ?? "Баллы ЕГЭ"
               : changedStep
                 ? "Достижения"
                 : "Следом — достижения"}
           </span>
           <span className={styles.mobileShelfLabel}>
-            {showAchievements ? "Баллы ЕГЭ" : "Достижения"}
+            {showAchievements ? face?.name ?? "Баллы ЕГЭ" : "Достижения"}
           </span>
           {!showAchievements && bonus > 0 && (
             <b className={styles.achChip}>+{bonus}</b>

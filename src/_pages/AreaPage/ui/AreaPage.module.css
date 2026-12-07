@@ -1,0 +1,265 @@
+.scope {
+  --brand: var(--color-brand);
+  --inst: var(--color-blue-light);
+  --on-brand: var(--color-on-action);
+  --paper: var(--color-surface);
+  --warm: var(--color-page);
+  --under: var(--color-surface-blue);
+  --ink: var(--color-text);
+  --ink-2: var(--color-muted);
+  --r: 22px;
+  min-width: 0;
+  line-height: normal;
+}
+
+.aHero {
+  padding: 40px 0 72px;
+  overflow-x: clip;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.heroEntry {
+  min-width: 0;
+}
+
+.aHero h1 {
+  font: var(--font-page-heading);
+  margin: 16px 0 20px;
+  letter-spacing: -0.03em;
+}
+
+.sub {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 520px;
+  margin: 0;
+}
+
+.sect {
+  padding-block: var(--section-space);
+}
+
+.white {
+  background: var(--paper);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 6px;
+}
+
+.headingRow {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 6px;
+}
+
+.sectionHeader .headingRow {
+  margin-top: 0;
+}
+
+.headingRow h2 {
+  margin: 0;
+}
+
+.headingInfo {
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: 0;
+}
+
+.headingInfo button {
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.instituteLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.instituteChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--warm);
+}
+
+.institutePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--warm);
+  color: var(--ink);
+  font-size: var(--text-supporting);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.institutePill i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.institutePill svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--brand);
+  transition: transform 150ms ease;
+}
+
+.institutePill:hover {
+  border-color: var(--inst);
+  background: var(--under);
+  color: var(--brand);
+}
+
+.institutePill:hover svg {
+  transform: translateX(3px);
+}
+
+/* Трёхрядная спокойная бегущая лента профессий на ширину контейнера */
+.marqueeWrap {
+  display: grid;
+  gap: 12px;
+  margin-top: var(--section-content-gap);
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.marqueeRow {
+  display: flex;
+  overflow: hidden;
+}
+
+.marqueeTrack {
+  display: flex;
+  flex: none;
+  gap: 12px;
+  padding-right: 12px;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.marqueeReverse {
+  animation-direction: reverse;
+  animation-duration: 48s;
+}
+
+.rowTone2 {
+  animation-duration: 38s;
+}
+
+.profChip {
+  flex: none;
+  padding: 12px 18px;
+  border: 1px solid color-mix(in oklab, var(--brand) 10%, transparent);
+  border-radius: 14px;
+  background: var(--paper);
+  font-weight: 600;
+  font-size: var(--text-control);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.rowTone1 .profChip {
+  background: var(--under);
+  border-color: color-mix(in oklab, var(--brand) 16%, transparent);
+  color: var(--brand);
+}
+
+.rowTone2 .profChip {
+  background: color-mix(in oklab, var(--color-heading-accent) 28%, var(--paper));
+  border-color: color-mix(in oklab, var(--color-heading-accent) 55%, transparent);
+  color: var(--ink);
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeWrap {
+    mask-image: none;
+    padding-inline: 20px;
+  }
+
+  .marqueeTrack {
+    animation: none;
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+  }
+
+  .profChip[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@media (max-width: 1040px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .aHero {
+    padding: 20px 0 44px;
+  }
+
+  .heroGrid > div:first-child > nav:first-child {
+    display: none;
+  }
+
+  .aHero h1 {
+    margin: 0 0 10px;
+  }
+
+  .sub {
+    font-size: var(--text-supporting);
+    line-height: 1.4;
+    color: var(--color-on-image);
+  }
+
+  .profChip {
+    padding: 9px 14px;
+    font-size: var(--text-supporting);
+  }
+}

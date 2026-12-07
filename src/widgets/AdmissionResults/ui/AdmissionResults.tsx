@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import type {
@@ -9,7 +10,7 @@ import type {
 } from "@/entities/admissions";
 import { admissionScore, passingScore } from "@/entities/admissions";
 import { areaDirectory, InstituteMark, institutes } from "@/entities/area";
-import { SECTION_IDS } from "@/shared/config";
+import { ROUTES, SECTION_IDS } from "@/shared/config";
 import { pluralRu } from "@/shared/lib";
 import { HeadingAccent } from "@/shared/ui/HeadingAccent";
 import { InfoPopover } from "@/shared/ui/InfoPopover";
@@ -176,20 +177,27 @@ export function AdmissionResults({
   const groups = byInstitute
     ? Object.entries(institutes)
         .sort(([, a], [, b]) => a.name.localeCompare(b.name, "ru"))
-        .map(([id, institute]) => ({
-          key: `institute:${id}`,
-          name: institute.name,
-          abbreviation: "showFullName" in institute ? undefined : id,
-          anchor: SECTION_IDS.instituteGroup(institute.slug),
-          includes: (direction: AdmissionDirection) => direction.inst === id,
-        }))
+        .map(([id, institute]) => {
+          const showFull = "showFullName" in institute && institute.showFullName;
+          return {
+            key: `institute:${id}`,
+            name: showFull ? institute.name : id,
+            fullName: showFull ? undefined : institute.name,
+            color: institute.color,
+            href: ROUTES.institute(institute.slug),
+            anchor: SECTION_IDS.instituteGroup(institute.slug),
+            includes: (direction: AdmissionDirection) => direction.inst === id,
+          };
+        })
     : data.areas.map(({ name }) => {
         const area = areaDirectory.find((item) => item.name === name);
         const slug = area?.slug ?? name.replaceAll(" ", "-");
         return {
           key: `area:${name}`,
           name,
-          abbreviation: undefined,
+          fullName: undefined,
+          color: undefined,
+          href: ROUTES.area(slug),
           anchor: SECTION_IDS.areaGroup(slug),
           includes: (direction: AdmissionDirection) => direction.area === name,
         };
@@ -215,6 +223,7 @@ export function AdmissionResults({
     const url = new URL(window.location.href);
     if (url.searchParams.get(key) === value) url.searchParams.delete(key);
     else url.searchParams.set(key, value);
+    if (key === "group") url.hash = "";
     window.history.replaceState(null, "", url);
   }
 
@@ -237,7 +246,7 @@ export function AdmissionResults({
         >
           <span id={titleId}>
             {!state
-              ? <>Внутренние <HeadingAccent variant="marker">экзамены</HeadingAccent></>
+              ? <>Все <HeadingAccent variant="marker">направления</HeadingAccent></>
               : showMatches
                 ? displayed.length > 0
                   ? <>Тебе <HeadingAccent variant="marker">подходят</HeadingAccent></>
@@ -279,7 +288,7 @@ export function AdmissionResults({
               onChange={changeGrouping}
               size="sm"
               options={[
-                { value: "area", label: "Области" },
+                { value: "area", label: "Сферы" },
                 { value: "institute", label: "Институты" },
               ]}
             />
@@ -324,8 +333,21 @@ export function AdmissionResults({
               <div className={styles.areaHead}>
                 <div className={byInstitute ? `${styles.areaTitle} ${styles.instituteTitle}` : styles.areaTitle}>
                   <h3 className={styles.areaHeading}>
-                    {group.name.replace("Естественно", "Естественно\u00ad").replace("Социогумани", "Социогумани\u00ad")}
-                    {group.abbreviation && <span className={styles.instituteAbbreviation}> ({group.abbreviation})</span>}
+                    <Link href={group.href} className={styles.groupHeadingLink}>
+                      {group.color && (
+                        <i
+                          className={styles.instituteColor}
+                          aria-hidden="true"
+                          style={{ backgroundColor: group.color }}
+                        />
+                      )}
+                      <span className={styles.groupHeadingMain}>
+                        {group.name.replace("Естественно", "Естественно\u00ad").replace("Социогумани", "Социогумани\u00ad")}
+                      </span>
+                      {group.fullName && (
+                        <span className={styles.instituteFullName}>{group.fullName}</span>
+                      )}
+                    </Link>
                   </h3>
                   <span
                     className={styles.cnt}

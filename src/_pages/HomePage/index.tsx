@@ -82,9 +82,6 @@ export function HomePage() {
                         {area.directionCount}{" "}
                         {pluralRu(area.directionCount, ["направление", "направления", "направлений"])}
                       </small>
-                      <div className={styles.marks}>
-                        {area.institutes.map((id) => <InstituteMark key={id} id={id} />)}
-                      </div>
                     </div>
                   </div>
                 </>
@@ -92,12 +89,15 @@ export function HomePage() {
 
               return (
                 <li key={area.slug}>
-                  <Link
-                    className={styles.card}
-                    href={`${catalogue}#${SECTION_IDS.areaGroup(area.slug)}`}
-                  >
+                  <Link className={styles.card} href={ROUTES.area(area.slug)}>
                     {card}
                   </Link>
+                  {/* Вне ссылки карточки: метки институтов — свои ссылки, вложенные ссылки недопустимы. */}
+                  <div className={styles.marks}>
+                    {area.institutes.map((id) => (
+                      <InstituteMark key={id} id={id} interactive />
+                    ))}
+                  </div>
                 </li>
               );
             })}

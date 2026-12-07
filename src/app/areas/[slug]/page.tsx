@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getAdmissionsData } from "@/entities/admissions/index.server";
 import { areas } from "@/entities/area/index.server";
+import { AreaPage } from "@/pages/AreaPage";
 import { ROUTES, SECTION_IDS } from "@/shared/config";
 import { ButtonLink } from "@/shared/ui/Button";
 import { RouteStatus } from "@/shared/ui/RouteStatus";
@@ -22,11 +24,15 @@ async function getArea({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const area = await getArea(props);
+  if (area.page) return { title: `${area.name} в ВолГУ` };
   return { title: area.name, robots: { index: false } };
 }
 
 export default async function Page(props: Props) {
   const area = await getArea(props);
+  if (area.page) {
+    return <AreaPage area={area} data={getAdmissionsData()} />;
+  }
   const group = SECTION_IDS.areaGroup(area.slug);
   return (
     <RouteStatus title={area.name} description="Страница этой области готовится.">

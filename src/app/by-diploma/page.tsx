@@ -3,9 +3,9 @@ import { getAdmissionsData } from "@/entities/admissions/index.server";
 import { NavigatorPage } from "@/pages/NavigatorPage";
 
 export const metadata: Metadata = {
-  title: "После колледжа или вуза",
+  title: "Внутренние экзамены",
 };
 
 export default function Page() {
-  return <NavigatorPage mode="by-diploma" data={getAdmissionsData()} />;
+  return <NavigatorPage mode="internal" data={getAdmissionsData()} />;
 }

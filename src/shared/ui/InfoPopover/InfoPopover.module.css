@@ -89,3 +89,16 @@
   background: transparent;
   font: inherit;
 }
+
+.popoverLink {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--color-action);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline 1.5px color-mix(in oklab, var(--color-action) 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.popoverLink:hover {
+  text-decoration-color: currentColor;
+}

@@ -28,6 +28,11 @@
 }
 
 .interactive button:is(:hover, :focus-visible) .mark,
-.interactive:has(:popover-open) .mark {
+.interactive:has(:popover-open) .mark,
+.directLink:is(:hover, :focus-visible) .mark {
   color: var(--color-action);
+}
+
+.directLink {
+  text-decoration: none;
 }

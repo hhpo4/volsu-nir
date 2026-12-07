@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
+import { useAdmissionState } from "@/entities/admissions";
 import { ANCHORS, ROUTES } from "@/shared/config";
 import { ButtonLink } from "@/shared/ui/Button";
 import styles from "./Header.module.css";
@@ -11,8 +12,8 @@ const PAGES_WITH_CONTACTS = new Set<string>([
   ROUTES.home,
   ROUTES.navigator,
   ROUTES.byDiploma,
-  ROUTES.special,
   ROUTES.area("programming"),
+  ROUTES.institute("imit"),
 ]);
 
 export function HeaderNavigation() {
@@ -20,6 +21,8 @@ export function HeaderNavigation() {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const hasLocalContacts = PAGES_WITH_CONTACTS.has(pathname);
+  const { track } = useAdmissionState();
+  const directionsHref = track === "internal" ? ROUTES.byDiploma : ROUTES.navigator;
 
   return (
     <div
@@ -60,16 +63,10 @@ export function HeaderNavigation() {
         )}
         <Link
           className={styles.navLink}
-          href={ROUTES.navigator}
-          aria-current={pathname === ROUTES.navigator ? "page" : undefined}
-          onClick={() => setOpen(false)}
-        >
-          ЕГЭ-калькулятор
-        </Link>
-        <Link
-          className={styles.navLink}
-          href={ROUTES.catalog}
+          href={directionsHref}
           data-active={
+            pathname === ROUTES.navigator ||
+            pathname === ROUTES.byDiploma ||
             pathname.startsWith("/areas/") ||
             pathname.startsWith("/directions/") ||
             pathname.startsWith("/institutes/")

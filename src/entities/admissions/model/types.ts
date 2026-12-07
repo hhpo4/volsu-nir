@@ -15,9 +15,13 @@ export const subjectNames = {
 export type Subject = keyof typeof subjectNames;
 export type Scores = Partial<Record<Subject, number>>;
 export type AchievementValue = boolean | string | Record<string, number>;
+// Способ поступления, общий для всего сайта: по ЕГЭ или по внутренним экзаменам ВолГУ
+// (после колледжа, после вуза и особые категории сдают одни и те же экзамены).
+export type AdmissionTrack = "ege" | "internal";
 export type AdmissionState = {
   scores: Scores;
   ach: Record<string, AchievementValue>;
+  track?: AdmissionTrack;
 };
 export type Achievement = {
   id: string;

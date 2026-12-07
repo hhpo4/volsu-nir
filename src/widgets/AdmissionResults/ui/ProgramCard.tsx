@@ -17,9 +17,9 @@ import {
   subjectNames,
 } from "@/entities/admissions";
 import { InstituteMark } from "@/entities/area";
+import { ROUTES } from "@/shared/config";
 import { pluralRu } from "@/shared/lib";
 import { ArrowRight } from "@/shared/ui/ArrowRight";
-import { InfoPopover } from "@/shared/ui/InfoPopover";
 import styles from "./AdmissionResults.module.css";
 
 const calculatorSubjects: Partial<Record<Subject, string>> = {
@@ -69,38 +69,18 @@ function SubjectBadges({
     <div className={styles.subjectSet}>
       {[...req, ...choice].map((subject) => {
         const required = req.includes(subject) || (!state && choice.length === 1);
+        const passed = Boolean(state && meetsMinimum(subject, direction, data, state.scores));
         const active = Boolean(
-          state &&
-            (required
-              ? meetsMinimum(subject, direction, data, state.scores)
-              : subject === bestChoice),
+          state && (required ? passed : subject === bestChoice),
         );
         const minimum = state ? undefined : directionMinimum(subject, direction, data);
         const fullName = state ? subjectNames[subject] : internalExamNames[subject];
         const visibleName = calculatorSubjects[subject] ?? subjectNames[subject];
         const role = required ? "обязательный" : "на выбор";
-        const description = `${fullName}, ${role}`;
-
-        if (!state) {
-          const minimumText = minimum === undefined ? "" : `, минимум ${minimum} баллов`;
-          const popoverText = `${fullName} — внутренний экзамен ВолГУ, ${role}${minimumText}.`;
-
-          return (
-            <span key={subject} className={styles.subjectTooltip}>
-              <InfoPopover
-                text={popoverText}
-                label={`${description}${minimumText}`}
-                triggerContent={
-                  <span className={`${styles.subjectBadge} ${styles.internalBadge}`}>
-                    <span className={styles.subjectName}>{visibleName}</span>
-                    {required && <span aria-hidden="true">*</span>}
-                    {minimum !== undefined && <b className={styles.examMinimum}>{minimum}</b>}
-                  </span>
-                }
-              />
-            </span>
-          );
-        }
+        const description =
+          minimum === undefined
+            ? `${fullName}, ${role}`
+            : `${fullName}, ${role}, минимум ${minimum} баллов`;
 
         return (
           <span
@@ -160,6 +140,7 @@ export function ProgramCard({
   const showPassing = Boolean(state) && !grouped;
   const pass = showPassing ? passingScore(direction, data) : null;
   const status = showPassing && state && showEstimate ? getScoreStatus(direction, state, data) : null;
+  const href = direction.href ?? ROUTES.direction(direction.slug);
 
   return (
     <article className={styles.dcard} data-tone={status?.tone}>
@@ -167,15 +148,11 @@ export function ProgramCard({
         <InstituteMark id={direction.inst} interactive className={styles.cardInstitute} />
       )}
       <Title className={styles.cardTitle}>
-        {direction.href ? (
-          <Link className={styles.cardLink} href={direction.href}>
-            {direction.name}
-          </Link>
-        ) : (
-          direction.name
-        )}
+        <Link className={styles.cardLink} href={href}>
+          {direction.name}
+        </Link>
       </Title>
-      {direction.href && <ArrowRight />}
+      <ArrowRight />
       <div className={styles.cardMetrics}>
         <div className={styles.cardFacts}>
           {showPassing && (

@@ -5,7 +5,8 @@ export const ROUTES = {
   navigator: "/navigator",
   catalog: "/navigator?view=all#results",
   byDiploma: "/by-diploma",
-  special: "/special",
+  // Особые категории сдают те же внутренние экзамены, поэтому это раздел их страницы.
+  special: "/by-diploma#special",
   direction: (slug: string) => `/directions/${encodeURIComponent(slug)}`,
 } as const;
 
@@ -17,6 +18,7 @@ export const SECTION_IDS = {
   instituteGroup: (slug: string) => `institute-${slug}`,
   campus: "tour",
   schedule: "schedule",
+  special: "special",
 } as const;
 
 export const ANCHORS = {

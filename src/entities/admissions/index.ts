@@ -19,6 +19,7 @@ export type {
   AdmissionDirection,
   AdmissionRules,
   AdmissionState,
+  AdmissionTrack,
   AdmissionsData,
   CalendarDate,
   Scores,
@@ -28,5 +29,6 @@ export {
   applyPrefilledScores,
   setAchievement,
   setAdmissionScore,
+  setAdmissionTrack,
   useAdmissionState,
 } from "./model/useAdmissionState";

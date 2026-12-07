@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
-import { getAdmissionsData } from "@/entities/admissions/index.server";
-import { NavigatorPage } from "@/pages/NavigatorPage";
+import { redirect } from "next/navigation";
+import { ROUTES } from "@/shared/config";
 
-export const metadata: Metadata = {
-  title: "Особые категории",
-};
-
+// Особые категории сдают те же внутренние экзамены: отдельной страницы больше нет.
 export default function Page() {
-  return <NavigatorPage mode="special" data={getAdmissionsData()} />;
+  redirect(ROUTES.special);
 }
