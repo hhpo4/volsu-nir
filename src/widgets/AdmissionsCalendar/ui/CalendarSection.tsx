@@ -6,11 +6,17 @@ import styles from "./AdmissionsCalendar.module.css";
 type CalendarSectionProps = {
   cohort: string;
   title: string;
+  defaultExpanded?: boolean;
   children: ReactNode;
 };
 
-export function CalendarSection({ cohort, title, children }: CalendarSectionProps) {
-  const [expanded, setExpanded] = useState(false);
+export function CalendarSection({
+  cohort,
+  title,
+  defaultExpanded = false,
+  children,
+}: CalendarSectionProps) {
+  const [expanded, setExpanded] = useState(defaultExpanded);
   const titleId = useId();
   const datesId = useId();
 

@@ -26,7 +26,7 @@ function load() {
         Object.hasOwn(subjectNames, key) &&
         typeof value === "number" &&
         Number.isInteger(value) &&
-        value > 0 &&
+        value >= 0 &&
         value <= 100
       )
         scores[key as Subject] = value;
@@ -73,13 +73,13 @@ export function useAdmissionState() {
 
 export function applyPrefilledScores(scores: Scores) {
   load();
-  update({ ...current, scores: { ...current.scores, ...scores } }, false);
+  update({ ...current, scores: { ...scores } }, false);
 }
 
 export function setAdmissionScore(subject: Subject, value: number | undefined) {
   load();
   const scores = { ...current.scores };
-  if (value) scores[subject] = value;
+  if (value !== undefined) scores[subject] = value;
   else delete scores[subject];
   update({ ...current, scores });
 }

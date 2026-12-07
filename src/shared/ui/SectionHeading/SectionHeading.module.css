@@ -21,3 +21,7 @@
   font: var(--font-section-heading);
   letter-spacing: -0.02em;
 }
+
+.compact {
+  font: var(--font-compact-section-heading);
+}

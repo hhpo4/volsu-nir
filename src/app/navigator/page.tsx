@@ -1,17 +1,30 @@
 import type { Metadata } from "next";
-import { ROUTES, SECTION_IDS } from "@/shared/config";
-import { ButtonLink } from "@/shared/ui/Button";
-import { RouteStatus } from "@/shared/ui/RouteStatus";
+import { redirect } from "next/navigation";
+import { getAdmissionsData } from "@/entities/admissions/index.server";
+import { parseScoresParam } from "@/entities/admissions";
+import { NavigatorPage } from "@/pages/NavigatorPage";
+import { ROUTES } from "@/shared/config";
 
 export const metadata: Metadata = {
   title: "ЕГЭ-калькулятор",
-  robots: { index: false },
 };
 
-export default function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    tab?: string | string[];
+    scores?: string | string[];
+  }>;
+}) {
+  const { tab, scores } = await searchParams;
+  if (tab === "college") redirect(ROUTES.byDiploma);
+  if (tab === "special") redirect(ROUTES.special);
   return (
-    <RouteStatus id={SECTION_IDS.results} title="ЕГЭ-калькулятор" description="Навигатор по направлениям готовится к запуску.">
-      <ButtonLink href={ROUTES.home}>На главную</ButtonLink>
-    </RouteStatus>
+    <NavigatorPage
+      mode="ege"
+      data={getAdmissionsData()}
+      prefilledScores={parseScoresParam(scores)}
+    />
   );
 }

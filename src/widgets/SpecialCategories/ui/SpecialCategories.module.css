@@ -1,0 +1,40 @@
+.feats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: var(--section-content-gap);
+}
+
+.feats > div {
+  background: var(--color-page);
+  border-radius: 20px;
+  padding: 22px 24px;
+}
+
+.featWide {
+  grid-column: auto;
+}
+
+.feats h3 {
+  display: block;
+  font: var(--font-item-heading);
+  margin: 0 0 6px;
+}
+
+.feats span {
+  color: var(--color-muted);
+  line-height: 1.5;
+  font-size: var(--text-supporting);
+}
+
+@media (max-width: 1040px) {
+  .feats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .feats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

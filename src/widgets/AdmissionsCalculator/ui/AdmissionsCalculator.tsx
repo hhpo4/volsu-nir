@@ -48,35 +48,48 @@ function alignSubjectNote(cell: HTMLElement) {
   note.style.setProperty("--note-shift", `${shift}px`);
 }
 
-type CalculatorProps = { rules: AdmissionRules; href?: string };
+type CalculatorProps = { rules: AdmissionRules; onScoresChange?: () => void; scoreHint?: string };
+type MobileSummary = "full" | "scores";
 
 export function AdmissionsCalculator({
   rules,
   href = `${ROUTES.navigator}${ANCHORS.results}`,
   compactOnMobile = false,
-}: CalculatorProps & { compactOnMobile?: boolean }) {
-  if (!compactOnMobile) return <InlineCalculator rules={rules} href={href} />;
+  mobileSummary = "full",
+  onScoresChange,
+  scoreHint,
+}: CalculatorProps & { href?: string | null; compactOnMobile?: boolean; mobileSummary?: MobileSummary }) {
+  const editorProps = { rules, href, onScoresChange, scoreHint };
+  if (!compactOnMobile) return <InlineCalculator {...editorProps} />;
 
   return (
     <>
       <div className={styles.desktopEditor}>
-        <InlineCalculator rules={rules} href={href} />
+        <InlineCalculator {...editorProps} />
       </div>
-      <MobileCalculator rules={rules} href={href} />
+      <MobileCalculator {...editorProps} summary={mobileSummary} />
     </>
   );
 }
 
-function MobileCalculator({ rules, href }: { rules: AdmissionRules; href: string }) {
+function MobileCalculator({
+  rules,
+  href,
+  onScoresChange,
+  scoreHint,
+  summary,
+}: CalculatorProps & { href: string | null; summary: MobileSummary }) {
   const state = useAdmissionState();
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [editing, setEditing] = useState(false);
   const titleId = useId();
-  const scoreEntries = subjects.filter(
-    (subject) => (state.scores[subject] ?? 0) >= entryMinimum(subject, rules),
-  );
+  const scoreEntries = subjects.filter((subject) => state.scores[subject] !== undefined);
   const bonus = Math.min(achievementPoints(state, rules), rules.achievementsCap);
+  const hasScores = scoreEntries.length > 0;
+  const fullSummary = summary === "full";
+  const visibleScores = fullSummary ? scoreEntries.slice(0, 3) : scoreEntries;
+  const showBonus = fullSummary || bonus > 0;
 
   useEffect(() => {
     const mobile = window.matchMedia("(max-width: 640px)");
@@ -89,19 +102,26 @@ function MobileCalculator({ rules, href }: { rules: AdmissionRules; href: string
 
   return (
     <div className={styles.mobileEditor}>
-      <div className={styles.scoreSummary}>
-        <h3>Баллы ЕГЭ и достижения</h3>
-        <div className={styles.scoreSummaryStats}>
-          {scoreEntries.length === 0 ? (
-            <span>Баллы ЕГЭ пока не введены</span>
-          ) : (
-            scoreEntries.slice(0, 3).map((subject) => (
-              <span key={subject}>{shortNames[subject] ?? subjectNames[subject]} <b>{state.scores[subject]}</b></span>
-            ))
-          )}
-          {scoreEntries.length > 3 && <span>Ещё {scoreEntries.length - 3}</span>}
-          <span>Достижения <b>+{bonus}</b></span>
-        </div>
+      <div className={fullSummary ? styles.scoreSummary : `${styles.scoreSummary} ${styles.scoreSummaryCompact}`}>
+        <h2>{fullSummary ? "Баллы ЕГЭ и достижения" : "Твои баллы ЕГЭ"}</h2>
+        {(hasScores || showBonus) && (
+          <div className={styles.scoreSummaryStats}>
+            {!hasScores && !scoreHint && fullSummary && <span>Баллы ЕГЭ пока не введены</span>}
+            {visibleScores.map((subject) => {
+              const name = shortNames[subject] ?? subjectNames[subject];
+              return (
+                <span key={subject} aria-label={subjectNames[subject]}>
+                  {fullSummary ? name : compactNames[subject] ?? name} <b>{state.scores[subject]}</b>
+                </span>
+              );
+            })}
+            {fullSummary && scoreEntries.length > visibleScores.length && (
+              <span>Ещё {scoreEntries.length - visibleScores.length}</span>
+            )}
+            {showBonus && <span>Достижения <b>+{bonus}</b></span>}
+          </div>
+        )}
+        {scoreHint && (fullSummary || hasScores) && <p className={styles.scoreSummaryHint}>{scoreHint}</p>}
         <div className={styles.scoreSummaryActions}>
           <Button
             ref={trigger}
@@ -111,9 +131,9 @@ function MobileCalculator({ rules, href }: { rules: AdmissionRules; href: string
               setEditing(true);
             }}
           >
-            {scoreEntries.length ? "Изменить баллы" : "Ввести баллы"}
+            {hasScores ? "Изменить баллы" : "Ввести баллы"}
           </Button>
-          <ButtonLink variant="secondary" href={href}>Направления <ArrowRight /></ButtonLink>
+          {href && <ButtonLink variant="secondary" href={href}>Направления <ArrowRight /></ButtonLink>}
         </div>
       </div>
       <dialog
@@ -131,7 +151,15 @@ function MobileCalculator({ rules, href }: { rules: AdmissionRules; href: string
             <span aria-hidden="true">×</span>
           </button>
         </div>
-        {editing && <InlineCalculator rules={rules} href={href} inDialog />}
+        {editing && (
+          <InlineCalculator
+            rules={rules}
+            href={href}
+            inDialog
+            onResults={() => dialog.current?.close()}
+            onScoresChange={onScoresChange}
+          />
+        )}
       </dialog>
     </div>
   );
@@ -141,12 +169,23 @@ function InlineCalculator({
   rules,
   href,
   inDialog = false,
-}: {
-  rules: AdmissionRules;
-  href: string;
+  onResults,
+  onScoresChange,
+  scoreHint,
+}: CalculatorProps & {
+  href: string | null;
   inDialog?: boolean;
+  onResults?: () => void;
 }) {
   const state = useAdmissionState();
+  const EditorHeading = inDialog ? "h3" : "h2";
+  const resultsAction = href ? (
+    <ButtonLink className={styles.go} href={href} onNavigate={onResults}>
+      Направления <ArrowRight />
+    </ButtonLink>
+  ) : onResults && (
+    <Button className={styles.go} onClick={onResults}>Готово</Button>
+  );
   const [showAchievements, setShowAchievements] = useState(false);
   const [changedStep, setChangedStep] = useState(false);
   const [draft, setDraft] = useState<Partial<Record<Subject, string>>>({});
@@ -176,8 +215,8 @@ function InlineCalculator({
   const minimumNote = (subject: Subject, value: string) => {
     const name = shortNames[subject] ?? subjectNames[subject];
     const minimum = entryMinimum(subject, rules);
-    if (Number(value) < minimum) return `${name}: от ${minimum}. Балл не учтён.`;
-    if (subject === "rus") return `${name}: от ${rules.minimums[subject]}, для политологии — от ${minimum}.`;
+    if (Number(value) < minimum) return `${name}: ниже минимума (от ${minimum}).`;
+    if (subject === "rus") return `${name}: от ${rules.minimums[subject]}, по отдельным направлениям — от ${minimum}.`;
     return `${name}: от ${rules.minimums[subject]}, по отдельным направлениям — от ${minimum}.`;
   };
   const warningText = warning ? minimumNote(warning, enteredValue(warning)) : "";
@@ -214,7 +253,7 @@ function InlineCalculator({
       const control = (next ? back : forward).current;
       const focusTarget = control?.getClientRects().length
         ? control
-        : element?.querySelector<HTMLElement>(next ? "h4" : "h3");
+        : element?.querySelector<HTMLElement>(`.${next ? styles.achPop : styles.calcHead} .${styles.editorHeading}`);
       focusTarget?.focus({ preventScroll: true });
     });
   };
@@ -275,8 +314,8 @@ function InlineCalculator({
             tabIndex={inDialog && !showAchievements ? 0 : undefined}
           >
             <div className={styles.calcHead}>
-              <h3 tabIndex={-1}>Твои баллы ЕГЭ</h3>
-              <p className={styles.sub2}>{subjectHint}</p>
+              <EditorHeading className={styles.editorHeading} tabIndex={-1}>Твои баллы ЕГЭ</EditorHeading>
+              <p className={styles.sub2}>{scoreHint ?? subjectHint}</p>
             </div>
             <div className={styles.calcBody}>
               <div className={styles.sgrid}>
@@ -323,6 +362,7 @@ function InlineCalculator({
                             clearDraft(subject);
                             setStep(undefined);
                             setAdmissionScore(subject, undefined);
+                            onScoresChange?.();
                           } else {
                             setStep(subject);
                             window.requestAnimationFrame(() =>
@@ -362,10 +402,9 @@ function InlineCalculator({
                           }));
                           setAdmissionScore(
                             subject,
-                            valid(next) && Number(next) >= entryMinimum(subject, rules)
-                              ? Number(next)
-                              : undefined,
+                            next && valid(next) ? Number(next) : undefined,
                           );
+                          onScoresChange?.();
                           const cell = event.currentTarget.parentElement;
                           if (cell)
                             window.requestAnimationFrame(() =>
@@ -417,9 +456,7 @@ function InlineCalculator({
                 Достижения
                 <ArrowRight />
               </Button>
-              <ButtonLink className={styles.go} href={href}>
-                Направления <ArrowRight />
-              </ButtonLink>
+              {resultsAction}
             </div>
           </div>
           <section
@@ -442,7 +479,7 @@ function InlineCalculator({
           >
             <div>
               <div className={styles.top}>
-                <h4 tabIndex={-1}>Достижения</h4>
+                <EditorHeading className={styles.editorHeading} tabIndex={-1}>Достижения</EditorHeading>
                 <span
                   className={styles.tot}
                   aria-live="polite"
@@ -452,7 +489,10 @@ function InlineCalculator({
                 </span>
               </div>
               {!inDialog && (
-                <p className={styles.achMobileTotal} aria-live="polite">
+                <p
+                  className={points > rules.achievementsCap ? styles.achCapNote : styles.achMobileTotal}
+                  aria-live="polite"
+                >
                   Учтено <strong>{bonus} из {rules.achievementsCap} баллов</strong>
                 </p>
               )}
@@ -467,9 +507,7 @@ function InlineCalculator({
               >
                 <ArrowRight /> Баллы
               </Button>
-              <ButtonLink className={styles.go} href={href}>
-                Направления <ArrowRight />
-              </ButtonLink>
+              {resultsAction}
             </div>
           </section>
         </div>

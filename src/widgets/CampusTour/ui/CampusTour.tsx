@@ -134,8 +134,8 @@ export function CampusTour() {
                 loading="eager"
                 sizes="(max-width: 1180px) 50vw, 25vw"
               />
+              <span className={styles.badge360} aria-hidden="true">360°</span>
               <div className={styles.in}>
-                <span className={styles.tag}>кампус 360°</span>
                 <h3>{scene.name}</h3>
                 <p>Открой панораму →</p>
               </div>

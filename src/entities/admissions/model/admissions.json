@@ -1,5 +1,6 @@
 {
   "_sources": {
+    "institute_assignments": "Сверка 30.11.2026: Гостиничное дело — https://www.volsu.ru/struct/institutes/iimost/tourism/; Психология — https://www.volsu.ru/struct/institutes/iimost/areas_of_training/psychology/?special=1; Судебная и прокурорская деятельность — https://volsu.ru/struct/institutes/philsocandlaw/?special=1",
     "institutes": "Структура: https://volsu.ru/struct/institutes/ (19.11.2026). Цвета: гайд первокурсника профкома ВолГУ (18.11). В гайде старая структура: ИЭУ взял цвет ИЭФ, ФТИ — цвет ИПТ. Это предположение прототипа, не проверено.",
     "achievements": "Порядок учёта индивидуальных достижений, https://volsu.ru/Abitur/Индивидуальные%20достижения.pdf, п. 4.5, бакалавриат и специалитет; сумма общих достижений не больше 10 (п. 4.1). Скачано 19.11.2026: sources/2026-11-19-volsu/ach.pdf",
     "calendar": "Календарь абитуриента 2026, https://volsu.ru/Abitur/Календарь%20абитуриента%202026.pdf, бакалавриат, бюджет. Скачано 19.11.2026: sources/2026-11-19-volsu/cal.pdf",
@@ -468,7 +469,7 @@
         ],
         "score": null,
         "budget": null,
-        "inst": null,
+        "inst": "ИИМОСТ",
         "group": null
       },
       {
@@ -955,7 +956,7 @@
         ],
         "score": null,
         "budget": null,
-        "inst": null,
+        "inst": "Право",
         "group": null
       },
       {
@@ -989,7 +990,7 @@
         ],
         "score": 250,
         "budget": null,
-        "inst": null,
+        "inst": "ИИМОСТ",
         "group": null
       },
       {

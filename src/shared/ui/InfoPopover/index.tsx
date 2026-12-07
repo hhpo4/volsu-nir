@@ -1,18 +1,20 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import styles from "./InfoPopover.module.css";
 
 export function InfoPopover({
   text,
   label = "Пояснение",
   inline = false,
-  openOnHover = false,
+  openOnHover = true,
+  triggerContent,
 }: {
   text: string;
   label?: string;
   inline?: boolean;
   openOnHover?: boolean;
+  triggerContent?: ReactNode;
 }) {
   const id = useId();
   const trigger = useRef<HTMLButtonElement>(null);
@@ -24,7 +26,7 @@ export function InfoPopover({
 
   return (
     <span
-      className={inline ? `${styles.info} ${styles.inline}` : styles.info}
+      className={[styles.info, inline && styles.inline, triggerContent && styles.custom].filter(Boolean).join(" ")}
       onPointerEnter={openOnHover ? (event) => {
         if (event.pointerType !== "mouse" || !window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches) return;
         window.clearTimeout(dismissTimer.current);
@@ -56,7 +58,7 @@ export function InfoPopover({
           hoverOpened.current = false;
         } : undefined}
       >
-        i
+        {triggerContent ?? "i"}
       </button>
       <span
         ref={content}

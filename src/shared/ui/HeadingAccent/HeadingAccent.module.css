@@ -8,9 +8,33 @@
 }
 
 .marker {
+  --marker-start: 56%;
+  --marker-end: 90%;
   color: var(--color-deep-blue);
-  background: var(--gradient-heading-marker);
+  background: linear-gradient(
+    transparent var(--marker-start),
+    var(--color-heading-accent) var(--marker-start) var(--marker-end),
+    transparent var(--marker-end)
+  );
   padding-inline: 0.08em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+@media (max-width: 640px) {
+  .marker {
+    --marker-start: var(--heading-marker-start, 70%);
+    --marker-end: 100%;
+    color: var(--heading-marker-color, var(--color-deep-blue));
+    background: var(
+      --heading-marker-bg,
+      linear-gradient(
+        transparent var(--marker-start),
+        var(--color-heading-accent) var(--marker-start) var(--marker-end),
+        transparent var(--marker-end)
+      )
+    );
+    border-radius: var(--heading-marker-radius, 0);
+    padding-inline: var(--heading-marker-pad, 0.08em);
+  }
 }

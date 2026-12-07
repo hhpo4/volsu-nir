@@ -14,3 +14,20 @@
   border-radius: 3px;
   flex: none;
 }
+
+.interactive {
+  display: inline-flex;
+  align-self: flex-start;
+}
+
+.interactive .mark {
+  gap: 6px;
+  min-height: 32px;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.interactive button:is(:hover, :focus-visible) .mark,
+.interactive:has(:popover-open) .mark {
+  color: var(--color-action);
+}

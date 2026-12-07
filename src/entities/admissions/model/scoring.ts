@@ -27,6 +27,14 @@ export function achievementPoints(
   }, 0);
 }
 
+export function directionMinimum(
+  subject: Subject,
+  direction: AdmissionDirection,
+  rules: AdmissionRules,
+) {
+  return rules.minimumOverrides[direction.slug]?.[subject] ?? rules.minimums[subject];
+}
+
 export function meetsMinimum(
   subject: Subject,
   direction: AdmissionDirection,
@@ -34,12 +42,7 @@ export function meetsMinimum(
   scores: Scores,
 ) {
   const score = scores[subject];
-  return (
-    score !== undefined &&
-    score >=
-      (data.minimumOverrides[direction.slug]?.[subject] ??
-        data.minimums[subject])
-  );
+  return score !== undefined && score >= directionMinimum(subject, direction, data);
 }
 
 export function entryMinimum(subject: Subject, rules: AdmissionRules) {
@@ -47,6 +50,13 @@ export function entryMinimum(subject: Subject, rules: AdmissionRules) {
     (minimum, override) => Math.min(minimum, override[subject] ?? minimum),
     rules.minimums[subject],
   );
+}
+
+export function hasCompleteScores(direction: AdmissionDirection, scores: Scores) {
+  const entered = (subject: Subject) => scores[subject] !== undefined;
+  return direction.req.length > 0 &&
+    direction.req.every(entered) &&
+    (!direction.choice.length || direction.choice.some(entered));
 }
 
 export function admissionScore(

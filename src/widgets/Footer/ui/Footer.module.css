@@ -1,6 +1,5 @@
 .footer {
   --muted: color-mix(in oklab, var(--color-on-action) 72%, var(--color-brand));
-  margin-top: 8px;
   background: var(--color-brand);
   color: var(--color-on-action);
   line-height: normal;
@@ -69,40 +68,61 @@
 
 @media (max-width: 640px) {
   .columns {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 12px;
-    padding-block: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding-block: 22px 16px;
   }
 
   .identity .logo {
     height: auto;
-    width: min(100%, 150px);
+    width: min(100%, 160px);
   }
 
   .description,
   .address,
-  .admissions,
   .volsu,
   .contacts .label {
     display: none;
   }
 
-  .contacts {
-    text-align: right;
+  .admissions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
   }
 
-  .contacts a {
-    display: flex;
+  .admissions .label {
+    width: 100%;
+    margin: 0 0 4px;
+  }
+
+  .admissions a {
+    display: inline-flex;
     min-height: 36px;
     align-items: center;
-    justify-content: flex-end;
     padding-block: 4px;
     font-size: var(--text-small);
   }
 
+  .contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding-top: 8px;
+    border-top: 1px solid color-mix(in oklab, var(--color-on-action) 14%, var(--color-deep-blue));
+  }
+
+  .contacts a {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    padding-block: 4px;
+    color: var(--muted);
+    font-size: var(--text-small);
+  }
+
   .copyright {
-    padding-block: 10px 12px;
+    padding-block: 12px 14px;
     line-height: 1.4;
   }
 }

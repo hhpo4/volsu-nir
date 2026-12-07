@@ -27,7 +27,8 @@ a {
 a:hover {
   text-decoration-thickness: 0.15em;
 }
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 3px solid var(--color-action);
   outline-offset: 4px;
   border-radius: 2px;

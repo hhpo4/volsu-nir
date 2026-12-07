@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { admissionsCalendarUrl, admissionsChannels, getAdmissionContacts } from "@/entities/admissions";
-import { ANCHORS, ROUTES } from "@/shared/config";
+import { ANCHORS, EXTERNAL_LINKS, ROUTES } from "@/shared/config";
 import styles from "./Footer.module.css";
 
 export function Footer() {
@@ -23,8 +23,10 @@ export function Footer() {
         </div>
         <div className={styles.admissions}>
           <h2 className={styles.label}>Поступление</h2>
-          <Link href={`${ROUTES.home}${ANCHORS.areas}`}>Все направления ВолГУ</Link>
+          <Link href={ROUTES.catalog}>Все направления ВолГУ</Link>
           <Link href={ROUTES.navigator}>ЕГЭ-калькулятор</Link>
+          <Link href={ROUTES.byDiploma}>После колледжа или вуза</Link>
+          <Link href={ROUTES.special}>Особые категории</Link>
           <a href={admissionsCalendarUrl}>Календарь абитуриента · PDF</a>
           <Link href={`${ROUTES.home}${ANCHORS.contacts}`}>Приёмная комиссия</Link>
         </div>
@@ -36,7 +38,7 @@ export function Footer() {
         </div>
         <div className={styles.volsu}>
           <h2 className={styles.label}>ВолГУ</h2>
-          <a href="https://volsu.ru/">volsu.ru</a>
+          <a href={EXTERNAL_LINKS.volsuSite}>volsu.ru</a>
           <a href={communityUrl}>ВКонтакте</a>
         </div>
       </div>
