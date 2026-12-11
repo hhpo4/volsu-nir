@@ -32,6 +32,8 @@
   font: var(--font-page-heading);
   margin: 16px 0 20px;
   letter-spacing: -0.03em;
+  hyphens: manual;
+  text-wrap: wrap;
 }
 
 .sub {
@@ -50,48 +52,24 @@
   background: var(--paper);
 }
 
-.sectionHeader {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  margin-top: 6px;
-}
-
-.headingRow {
+.headingTail {
   display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  margin-top: 6px;
-}
-
-.sectionHeader .headingRow {
-  margin-top: 0;
-}
-
-.headingRow h2 {
-  margin: 0;
+  gap: 8px;
+  white-space: nowrap;
 }
 
 .headingInfo {
   display: inline-flex;
   align-items: center;
   letter-spacing: 0;
+  vertical-align: middle;
 }
 
 .headingInfo button {
   width: 28px;
   height: 28px;
   font-size: 13px;
-}
-
-.headerActions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
 }
 
 .instituteLinks {
@@ -101,56 +79,41 @@
   gap: 10px;
 }
 
-.instituteChip {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--warm);
+@media (max-width: 1040px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
 }
 
-.institutePill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
-  background: var(--warm);
-  color: var(--ink);
-  font-size: var(--text-supporting);
-  font-weight: var(--weight-semibold);
-  text-decoration: none;
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+@media (max-width: 640px) {
+  .aHero {
+    padding: 18px 0 14px;
+  }
+
+  .aHero + .sect {
+    padding-top: 22px;
+  }
+
+  .heroGrid {
+    gap: 10px;
+  }
+
+  .heroGrid > div:first-child > nav:first-child {
+    display: none;
+  }
+
+  .aHero h1 {
+    margin: 0 0 10px;
+  }
+
+  .sub {
+    font-size: var(--text-supporting);
+    line-height: 1.4;
+  }
 }
 
-.institutePill i {
-  width: 11px;
-  height: 11px;
-  border-radius: 3px;
-  flex: none;
-}
-
-.institutePill svg {
-  width: 15px;
-  height: 15px;
-  flex: none;
-  color: var(--brand);
-  transition: transform 150ms ease;
-}
-
-.institutePill:hover {
-  border-color: var(--inst);
-  background: var(--under);
-  color: var(--brand);
-}
-
-.institutePill:hover svg {
-  transform: translateX(3px);
-}
-
-/* Трёхрядная спокойная бегущая лента профессий на ширину контейнера */
+/* Бегущие строки профессий: 3 ленты из единого списка профессий направлений сферы. */
 .marqueeWrap {
   display: grid;
   gap: 12px;
@@ -183,11 +146,11 @@
 
 .profChip {
   flex: none;
-  padding: 12px 18px;
-  border: 1px solid color-mix(in oklab, var(--brand) 10%, transparent);
+  padding: 11px 18px;
+  border: var(--card-on-gray-border);
   border-radius: 14px;
   background: var(--paper);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   font-size: var(--text-control);
   color: var(--ink);
   white-space: nowrap;
@@ -218,7 +181,6 @@
 @media (prefers-reduced-motion: reduce) {
   .marqueeWrap {
     mask-image: none;
-    padding-inline: 20px;
   }
 
   .marqueeTrack {
@@ -232,34 +194,19 @@
   }
 }
 
-@media (max-width: 1040px) {
-  .heroGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-  }
-}
-
 @media (max-width: 640px) {
-  .aHero {
-    padding: 20px 0 44px;
+  .marqueeWrap {
+    gap: 8px;
   }
 
-  .heroGrid > div:first-child > nav:first-child {
-    display: none;
-  }
-
-  .aHero h1 {
-    margin: 0 0 10px;
-  }
-
-  .sub {
-    font-size: var(--text-supporting);
-    line-height: 1.4;
-    color: var(--color-on-image);
+  .marqueeTrack {
+    gap: 8px;
+    padding-right: 8px;
   }
 
   .profChip {
-    padding: 9px 14px;
+    padding: 8px 13px;
+    border-radius: 11px;
     font-size: var(--text-supporting);
   }
 }

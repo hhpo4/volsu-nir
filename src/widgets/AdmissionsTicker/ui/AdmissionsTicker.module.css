@@ -9,6 +9,41 @@
   white-space: nowrap;
 }
 
+/* Мягкое широкое затухание бегущего текста в тёмно-синий фон ленты без высветления самой полосы по краям экрана. */
+.ticker::before,
+.ticker::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  z-index: 1;
+  width: clamp(72px, 10vw, 148px);
+  pointer-events: none;
+}
+
+.ticker::before {
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-brand) 0%,
+    color-mix(in srgb, var(--color-brand) 88%, transparent) 22%,
+    color-mix(in srgb, var(--color-brand) 56%, transparent) 50%,
+    color-mix(in srgb, var(--color-brand) 22%, transparent) 76%,
+    transparent 100%
+  );
+}
+
+.ticker::after {
+  right: 0;
+  background: linear-gradient(
+    270deg,
+    var(--color-brand) 0%,
+    color-mix(in srgb, var(--color-brand) 88%, transparent) 22%,
+    color-mix(in srgb, var(--color-brand) 56%, transparent) 50%,
+    color-mix(in srgb, var(--color-brand) 22%, transparent) 76%,
+    transparent 100%
+  );
+}
+
 .track {
   display: inline-block;
   animation: ticker 46s linear infinite;

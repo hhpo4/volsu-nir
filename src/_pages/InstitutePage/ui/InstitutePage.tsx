@@ -1,16 +1,16 @@
-import Link from "next/link";
+import Image from "next/image";
 import type { AdmissionsData } from "@/entities/admissions";
-import { areaDirectory } from "@/entities/area";
+import { sortShowcaseDirections } from "@/entities/admissions";
 import { EXTERNAL_LINKS, ROUTES, SECTION_IDS } from "@/shared/config";
 import { ArrowRight } from "@/shared/ui/ArrowRight";
 import { Breadcrumbs } from "@/shared/ui/Breadcrumbs";
 import campusBackdrop from "@/shared/ui/CampusBackdrop/CampusBackdrop.module.css";
+import { ExternalLinkIcon } from "@/shared/ui/ExternalLinkIcon";
 import { HeadingAccent } from "@/shared/ui/HeadingAccent";
 import { InfoPopover } from "@/shared/ui/InfoPopover";
 import { SectionHeading, SectionLabel } from "@/shared/ui/SectionHeading";
 import { AdmissionsCalculator } from "@/widgets/AdmissionsCalculator";
 import { AdmissionsContacts } from "@/widgets/AdmissionsContacts";
-import { CampusTour } from "@/widgets/CampusTour";
 import {
   CohortSwitch,
   DirectionsShowcase,
@@ -27,11 +27,19 @@ type InstituteInfo = {
   showFullName?: boolean;
 };
 
-const IMIT_DEPARTMENTS = [
-  "Компьютерных наук и экспериментальной математики",
-  "Математического анализа и теории функций",
-  "Фундаментальной информатики и искусственного интеллекта",
-  "Информационных систем и компьютерного моделирования",
+const IMIT_WINS = [
+  {
+    title: "Финал «Цифрового прорыва»",
+    text: "Студенты института дошли до финала всероссийского конкурса.",
+    photo: { src: "/images/directions/ach1.jpg", alt: "Финалисты конкурса на сцене" },
+    href: "https://volsu.ru/news_archive.php?ELEMENT_ID=32756",
+  },
+  {
+    title: "Хакатон AUTUMN DSTU",
+    text: "Победа в инженерном кейсе, 2019 год.",
+    photo: { src: "/images/directions/ach2.jpg", alt: "Победители хакатона" },
+    href: "https://volsu.ru/news_archive.php?ELEMENT_ID=32897",
+  },
 ] as const;
 
 export function InstitutePage({
@@ -41,17 +49,15 @@ export function InstitutePage({
   institute: InstituteInfo;
   data: AdmissionsData;
 }) {
-  const directions = data.directions
-    .filter((direction) => direction.inst === institute.id)
-    .sort((a, b) => (a.href ? 0 : 1) - (b.href ? 0 : 1) || a.name.localeCompare(b.name, "ru"));
-
-  const relatedAreas = areaDirectory.filter((area) =>
-    (area.institutes as readonly string[]).includes(institute.id),
+  const directions = sortShowcaseDirections(
+    data.directions.filter((direction) => direction.inst === institute.id),
   );
+
   const institutesCatalogHref = `${ROUTES.navigator}?view=all&group=institute#${SECTION_IDS.results}`;
 
   return (
-    <>
+    <div>
+      {/* Один корневой элемент: с несколькими Next 16 при переходе прокручивает к последнему (контакты). */}
       <div className={styles.scope}>
         <section
           className={`${styles.hero} ${campusBackdrop.frame}`}
@@ -66,32 +72,31 @@ export function InstitutePage({
                 ]}
                 current={institute.showFullName ? institute.name : institute.id}
               />
-              <h1 id="institute-title" className={styles.titleRow}>
-                <i
-                  className={styles.colorMark}
-                  aria-hidden="true"
-                  style={{ backgroundColor: institute.color }}
-                />
-                <span>{institute.showFullName ? institute.name : institute.id}</span>
-              </h1>
+              <div className={styles.titleLine}>
+                <h1 id="institute-title" className={styles.titleRow}>
+                  <HeadingAccent variant="marker">
+                    {institute.showFullName ? institute.name : institute.id}
+                  </HeadingAccent>
+                </h1>
+                <a
+                  href={EXTERNAL_LINKS.imitSite}
+                  className={styles.siteIcon}
+                  aria-label="Официальный сайт института на volsu.ru"
+                  title="Официальный сайт института на volsu.ru"
+                >
+                  <ExternalLinkIcon />
+                </a>
+              </div>
               {!institute.showFullName && (
                 <p className={styles.fullName}>{institute.name}</p>
               )}
               <p className={styles.sub}>
-                6 направлений бакалавриата в ИТ и прикладной математике, научно-исследовательская
-                лаборатория искусственного интеллекта и анализа данных и два НОЦ.
+                6 направлений бакалавриата в ИТ и прикладной математике, лаборатория ИИ и анализа
+                данных, студенческие проекты и хакатоны.
               </p>
-              <nav className={styles.altPaths} aria-label="Связанные разделы">
-                {relatedAreas.map((area) => (
-                  <Link key={area.slug} href={ROUTES.area(area.slug)}>
-                    {area.name} в ВолГУ <ArrowRight />
-                  </Link>
-                ))}
-                <a href={EXTERNAL_LINKS.imitSite} className={styles.externalLink}>
-                  Раздел ИМИТ на volsu.ru <ArrowRight />
-                </a>
-              </nav>
-              <CohortSwitch />
+              <div className={styles.heroSwitch}>
+                <CohortSwitch />
+              </div>
             </div>
 
             <div className={styles.heroEntry}>
@@ -101,14 +106,15 @@ export function InstitutePage({
                     rules={data}
                     href={null}
                     compactOnMobile
-                    mobileSummary="scores"
+                    mobileSummary="full"
                   />
                 }
                 internalCalculator={
                   <AdmissionsCalculator
                     rules={data}
                     href={null}
-                    face={{ name: "Экзамены", content: <InternalExamsInfo /> }}
+                    compactOnMobile
+                    face={{ name: "Условия", content: <InternalExamsInfo /> }}
                   />
                 }
               />
@@ -123,45 +129,59 @@ export function InstitutePage({
               directions={directions}
               data={data}
               headerLeft={
-                <div className={styles.headingRow}>
-                  <SectionHeading id="inst-directions">
-                    Направления <HeadingAccent variant="marker">{institute.id}</HeadingAccent>
-                  </SectionHeading>
-                  <span className={styles.headingInfo}>
-                    <InfoPopover
-                      label="Пояснение проходного балла"
-                      text="Проходной — балл последнего зачисленного на бюджет (среднее за 3 года или 2025 год). Звёздочкой (*) отмечены обязательные предметы, из остальных засчитывается один с лучшим баллом."
-                    />
+                <SectionHeading id="inst-directions">
+                  Направления{" "}
+                  <span className={styles.headingTail}>
+                    <HeadingAccent variant="marker">{institute.id}</HeadingAccent>
+                    <span className={styles.headingInfo}>
+                      <InfoPopover
+                        label="Пояснение проходного балла"
+                        text="Проходной — балл последнего зачисленного на бюджет (среднее за 3 года или 2025 год). Звёздочкой (*) отмечены обязательные предметы, из остальных засчитывается один с лучшим баллом."
+                      />
+                    </span>
                   </span>
-                </div>
+                </SectionHeading>
               }
             />
           </div>
         </section>
 
-        <section className={styles.sect} aria-labelledby="inst-structure">
+        <section className={`${styles.sect} ${styles.winsSect}`} aria-labelledby="inst-wins">
           <div className="container">
-            <SectionLabel>институт</SectionLabel>
-            <SectionHeading id="inst-structure">
-              Выпускающие <HeadingAccent variant="marker">кафедры</HeadingAccent>
+            <SectionLabel>жизнь {institute.id}</SectionLabel>
+            <SectionHeading id="inst-wins">
+              <HeadingAccent variant="marker">Победы</HeadingAccent> студентов
             </SectionHeading>
-            <ul className={styles.departments}>
-              {IMIT_DEPARTMENTS.map((department) => (
-                <li key={department}>
-                  <span>Кафедра</span>
-                  {department}
-                </li>
+            <div className={styles.wins}>
+              {IMIT_WINS.map((win) => (
+                <article className={styles.win} key={win.title}>
+                  <div className={styles.winPhoto}>
+                    <Image
+                      src={win.photo.src}
+                      alt={win.photo.alt}
+                      fill
+                      sizes="(max-width: 980px) 100vw, 600px"
+                    />
+                  </div>
+                  <div className={styles.winBody}>
+                    {/* Вся карточка ведёт на новость: длинный текст обрезается, полный — по ссылке. */}
+                    <h3>
+                      <a className={styles.winLink} href={win.href}>
+                        {win.title}
+                      </a>
+                    </h3>
+                    <p>{win.text}</p>
+                    <span className={styles.winMore} aria-hidden="true">
+                      Читать новость <ArrowRight />
+                    </span>
+                  </div>
+                </article>
               ))}
-            </ul>
-            <p className={styles.labNote}>
-              <b>НИЛ искусственного интеллекта и анализа данных</b> — научная работа и проекты
-              студентов.
-            </p>
+            </div>
           </div>
         </section>
       </div>
-      <CampusTour />
       <AdmissionsContacts scope="imit" />
-    </>
+    </div>
   );
 }

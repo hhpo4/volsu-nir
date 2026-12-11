@@ -114,6 +114,10 @@
 }
 
 @media (max-width: 640px) {
+  .section {
+    padding-block: 12px 20px;
+  }
+
   .channels {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -8,8 +8,9 @@
 }
 
 .marker {
-  --marker-start: 56%;
-  --marker-end: 90%;
+  /* Аккуратная полоса в нижней трети букв на всех ширинах — без «перечёркивания» текста. */
+  --marker-start: 70%;
+  --marker-end: 100%;
   color: var(--color-deep-blue);
   background: linear-gradient(
     transparent var(--marker-start),

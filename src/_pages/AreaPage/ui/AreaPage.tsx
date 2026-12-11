@@ -1,7 +1,9 @@
 import type { AdmissionsData } from "@/entities/admissions";
+import { sortShowcaseDirections } from "@/entities/admissions";
 import type { Area } from "@/entities/area";
 import { InstituteMark } from "@/entities/area";
 import { ROUTES } from "@/shared/config";
+import { hyphenateAreaName } from "@/shared/lib";
 import { Breadcrumbs } from "@/shared/ui/Breadcrumbs";
 import campusBackdrop from "@/shared/ui/CampusBackdrop/CampusBackdrop.module.css";
 import { HeadingAccent } from "@/shared/ui/HeadingAccent";
@@ -9,7 +11,6 @@ import { InfoPopover } from "@/shared/ui/InfoPopover";
 import { SectionHeading, SectionLabel } from "@/shared/ui/SectionHeading";
 import { AdmissionsCalculator } from "@/widgets/AdmissionsCalculator";
 import { AdmissionsContacts } from "@/widgets/AdmissionsContacts";
-import { CampusTour } from "@/widgets/CampusTour";
 import {
   CohortSwitch,
   DirectionsShowcase,
@@ -20,19 +21,24 @@ import styles from "./AreaPage.module.css";
 
 export function AreaPage({ area, data }: { area: Area; data: AdmissionsData }) {
   const page = area.page!;
-  const areaDirections = data.directions
-    .filter((direction) => direction.area === area.name)
-    .sort((a, b) => (a.href ? 0 : 1) - (b.href ? 0 : 1) || a.name.localeCompare(b.name, "ru"));
+  const areaDirections = sortShowcaseDirections(
+    data.directions.filter((direction) => direction.area === area.name),
+  );
   const hasMultipleInstitutes = area.institutes.length > 1;
-  const third = Math.ceil(page.professions.length / 3);
-  const rows = [
-    page.professions.slice(0, third),
-    page.professions.slice(third, third * 2),
-    page.professions.slice(third * 2),
-  ].filter((row) => row.length > 0);
+  // Уникальные профессии всех направлений сферы — из одного источника (direction.professions),
+  // раскладываем на 3 бегущие строки.
+  const allProfessions = [
+    ...new Set(areaDirections.flatMap((direction) => direction.professions ?? [])),
+  ];
+  const rows: string[][] = [[], [], []];
+  allProfessions.forEach((profession, index) => {
+    rows[index % 3]!.push(profession);
+  });
+  const marqueeRows = rows.filter((row) => row.length > 0);
 
   return (
-    <>
+    <div>
+      {/* Один корневой элемент: с несколькими Next 16 при переходе прокручивает к последнему (тур, контакты). */}
       <div className={styles.scope}>
         <section
           className={`${styles.aHero} ${campusBackdrop.frame}`}
@@ -48,10 +54,7 @@ export function AreaPage({ area, data }: { area: Area; data: AdmissionsData }) {
                 current={area.name}
               />
               <h1 id="area-title">
-                {area.name
-                  .replace("Естественно", "Естественно\u00ad")
-                  .replace("Социогумани", "Социогумани\u00ad")}{" "}
-                в&nbsp;<HeadingAccent variant="marker">ВолГУ</HeadingAccent>
+                {hyphenateAreaName(area.name)} в&nbsp;<HeadingAccent variant="marker">ВолГУ</HeadingAccent>
               </h1>
               <p className={styles.sub}>{page.description}</p>
               <CohortSwitch />
@@ -63,14 +66,15 @@ export function AreaPage({ area, data }: { area: Area; data: AdmissionsData }) {
                     rules={data}
                     href={null}
                     compactOnMobile
-                    mobileSummary="scores"
+                    mobileSummary="full"
                   />
                 }
                 internalCalculator={
                   <AdmissionsCalculator
                     rules={data}
                     href={null}
-                    face={{ name: "Экзамены", content: <InternalExamsInfo /> }}
+                    compactOnMobile
+                    face={{ name: "Условия", content: <InternalExamsInfo /> }}
                   />
                 }
               />
@@ -85,18 +89,21 @@ export function AreaPage({ area, data }: { area: Area; data: AdmissionsData }) {
               directions={areaDirections}
               data={data}
               showInstitute={hasMultipleInstitutes}
+              collapsible={areaDirections.length > 6}
+              initialRows={2}
               headerLeft={
-                <div className={styles.headingRow}>
-                  <SectionHeading id="area-directions">
-                    Где <HeadingAccent variant="marker">учат</HeadingAccent>
-                  </SectionHeading>
-                  <span className={styles.headingInfo}>
-                    <InfoPopover
-                      label="Пояснение проходного балла"
-                      text="Проходной — балл последнего зачисленного на бюджет. Где известно среднее за 3 года, показываем его, иначе проходной 2025 года. Звёздочкой (*) отмечены обязательные предметы, из остальных засчитывается один с лучшим баллом."
-                    />
+                <SectionHeading id="area-directions">
+                  Где{" "}
+                  <span className={styles.headingTail}>
+                    <HeadingAccent variant="marker">учат</HeadingAccent>
+                    <span className={styles.headingInfo}>
+                      <InfoPopover
+                        label="Пояснение проходного балла"
+                        text="Проходной — балл последнего зачисленного на бюджет. Где известно среднее за 3 года, показываем его, иначе проходной 2025 года. Звёздочкой (*) отмечены обязательные предметы, из остальных засчитывается один с лучшим баллом."
+                      />
+                    </span>
                   </span>
-                </div>
+                </SectionHeading>
               }
               headerRight={
                 <div className={styles.instituteLinks}>
@@ -109,26 +116,24 @@ export function AreaPage({ area, data }: { area: Area; data: AdmissionsData }) {
           </div>
         </section>
 
-        {rows.length > 0 && (
+        {marqueeRows.length > 0 && (
           <section className={styles.sect} id="profs" aria-labelledby="area-profs">
             <div className="container">
               <SectionLabel>профессии</SectionLabel>
-              <div className={styles.headingRow}>
-                <SectionHeading id="area-profs">
-                  Кем работают <HeadingAccent variant="marker">выпускники</HeadingAccent>
-                </SectionHeading>
-                <span className={styles.headingInfo}>
-                  <InfoPopover
-                    label="Пояснение списка профессий"
-                    text="Список общий для шести направлений: они дают одну техническую базу, и выпускники работают на одних и тех же должностях."
-                  />
-                </span>
-              </div>
+              <SectionHeading id="area-profs">
+                Кем работают <HeadingAccent variant="marker">выпускники</HeadingAccent>
+              </SectionHeading>
               <div className={styles.marqueeWrap} aria-label="Список профессий выпускников">
-                {rows.map((row, rowIndex) => (
+                {marqueeRows.map((row, rowIndex) => (
                   <div className={styles.marqueeRow} key={rowIndex}>
                     <div
-                      className={`${styles.marqueeTrack} ${rowIndex === 1 ? styles.marqueeReverse : ""} ${styles[`rowTone${rowIndex}`]}`}
+                      className={[
+                        styles.marqueeTrack,
+                        rowIndex === 1 && styles.marqueeReverse,
+                        styles[`rowTone${rowIndex}`],
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
                     >
                       {row.map((profession) => (
                         <span key={`a-${profession}`} className={styles.profChip}>
@@ -136,7 +141,11 @@ export function AreaPage({ area, data }: { area: Area; data: AdmissionsData }) {
                         </span>
                       ))}
                       {row.map((profession) => (
-                        <span key={`b-${profession}`} className={styles.profChip} aria-hidden="true">
+                        <span
+                          key={`b-${profession}`}
+                          className={styles.profChip}
+                          aria-hidden="true"
+                        >
                           {profession}
                         </span>
                       ))}
@@ -148,8 +157,7 @@ export function AreaPage({ area, data }: { area: Area; data: AdmissionsData }) {
           </section>
         )}
       </div>
-      <CampusTour />
       <AdmissionsContacts scope="university" />
-    </>
+    </div>
   );
 }

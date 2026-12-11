@@ -35,7 +35,7 @@ export default async function Page(props: Props) {
   }
   const group = SECTION_IDS.areaGroup(area.slug);
   return (
-    <RouteStatus title={area.name} description="Страница этой области готовится.">
+    <RouteStatus title={area.name} description="Страница этой сферы готовится.">
       <ButtonLink href={`${ROUTES.navigator}?view=all#${group}`}>К каталогу</ButtonLink>
     </RouteStatus>
   );

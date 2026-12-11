@@ -29,19 +29,22 @@
 .menu {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 
 .navLink {
-  display: inline-flex;
-  align-items: center;
+  --control-height: 38px;
+  --button-padding: 0 14px;
   font-size: var(--text-control);
-  font-weight: var(--weight-semibold);
-  text-decoration: none;
-  padding: 0.625rem 0.875rem;
-  border-radius: 0.625rem;
+  background: transparent;
   color: var(--color-muted);
-  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.navIcon {
+  display: none;
+  width: 16px;
+  height: 16px;
+  flex: none;
 }
 
 .navLink:hover,
@@ -56,75 +59,74 @@
 }
 
 .askLink {
-  --button-padding: 12px 20px;
+  --control-height: 38px;
+  --button-padding: 0 16px;
   --button-hover-mix: #000;
-  margin-left: 16px;
+  border-radius: 999px;
+  font-size: var(--text-control);
+  font-weight: var(--weight-bold);
 }
 
-.toggle,
-.mobileHomeLink {
-  display: none;
+.askIconLink {
+  --button-display: none;
+  --button-hover-mix: #000;
 }
 
+@media (640px < width <= 980px) {
+  .logo {
+    height: 2.9375rem;
+  }
+
+  .navLink {
+    --control-height: 36px;
+    --button-padding: 0 11px;
+    font-size: var(--text-supporting);
+  }
+
+  .askLink {
+    --control-height: 36px;
+    --button-padding: 0 14px;
+    font-size: var(--text-supporting);
+  }
+}
+
+/* На телефоне без бургера: компактный логотип и оба действия через shared Button одинаковой высоты 36px. */
 @media (max-width: 640px) {
-  .mobileHomeLink {
-    display: inline-flex;
+  .inner {
+    gap: 0.5rem;
   }
 
-  .toggle {
-    display: grid;
-    width: 2.75rem;
-    height: 2.75rem;
-    place-items: center;
-    padding: 0;
-    border: 0;
-    border-radius: 0.75rem;
-    background: var(--color-page);
-    color: var(--color-text);
-    font: var(--font-control-icon);
-    cursor: pointer;
-  }
-
-  .toggle:focus-visible {
-    outline: 3px solid var(--color-action);
-    outline-offset: 4px;
+  .logo {
+    height: 2rem;
   }
 
   .menu {
-    position: absolute;
-    inset: 100% 0 auto;
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.625rem;
-    padding: 0.625rem var(--content-gutter) 1rem;
-    border-bottom: 1px solid var(--color-border);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-navigation);
+    gap: 6px;
   }
 
-  .navigation[data-open="true"] .menu {
-    display: flex;
+  .navIcon {
+    display: block;
+  }
+
+  .navLink {
+    --control-height: 36px;
+    --button-padding: 0 11px;
+    font-size: var(--text-small);
+    background: var(--color-page);
+    color: var(--color-text);
   }
 
   .askLink {
     --button-display: none;
   }
-}
 
-@media (640px < width <= 980px) {
-  .logo {
-    height: 2.75rem;
+  .askIconLink {
+    --button-display: inline-flex;
+    --control-height: 36px;
   }
 
-  .navLink {
-    padding: 0.5rem 0.625rem;
-    font-size: var(--text-supporting);
-  }
-
-  .askLink {
-    --button-padding: 8px 14px;
-    margin-left: 8px;
-    font-size: var(--text-supporting);
+  .askIconLink svg {
+    width: 17px;
+    height: 17px;
   }
 }

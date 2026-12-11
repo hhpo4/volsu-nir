@@ -95,7 +95,7 @@
   margin-top: 8px;
   color: var(--color-action);
   font-weight: var(--weight-semibold);
-  text-decoration: underline 1.5px color-mix(in oklab, var(--color-action) 40%, transparent);
+  text-decoration: var(--link-underline);
   text-underline-offset: 3px;
 }
 

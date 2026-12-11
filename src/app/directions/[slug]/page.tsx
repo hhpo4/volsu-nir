@@ -23,21 +23,32 @@ export function generateStaticParams() {
 async function getPage({ params }: Props) {
   const { slug } = await params;
   const direction = getDirectionBySlug(slug);
-  if (direction) return { direction };
   const admission = getAdmissionsData().directions.find((item) => item.slug === slug);
+  if (direction) return { direction, admission };
   if (!admission) notFound();
   return { admission };
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const page = await getPage(props);
-  if (page.direction) return { title: page.direction.name };
+  if (page.direction) return { title: `${page.direction.name} — ВолГУ` };
   return { title: page.admission.name, robots: { index: false } };
 }
 
 export default async function Page(props: Props) {
   const page = await getPage(props);
-  if (page.direction) return <DirectionPage direction={page.direction} />;
+  if (page.direction) {
+    const areaName = page.admission?.area;
+    const area = areaDirectory.find((item) => item.name === areaName);
+    return (
+      <DirectionPage
+        direction={page.direction}
+        admission={page.admission}
+        area={area ? { slug: area.slug, name: area.name } : undefined}
+        data={getAdmissionsData()}
+      />
+    );
+  }
   const { name, area } = page.admission;
   const areaSlug = areaDirectory.find((item) => item.name === area)?.slug;
   const group = areaSlug ? SECTION_IDS.areaGroup(areaSlug) : SECTION_IDS.results;

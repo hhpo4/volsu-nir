@@ -3,9 +3,10 @@ import Link from "next/link";
 import { InstituteMark } from "@/entities/area";
 import { areas } from "@/entities/area/index.server";
 import { getAdmissionsData } from "@/entities/admissions/index.server";
-import { pluralRu } from "@/shared/lib";
-import { ANCHORS, EXTERNAL_LINKS, ROUTES, SECTION_IDS } from "@/shared/config";
+import { hyphenateAreaName, pluralRu } from "@/shared/lib";
+import { EXTERNAL_LINKS, ROUTES, SECTION_IDS } from "@/shared/config";
 import { ArrowRight } from "@/shared/ui/ArrowRight";
+import { ExternalLinkIcon } from "@/shared/ui/ExternalLinkIcon";
 import { HeadingAccent } from "@/shared/ui/HeadingAccent";
 import { SectionHeading, SectionLabel } from "@/shared/ui/SectionHeading";
 import campusBackdrop from "@/shared/ui/CampusBackdrop/CampusBackdrop.module.css";
@@ -18,14 +19,14 @@ import styles from "./ui/HomePage.module.css";
 export function HomePage() {
   const admissions = getAdmissionsData();
   const { minimums, minimumOverrides, achievements, achievementsCap } = admissions;
-  const catalogue = `${ROUTES.navigator}?view=all`;
 
   return (
-    <>
+    <div>
+      {/* Один корневой элемент: с несколькими Next 16 при переходе прокручивает к последнему (тур, контакты). */}
       <section className={`${styles.hero} ${campusBackdrop.frame}`} aria-labelledby="home-title">
         <div className={`container ${styles.heroLayout}`}>
           <div className={`${styles.heroIntro} ${campusBackdrop.mobilePhoto}`}>
-            <SectionLabel>поступление в бакалавриат и специалитет</SectionLabel>
+            <SectionLabel>бакалавриат и специалитет</SectionLabel>
             <h1 id="home-title">
               Куда ты поступишь с&nbsp;твоими <HeadingAccent variant="marker">ЕГЭ</HeadingAccent>?
             </h1>
@@ -53,7 +54,7 @@ export function HomePage() {
         <div className="container">
           <SectionLabel>или начни с интересов</SectionLabel>
           <SectionHeading id="areas-title" className={styles.areasHeading}>
-            Выбери <HeadingAccent variant="marker">область</HeadingAccent>
+            Выбери <HeadingAccent variant="marker">сферу</HeadingAccent>
           </SectionHeading>
           <ul className={styles.areas}>
             {areas.map((area) => {
@@ -71,10 +72,7 @@ export function HomePage() {
                     <div>
                       <div className={styles.labelHead}>
                         <h3>
-                          {area.name
-                            .replace("Естественно", "Естественно\u00ad")
-                            .replace("Социогумани", "Социогумани\u00ad")
-                            .replace("Инженеры-", "Инженеры-\u200b")}
+                          {hyphenateAreaName(area.name).replace("Инженеры-", "Инженеры-\u200b")}
                         </h3>
                         <ArrowRight />
                       </div>
@@ -102,22 +100,23 @@ export function HomePage() {
               );
             })}
           </ul>
-          <Link className={styles.catalogueLink} href={`${catalogue}${ANCHORS.results}`}>
-            Все направления <ArrowRight />
-          </Link>
-          <a className={styles.college} href={EXTERNAL_LINKS.spoCollege}>
+          <a
+            className={styles.college}
+            href={EXTERNAL_LINKS.spoCollege}
+            aria-label="Поступаешь после 9 класса? Сайт Университетского колледжа ВолГУ"
+          >
             <div>
               <b>Поступаешь после 9 класса?</b>
               <br />
               <span>Университетский колледж ВолГУ принимает по аттестату.</span>
             </div>
-            <span className={styles.collegeLink}>В колледж →</span>
+            <ExternalLinkIcon className={styles.collegeIcon} />
           </a>
         </div>
       </section>
       <AdmissionsCalendar data={admissions} />
       <CampusTour />
       <AdmissionsContacts scope="university" spacedRows />
-    </>
+    </div>
   );
 }

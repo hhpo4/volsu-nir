@@ -2,8 +2,9 @@ export const ROUTES = {
   home: "/",
   area: (slug: string) => `/areas/${encodeURIComponent(slug)}`,
   institute: (slug: string) => `/institutes/${encodeURIComponent(slug)}`,
-  navigator: "/navigator",
-  catalog: "/navigator?view=all#results",
+  navigator: "/directions",
+  egeCalculator: "/directions?track=ege",
+  catalog: "/directions?view=all#results",
   byDiploma: "/by-diploma",
   // Особые категории сдают те же внутренние экзамены, поэтому это раздел их страницы.
   special: "/by-diploma#special",

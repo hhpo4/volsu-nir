@@ -4,10 +4,16 @@
     "institutes": "Структура: https://volsu.ru/struct/institutes/ (19.11.2026). Цвета: гайд первокурсника профкома ВолГУ (18.11). В гайде старая структура: ИЭУ взял цвет ИЭФ, ФТИ — цвет ИПТ. Это предположение прототипа, не проверено.",
     "achievements": "Порядок учёта индивидуальных достижений, https://volsu.ru/Abitur/Индивидуальные%20достижения.pdf, п. 4.5, бакалавриат и специалитет; сумма общих достижений не больше 10 (п. 4.1). Скачано 19.11.2026: sources/2026-11-19-volsu/ach.pdf",
     "calendar": "Календарь абитуриента 2026, https://volsu.ru/Abitur/Календарь%20абитуриента%202026.pdf, бакалавриат, бюджет. Скачано 19.11.2026: sources/2026-11-19-volsu/cal.pdf",
-    "facts": "Бюджет и средний проходной за 3 года ИТ-направлений — принятая v6 (Penpot, 12.11). Для остальных направлений есть только проходной 2025 с лендингов postupi 08.11. Бюджет общего конкурса МКН/МОАИС уточнён 24.11 по официальной памятке, см. group_budget.",
+    "facts": "Сверка 10.12.2026 по подписанным планам приёма ВолГУ 2026 от 13.04.2026 (бакалавриат и специалитет), Справочнику абитуриента v8, таблице минимальных проходных баллов 2025 и тарифам от 25.05.2026. Все 51 направления имеют подтверждённое число бюджетных мест.",
     "rules": "Правила приёма 2026 (скан, 58 с.): https://volsu.ru/Abitur/Правила%20приема-2026.pdf. Памятка «для сайта v8», https://volsu.ru/Abitur/для%20сайта%20v8%2030-06.pdf, блок «Вступительные испытания вместо ЕГЭ», скачано 19.11.2026: sources/2026-11-19-volsu/pamyatka-dlya-saita-v8.pdf",
     "minimums": "Приложения 4 и 6 к Правилам приёма ВолГУ 2026: https://volsu.ru/Abitur/Приложения%20к%20Правилам%20приема%20-%202026%20(1---7).pdf; проверено 23.11.2026, снимок sources/2026-11-23-volsu/admission-current-2026.pdf. Русский язык: 40, исключение Политология 36; физика 41, информатика 46, обществознание 45, остальные предметы 40.",
-    "group_budget": "Памятка для сайта v8 30-06.pdf, https://volsu.ru/Abitur/для%20сайта%20v8%2030-06.pdf, с. 3: общий конкурс «Компьютерные и информационные науки», 107 мест (27 МКН + 80 МОАИС); сохранённый текст sources/2026-11-19-volsu/pamyatka-dlya-saita-v8.txt, строки 118–131."
+    "group_budget": "Памятка для сайта v8 30-06.pdf, https://volsu.ru/Abitur/для%20сайта%20v8%2030-06.pdf, с. 3: общий конкурс «Компьютерные и информационные науки», 107 мест (27 МКН + 80 МОАИС); сохранённый текст sources/2026-11-19-volsu/pamyatka-dlya-saita-v8.txt, строки 118–131.",
+    "plan_bach": "https://volsu.ru/Abitur/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%80%D0%B8%D0%B0%D1%82%202026__%D1%81%20%D0%BA%D0%B2%D0%BE%D1%82%D0%B0%D0%BC%D0%B8.pdf",
+    "plan_spec": "https://volsu.ru/Abitur/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%82%D0%B5%D1%82%202026_%D1%81%20%D0%BA%D0%B2%D0%BE%D1%82%D0%B0%D0%BC%D0%B8.pdf",
+    "min_scores_2025": "https://volsu.ru/Abitur/%D0%9C%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B1%D0%B0%D0%BB%D0%BB%D1%8B%20%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%80%D0%B8%D0%B0%D1%82%20%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%82%D0%B5%D1%82%202025.pdf",
+    "tariffs_bach": "https://volsu.ru/Abitur/%D0%92%D0%BE%D0%BB%D0%93%D0%A3_%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%80%D0%B8%D0%B0%D1%82%202026.pdf",
+    "tariffs_spec": "https://volsu.ru/Abitur/%D0%92%D0%BE%D0%BB%D0%93%D0%A3_%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%82%D0%B5%D1%82%202026.pdf",
+    "professions": "Профессии выпускников по направлениям — лендинги направлений volsu.ru, выгрузка 08.11.2026: ~/volsu/diplom/research/2026-11-08-скрины-живого-сайта/it-professions-live.json; составные строки сайта разделены на отдельные профессии."
   },
   "data": {
     "achievements": [
@@ -108,7 +114,7 @@
       },
       {
         "date": "20 июля",
-        "description": "конец приёма для сдающих экзамены в ВолГУ",
+        "description": "конец приёма для сдающих внутренние экзамены",
         "label": "Последний день подачи",
         "internalExamDeadline": true
       },
@@ -198,6 +204,22 @@
       "mkn": {
         "avg": 171,
         "budget": 107
+      },
+      "phys_astro": {
+        "avg": 126,
+        "budget": 80
+      },
+      "radio_comm": {
+        "avg": null,
+        "budget": 124
+      },
+      "photonics_bio": {
+        "avg": null,
+        "budget": 37
+      },
+      "infosec_spec": {
+        "avg": 154,
+        "budget": 64
       }
     },
     "areas": [
@@ -261,7 +283,7 @@
           "chem"
         ],
         "score": 191,
-        "budget": null,
+        "budget": 29,
         "inst": "ИЕН",
         "group": null
       },
@@ -280,7 +302,7 @@
           "chem"
         ],
         "score": 175,
-        "budget": null,
+        "budget": 50,
         "inst": "ИЕН",
         "group": null
       },
@@ -298,10 +320,10 @@
           "chem",
           "bio"
         ],
-        "score": 143,
-        "budget": 37,
+        "score": 132,
+        "budget": 19,
         "inst": "ФТИ",
-        "group": null
+        "group": "photonics_bio"
       },
       {
         "slug": "computer_security",
@@ -316,9 +338,9 @@
           "inf"
         ],
         "score": 154,
-        "budget": 64,
+        "budget": 22,
         "inst": "ФТИ",
-        "group": null
+        "group": "infosec_spec"
       },
       {
         "slug": "ekologiya-i-prirodopolzovanie",
@@ -335,8 +357,8 @@
           "chem",
           "bio"
         ],
-        "score": null,
-        "budget": null,
+        "score": 152,
+        "budget": 30,
         "inst": "ИЕН",
         "group": null
       },
@@ -353,8 +375,8 @@
           "hist",
           "soc"
         ],
-        "score": null,
-        "budget": null,
+        "score": 248,
+        "budget": 11,
         "inst": "ИЭУ",
         "group": null
       },
@@ -374,7 +396,7 @@
           "lang"
         ],
         "score": null,
-        "budget": null,
+        "budget": 4,
         "inst": "ИЭУ",
         "group": null
       },
@@ -392,7 +414,7 @@
           "lang"
         ],
         "score": 247,
-        "budget": null,
+        "budget": 8,
         "inst": "ИФМКК",
         "group": null
       },
@@ -411,9 +433,9 @@
           "bio"
         ],
         "score": 148,
-        "budget": 37,
+        "budget": 18,
         "inst": "ФТИ",
-        "group": null
+        "group": "photonics_bio"
       },
       {
         "slug": "fundamentalnaya-i-prikladnaya-lingvistika",
@@ -431,7 +453,7 @@
           "lit"
         ],
         "score": 258,
-        "budget": null,
+        "budget": 5,
         "inst": "ИФМКК",
         "group": null
       },
@@ -449,8 +471,8 @@
           "chem",
           "geo"
         ],
-        "score": null,
-        "budget": null,
+        "score": 125,
+        "budget": 30,
         "inst": "ИЕН",
         "group": null
       },
@@ -468,7 +490,7 @@
           "lang"
         ],
         "score": null,
-        "budget": null,
+        "budget": 16,
         "inst": "ИИМОСТ",
         "group": null
       },
@@ -486,9 +508,9 @@
           "chem"
         ],
         "score": null,
-        "budget": null,
+        "budget": 62,
         "inst": "ФТИ",
-        "group": null
+        "group": "radio_comm"
       },
       {
         "slug": "informacionnaya-bezopasnost-avtomatizirovannyh-sistem",
@@ -503,9 +525,9 @@
           "inf"
         ],
         "score": 154,
-        "budget": 64,
+        "budget": 21,
         "inst": "ФТИ",
-        "group": null
+        "group": "infosec_spec"
       },
       {
         "slug": "informacionnaya-bezopasnost-telekommunikacionnyh-sistem",
@@ -520,9 +542,9 @@
           "inf"
         ],
         "score": 154,
-        "budget": null,
+        "budget": 21,
         "inst": "ФТИ",
-        "group": null
+        "group": "infosec_spec"
       },
       {
         "slug": "informacionnaya-bezopasnost",
@@ -536,8 +558,8 @@
           "phys",
           "inf"
         ],
-        "score": null,
-        "budget": null,
+        "score": 162,
+        "budget": 50,
         "inst": "ФТИ",
         "group": null
       },
@@ -554,10 +576,15 @@
           "inf"
         ],
         "score": 176,
-        "budget": 28,
+        "budget": 29,
         "inst": "ИМИТ",
         "group": null,
-        "avg": 181
+        "avg": 181,
+        "professions": [
+          "Программист",
+          "Архитектор программного обеспечения",
+          "Менеджер по информационным технологиям"
+        ]
       },
       {
         "slug": "istoriya",
@@ -574,8 +601,8 @@
           "geo",
           "lang"
         ],
-        "score": null,
-        "budget": null,
+        "score": 202,
+        "budget": 21,
         "inst": "ИИМОСТ",
         "group": null
       },
@@ -594,7 +621,7 @@
           "bio"
         ],
         "score": null,
-        "budget": null,
+        "budget": 30,
         "inst": "ИЕН",
         "group": null
       },
@@ -612,7 +639,7 @@
           "lit"
         ],
         "score": null,
-        "budget": null,
+        "budget": 4,
         "inst": "ИФМКК",
         "group": null
       },
@@ -630,7 +657,7 @@
           "lit"
         ],
         "score": 270,
-        "budget": null,
+        "budget": 4,
         "inst": "ИФМКК",
         "group": null
       },
@@ -646,10 +673,20 @@
           "phys",
           "inf"
         ],
-        "score": null,
+        "score": 160,
         "budget": 80,
         "inst": "ИМИТ",
-        "group": "mkn"
+        "group": "mkn",
+        "avg": 171,
+        "professions": [
+          "Программист",
+          "Разработчик программного обеспечения",
+          "Web-разработчик",
+          "Системный администратор",
+          "Администратор баз данных",
+          "Разработчик баз данных",
+          "Разработчик мультимедийных приложений"
+        ]
       },
       {
         "slug": "matematika-i-kompyuternye-nauki",
@@ -666,7 +703,15 @@
         "score": 160,
         "budget": 27,
         "inst": "ИМИТ",
-        "group": "mkn"
+        "group": "mkn",
+        "avg": 171,
+        "professions": [
+          "Аналитик данных",
+          "Специалист по интеллектуальной обработке данных",
+          "Программист",
+          "Разработчик программного обеспечения",
+          "Data Scientist"
+        ]
       },
       {
         "slug": "mezhdunarodnye-otnosheniya",
@@ -684,7 +729,7 @@
           "lang"
         ],
         "score": 240,
-        "budget": null,
+        "budget": 22,
         "inst": "ИИМОСТ",
         "group": null
       },
@@ -702,7 +747,7 @@
           "chem"
         ],
         "score": 137,
-        "budget": null,
+        "budget": 90,
         "inst": "ФТИ",
         "group": null
       },
@@ -725,8 +770,8 @@
           "geo",
           "lang"
         ],
-        "score": null,
-        "budget": null,
+        "score": 174,
+        "budget": 25,
         "inst": "ИИМОСТ",
         "group": null
       },
@@ -750,7 +795,7 @@
           "geo"
         ],
         "score": 198,
-        "budget": null,
+        "budget": 26,
         "inst": "ИФМКК",
         "group": null
       },
@@ -774,7 +819,7 @@
           "lang"
         ],
         "score": 165,
-        "budget": null,
+        "budget": 40,
         "inst": "ИФМКК",
         "group": null
       },
@@ -798,7 +843,7 @@
           "lang"
         ],
         "score": null,
-        "budget": null,
+        "budget": 25,
         "inst": "ИИМОСТ",
         "group": null
       },
@@ -822,7 +867,7 @@
           "lang"
         ],
         "score": null,
-        "budget": null,
+        "budget": 25,
         "inst": "ИИМОСТ",
         "group": null
       },
@@ -846,7 +891,7 @@
           "geo"
         ],
         "score": 217,
-        "budget": null,
+        "budget": 34,
         "inst": "ИФМКК",
         "group": null
       },
@@ -866,7 +911,7 @@
           "lang"
         ],
         "score": 184,
-        "budget": null,
+        "budget": 19,
         "inst": "ИИМОСТ",
         "group": null
       },
@@ -883,9 +928,23 @@
           "inf"
         ],
         "score": null,
-        "budget": 28,
+        "budget": 29,
         "inst": "ИМИТ",
-        "group": null
+        "group": null,
+        "professions": [
+          "Программист",
+          "Специалист по информационным системам",
+          "Web-программист",
+          "SEO-специалист",
+          "Программист 1С",
+          "Руководитель IT-проектов",
+          "Интернет-маркетолог",
+          "Разработчик баз данных",
+          "Аналитик бизнес-процессов",
+          "Функциональный архитектор по внедрению 1С",
+          "Менеджер по продажам IT-продуктов и сервисов",
+          "Системный аналитик"
+        ]
       },
       {
         "slug": "prikladnaya-matematika-i-informatika",
@@ -903,7 +962,12 @@
         "budget": 90,
         "inst": "ИМИТ",
         "group": null,
-        "avg": 201
+        "avg": 201,
+        "professions": [
+          "Программист",
+          "Специалист по информационным системам",
+          "Системный администратор"
+        ]
       },
       {
         "slug": "prikladnye-matematika-i-fizika",
@@ -919,9 +983,9 @@
           "chem"
         ],
         "score": 126,
-        "budget": null,
+        "budget": 50,
         "inst": "ФТИ",
-        "group": null
+        "group": "phys_astro"
       },
       {
         "slug": "program-engineering",
@@ -940,7 +1004,11 @@
         "inst": "ИМИТ",
         "group": null,
         "avg": 181,
-        "href": "/directions/program-engineering"
+        "href": "/directions/program-engineering",
+        "professions": [
+          "Программист",
+          "Специалист по тестированию в области информационных технологий"
+        ]
       },
       {
         "slug": "prokurorskaya-deyatelnost",
@@ -955,7 +1023,7 @@
           "hist"
         ],
         "score": null,
-        "budget": null,
+        "budget": 3,
         "inst": "Право",
         "group": null
       },
@@ -972,7 +1040,7 @@
           "bio"
         ],
         "score": null,
-        "budget": null,
+        "budget": 25,
         "inst": "ИИМОСТ",
         "group": null
       },
@@ -989,7 +1057,7 @@
           "soc"
         ],
         "score": 250,
-        "budget": null,
+        "budget": 5,
         "inst": "ИИМОСТ",
         "group": null
       },
@@ -1007,7 +1075,7 @@
           "chem"
         ],
         "score": 133,
-        "budget": null,
+        "budget": 90,
         "inst": "ФТИ",
         "group": null
       },
@@ -1025,9 +1093,9 @@
           "chem"
         ],
         "score": 126,
-        "budget": null,
+        "budget": 30,
         "inst": "ФТИ",
-        "group": null
+        "group": "phys_astro"
       },
       {
         "slug": "radiotehnika",
@@ -1043,9 +1111,9 @@
           "chem"
         ],
         "score": null,
-        "budget": null,
+        "budget": 62,
         "inst": "ФТИ",
-        "group": null
+        "group": "radio_comm"
       },
       {
         "slug": "reklama-i-svyazi-s-obshchestvennostyu",
@@ -1062,7 +1130,7 @@
           "lang"
         ],
         "score": null,
-        "budget": null,
+        "budget": 0,
         "inst": "ИЭУ",
         "group": null
       },
@@ -1079,7 +1147,7 @@
           "lit"
         ],
         "score": null,
-        "budget": null,
+        "budget": 18,
         "inst": "ИИМОСТ",
         "group": null
       },
@@ -1095,8 +1163,8 @@
           "hist",
           "lit"
         ],
-        "score": null,
-        "budget": null,
+        "score": 216,
+        "budget": 28,
         "inst": "ИИМОСТ",
         "group": null
       },
@@ -1111,7 +1179,7 @@
         ],
         "choice": [],
         "score": 150,
-        "budget": null,
+        "budget": 30,
         "inst": "ИЭУ",
         "group": null
       },
@@ -1128,7 +1196,7 @@
           "hist"
         ],
         "score": 210,
-        "budget": null,
+        "budget": 11,
         "inst": "ФТИ",
         "group": null
       },
@@ -1146,7 +1214,7 @@
           "lang"
         ],
         "score": null,
-        "budget": null,
+        "budget": 17,
         "inst": "ИИМОСТ",
         "group": null
       },
@@ -1164,7 +1232,7 @@
           "chem"
         ],
         "score": 191,
-        "budget": null,
+        "budget": 28,
         "inst": "ИЭУ",
         "group": null
       },
@@ -1182,8 +1250,8 @@
           "hist",
           "lang"
         ],
-        "score": null,
-        "budget": null,
+        "score": 289,
+        "budget": 7,
         "inst": "Право",
         "group": null
       },
@@ -1202,9 +1270,28 @@
           "lang"
         ],
         "score": 242,
-        "budget": null,
+        "budget": 6,
         "inst": "ИФМКК",
         "group": null
+      }
+    ],
+    "sourcesCheckedAt": "2026-12-10",
+    "officialSources": [
+      {
+        "label": "План приёма 2026 (бакалавриат)",
+        "url": "https://volsu.ru/Abitur/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%80%D0%B8%D0%B0%D1%82%202026__%D1%81%20%D0%BA%D0%B2%D0%BE%D1%82%D0%B0%D0%BC%D0%B8.pdf"
+      },
+      {
+        "label": "План приёма 2026 (специалитет)",
+        "url": "https://volsu.ru/Abitur/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%82%D0%B5%D1%82%202026_%D1%81%20%D0%BA%D0%B2%D0%BE%D1%82%D0%B0%D0%BC%D0%B8.pdf"
+      },
+      {
+        "label": "Проходные баллы 2025",
+        "url": "https://volsu.ru/Abitur/%D0%9C%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B1%D0%B0%D0%BB%D0%BB%D1%8B%20%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%80%D0%B8%D0%B0%D1%82%20%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%82%D0%B5%D1%82%202025.pdf"
+      },
+      {
+        "label": "Справочник абитуриента 2026",
+        "url": "https://volsu.ru/Abitur/%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20v8%2030-06.pdf"
       }
     ]
   }

@@ -2,20 +2,24 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { useState, useSyncExternalStore } from "react";
 import type {
   AdmissionDirection,
   AdmissionState,
   AdmissionTrack,
   AdmissionsData,
-  Subject,
 } from "@/entities/admissions";
 import {
-  admissionScore,
+  collapseDirections,
+  directionMinimum,
+  directionScoreChance,
   hasCompleteScores,
   internalExamNames,
   meetsMinimum,
+  packShowcase,
   passingScore,
   setAdmissionTrack,
+  shortSubjectNames,
   subjectNames,
   useAdmissionState,
 } from "@/entities/admissions";
@@ -26,54 +30,33 @@ import { ArrowRight } from "@/shared/ui/ArrowRight";
 import { SegmentedControl } from "@/shared/ui/SegmentedControl";
 import styles from "./DirectionsShowcase.module.css";
 
-const shortSubjects: Partial<Record<Subject, string>> = {
-  rus: "Русский",
-  lang: "Иностранный",
-};
-
-type ScoreTone = "ok" | "edge" | "low";
-
-function getScoreStatus(
-  direction: AdmissionDirection,
-  state: AdmissionState,
-  data: AdmissionsData,
-): { tone: ScoreTone; text: string } | null {
-  const score = admissionScore(direction, state, data);
-  const pass = passingScore(direction, data);
-  if (score == null || pass == null) return null;
-  const difference = score - pass;
-  const tone: ScoreTone = difference >= 0 ? "ok" : difference >= -10 ? "edge" : "low";
-  const abs = Math.abs(difference);
-  const unit = pluralRu(abs, ["балл", "балла", "баллов"]);
-  const text = {
-    ok: `Запас ${difference} ${unit}`,
-    edge: `На грани: не хватает ${abs} ${unit}`,
-    low: `Не хватает ${abs} ${unit}`,
-  }[tone];
-  return { tone, text };
-}
-
-function SubjectBadges({
+export function SubjectBadges({
   direction,
   state,
   data,
   internal = false,
+  showMinimum = false,
 }: {
   direction: AdmissionDirection;
   state?: AdmissionState;
   data: AdmissionsData;
   internal?: boolean;
+  showMinimum?: boolean;
 }) {
   const bestChoice = state && direction.choice
     .filter((subject) => meetsMinimum(subject, direction, data, state.scores))
     .sort((a, b) => (state.scores[b] ?? 0) - (state.scores[a] ?? 0))[0];
 
   return (
-    <div className={styles.subjectSet}>
+    <div
+      className={`${styles.subjectSet} ${showMinimum ? styles.subjectSetDetailed : ""}`}
+      data-scored={state ? "true" : undefined}
+    >
       {[...direction.req, ...direction.choice].map((subject) => {
         const required = direction.req.includes(subject);
-        const visibleName = shortSubjects[subject] ?? subjectNames[subject];
+        const visibleName = shortSubjectNames[subject] ?? subjectNames[subject];
         const role = required ? "обязательный" : "на выбор";
+        const min = showMinimum ? directionMinimum(subject, direction, data) : null;
         const passed = Boolean(state && meetsMinimum(subject, direction, data, state.scores));
         const active = Boolean(state && (required ? passed : subject === bestChoice));
 
@@ -81,10 +64,13 @@ function SubjectBadges({
           <span
             key={subject}
             className={`${styles.subjectBadge} ${active ? styles.active : ""}`}
-            aria-label={`${internal ? internalExamNames[subject] : subjectNames[subject]}, ${role}`}
+            aria-label={`${internal ? internalExamNames[subject] : subjectNames[subject]}, ${role}${min != null ? `, от ${min} баллов` : ""}`}
           >
-            {visibleName}
-            {required && <span aria-hidden="true">*</span>}
+            <span className={styles.badgeLabel}>
+              {visibleName}
+              {required && <span aria-hidden="true">*</span>}
+            </span>
+            {min != null && <small className={styles.badgeMin}>от {min}</small>}
           </span>
         );
       })}
@@ -113,7 +99,7 @@ function DirectionCard({
   // как и в каталоге внутренних экзаменов.
   const showPassing = !grouped && !internal;
   const pass = showPassing ? passingScore(direction, data) : null;
-  const status = !grouped && state && showEstimate ? getScoreStatus(direction, state, data) : null;
+  const status = !grouped && state && showEstimate ? directionScoreChance(direction, state, data) : null;
   const href = direction.href ?? ROUTES.direction(direction.slug);
 
   return (
@@ -140,17 +126,26 @@ function DirectionCard({
             </div>
           )}
           <div>
-            <span>{grouped ? "В том числе мест" : "Бюджетных мест"}</span>
-            {direction.budget != null ? (
+            <span>{grouped ? "Мест" : "Бюджетных мест"}</span>
+            {direction.budget === 0 ? (
+              <span className={styles.factMuted}>только платно</span>
+            ) : direction.budget != null ? (
               <b>{direction.budget}</b>
             ) : (
               <span className={styles.factMuted}>уточняется</span>
             )}
           </div>
+          {status && (
+            <div
+              className={styles.deltaFact}
+              data-tone={status.tone}
+              aria-label={status.ariaLabel}
+            >
+              <span aria-hidden="true">{status.label}</span>
+              <b aria-hidden="true">{status.value}</b>
+            </div>
+          )}
         </div>
-        {status && (
-          <span className={`${styles.status} ${styles[status.tone]}`}>{status.text}</span>
-        )}
       </div>
       {!grouped && (
         <SubjectBadges direction={direction} state={state} data={data} internal={internal} />
@@ -164,7 +159,11 @@ const COHORT_OPTIONS = [
   { value: "internal", label: "Внутренние экзамены" },
 ] as const satisfies readonly { value: AdmissionTrack; label: string }[];
 
-export function CohortSwitch({ onChange }: { onChange?: (track: AdmissionTrack) => void }) {
+export function CohortSwitch({
+  onChange,
+}: {
+  onChange?: (track: AdmissionTrack) => void;
+}) {
   const { track = "ege" } = useAdmissionState();
 
   return (
@@ -184,25 +183,15 @@ export function CohortSwitch({ onChange }: { onChange?: (track: AdmissionTrack) 
 }
 
 /** Лицевая сторона калькулятора для внутренних экзаменов; на обороте — те же достижения. */
-export function InternalExamsInfo() {
+export function InternalExamsInfo({ title = "Внутренние экзамены" }: { title?: string }) {
   return (
     <div className={styles.examsFace}>
-      <h2>Внутренние экзамены</h2>
-      <p>
-        Вместо ЕГЭ сдаёшь вступительные экзамены в ВолГУ. Какие предметы нужны, видно на карточках
-        направлений. Индивидуальные достижения добавляют баллы так же, как при ЕГЭ.
-      </p>
+      <h2>{title}</h2>
+      <p>Сдаёшь экзамены в ВолГУ вместо ЕГЭ. Достижения учитываются так же.</p>
       <ul>
-        <li>
-          <b>После колледжа</b> — если специальность диплома соответствует направлению
-        </li>
-        <li>
-          <b>После вуза</b> — если уже есть высшее образование
-        </li>
-        <li>
-          <b>Особые категории</b> — люди с инвалидностью, иностранные граждане, участники СВО
-          и другие
-        </li>
+        <li>После колледжа по профилю</li>
+        <li>После вуза</li>
+        <li>Особые категории</li>
       </ul>
       <div className={styles.examsLinks}>
         <Link href={ROUTES.special}>
@@ -225,22 +214,54 @@ export function HeroEntry({
   internalCalculator: ReactNode;
 }) {
   const { track = "ege" } = useAdmissionState();
-  return <>{track === "internal" ? internalCalculator : calculator}</>;
+  if (track === "internal") return <>{internalCalculator}</>;
+  return <div data-ege-only>{calculator}</div>;
 }
 
+const narrow = "(max-width: 1040px)";
+const subscribeNarrow = (callback: () => void) => {
+  const query = window.matchMedia(narrow);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+};
+
 export function DirectionsShowcase({
-  directions,
+  directions: allDirections,
   data,
   showInstitute = false,
   headerLeft,
   headerRight,
+  collapsible = false,
+  initialRows = 1,
+  expanded: expandedProp,
+  onExpandedChange,
 }: {
   directions: AdmissionDirection[];
   data: AdmissionsData;
   showInstitute?: boolean;
   headerLeft?: ReactNode;
   headerRight?: ReactNode;
+  /** Показать первые ряды сетки и кнопку «Ещё N направлений» — одинаково в каталоге и на страницах. */
+  collapsible?: boolean;
+  /** Сколько рядов показать до кнопки «Ещё N направлений» (по умолчанию 1 в каталоге, 2 на сфере). */
+  initialRows?: number;
+  expanded?: boolean;
+  onExpandedChange?: (expanded: boolean) => void;
 }) {
+  const [expandedState, setExpandedState] = useState(false);
+  const expanded = expandedProp ?? expandedState;
+  const columns = useSyncExternalStore(
+    subscribeNarrow,
+    () => (window.matchMedia(narrow).matches ? 2 : 3),
+    () => 3,
+  );
+  const collapsed = collapseDirections(allDirections, columns, initialRows);
+  const canCollapse = collapsible && collapsed.hidden > 0;
+  const directions = canCollapse && !expanded ? collapsed.visible : allDirections;
+  const toggle = () => {
+    setExpandedState(!expanded);
+    onExpandedChange?.(!expanded);
+  };
   const admissionState = useAdmissionState();
   const internal = admissionState.track === "internal";
   const enteredCount = Object.keys(admissionState.scores).length;
@@ -249,14 +270,7 @@ export function DirectionsShowcase({
   );
   const activeState = !internal && enteredCount > 0 ? admissionState : undefined;
 
-  const standalone = directions.filter((direction) => !direction.group);
-  const contestIds = [
-    ...new Set(
-      directions
-        .map((direction) => direction.group)
-        .filter((group): group is string => Boolean(group)),
-    ),
-  ];
+  const items = packShowcase(directions, columns);
 
   return (
     <div className={styles.wrapper}>
@@ -267,10 +281,13 @@ export function DirectionsShowcase({
         </div>
       )}
 
-      <div className={styles.showcase}>
-        {standalone.length > 0 && (
-          <div className={styles.grid}>
-            {standalone.map((direction) => (
+      {/* Порядок задаёт packShowcase: конкурс из двух направлений встаёт в ряд с одиночной
+          карточкой, неполный ряд — в конце; карточки всегда шириной в одну колонку. */}
+      <div className={styles.grid}>
+        {items.map((item) => {
+          if (item.kind === "single") {
+            const direction = item.direction;
+            return (
               <DirectionCard
                 key={direction.slug}
                 direction={direction}
@@ -280,20 +297,24 @@ export function DirectionsShowcase({
                 showInstitute={showInstitute}
                 internal={internal}
               />
-            ))}
-          </div>
-        )}
-
-        {contestIds.map((groupId) => {
-          const groupedDirections = directions.filter((direction) => direction.group === groupId);
+            );
+          }
+          const groupId = item.group;
+          const groupedDirections = item.directions;
           const [first] = groupedDirections;
           const group = data.groups[groupId];
           if (!first) return null;
           const groupStatus =
-            activeState && hasComplete ? getScoreStatus(first, activeState, data) : null;
+            activeState && hasComplete ? directionScoreChance(first, activeState, data) : null;
 
           return (
-            <div className={styles.contest} key={groupId} data-tone={groupStatus?.tone}>
+            <div
+              className={styles.contest}
+              key={groupId}
+              data-tone={groupStatus?.tone}
+              data-size={Math.min(groupedDirections.length, 3)}
+              data-span={item.span >= 3 ? 3 : item.span}
+            >
               <div className={styles.contestHeader}>
                 <div className={styles.contestLead}>
                   <h3 className={styles.contestTitle}>Общий конкурс</h3>
@@ -303,19 +324,30 @@ export function DirectionsShowcase({
                   {group && (
                     <div className={styles.contestSummary}>
                       {!internal && (
-                        <span>
-                          Проходной <b>{group.avg}</b>
-                        </span>
+                        <div>
+                          <span>Проходной</span>
+                          {group.avg != null ? (
+                            <b>{group.avg}</b>
+                          ) : (
+                            <span className={styles.factMuted}>нет данных</span>
+                          )}
+                        </div>
                       )}
-                      <span>
-                        Всего бюджетных мест <b>{group.budget}</b>
-                      </span>
+                      <div>
+                        <span>Всего бюджетных мест</span>
+                        <b>{group.budget}</b>
+                      </div>
+                      {groupStatus && (
+                        <div
+                          className={styles.contestDelta}
+                          data-tone={groupStatus.tone}
+                          aria-label={groupStatus.ariaLabel}
+                        >
+                          <span aria-hidden="true">{groupStatus.label}</span>
+                          <b aria-hidden="true">{groupStatus.value}</b>
+                        </div>
+                      )}
                     </div>
-                  )}
-                  {groupStatus && (
-                    <span className={`${styles.status} ${styles[groupStatus.tone]}`}>
-                      {groupStatus.text}
-                    </span>
                   )}
                 </div>
                 <SubjectBadges
@@ -340,6 +372,13 @@ export function DirectionsShowcase({
           );
         })}
       </div>
+      {canCollapse && (
+        <button type="button" className={styles.more} aria-expanded={expanded} onClick={toggle}>
+          {expanded
+            ? "Свернуть"
+            : `Ещё ${collapsed.hidden} ${pluralRu(collapsed.hidden, ["направление", "направления", "направлений"])}`}
+        </button>
+      )}
     </div>
   );
 }

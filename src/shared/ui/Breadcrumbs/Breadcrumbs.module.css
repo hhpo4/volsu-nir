@@ -24,6 +24,6 @@
 }
 
 .list a:hover {
-  text-decoration-color: var(--color-blue-light);
+  text-decoration-color: var(--link-underline-color);
 }
 

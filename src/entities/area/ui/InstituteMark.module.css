@@ -23,8 +23,9 @@
 .interactive .mark {
   gap: 6px;
   min-height: 32px;
-  text-decoration: underline dotted;
-  text-underline-offset: 3px;
+  /* Метка института кликабельна — подчёркивание как у всех текстовых ссылок. */
+  text-decoration: var(--link-underline);
+  text-underline-offset: 4px;
 }
 
 .interactive button:is(:hover, :focus-visible) .mark,

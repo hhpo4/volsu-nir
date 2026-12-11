@@ -25,3 +25,15 @@
 .compact {
   font: var(--font-compact-section-heading);
 }
+
+@media (max-width: 640px) {
+  .label {
+    font-size: var(--text-caption);
+    letter-spacing: 0.09em;
+  }
+
+  .label::before {
+    width: 10px;
+    height: 10px;
+  }
+}

@@ -27,11 +27,16 @@ export const metadata: Metadata = {
     "Направления обучения Волгоградского государственного университета.",
 };
 
+const trackInitScript = `try{var s=JSON.parse(localStorage.getItem("volsu-abitur-v2")||"{}");if(s.track==="internal"||s.track==="by-diploma"||s.track==="special")document.documentElement.dataset.track="internal";}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ru" className={`${golos.variable} ${unbounded.variable}`}>
+    <html lang="ru" className={`${golos.variable} ${unbounded.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: trackInitScript }} />
+      </head>
       <body className={styles.body}>
         <a className={styles.skipLink} href="#main">
           К содержимому

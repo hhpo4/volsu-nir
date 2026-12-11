@@ -16,7 +16,7 @@ export function AdmissionsCalendar({
     .filter(({ sharedWithPriority }) => sharedWithPriority)
     .map((date) =>
       date.egeDeadline
-        ? { ...date, label: "Последний день подачи (20 июля — со вступительными в ВолГУ)" }
+        ? { ...date, label: "Последний день подачи (20 июля — с внутренними экзаменами)" }
         : date,
     );
   const examDates = [
@@ -33,7 +33,7 @@ export function AdmissionsCalendar({
         ...dates.map(([date, description]) => ({ date, description })),
       ],
     })),
-    { cohort: "exams", title: "Бюджет со вступительными в ВолГУ", dates: examDates },
+    { cohort: "exams", title: "Бюджет с внутренними экзаменами", dates: examDates },
   ];
 
   return (

@@ -74,7 +74,11 @@
 
 @media (max-width: 640px) {
   .scope .sHero {
-    padding: 20px 0 var(--section-join-space);
+    padding: 18px 0 14px;
+  }
+
+  .heroGrid {
+    gap: 10px;
   }
 
   .scope .txt > nav:first-child {
@@ -87,18 +91,13 @@
     text-wrap: balance;
   }
 
-  .scope .sHero h1 span {
-    color: var(--heading-marker-color, inherit);
-  }
-
   .scope .sHero .sub {
     font-size: var(--text-supporting);
     line-height: 1.4;
-    color: var(--color-on-image);
   }
 
   .scope .results {
-    padding-block: 28px var(--section-space);
+    padding-block: 22px var(--section-space);
     scroll-margin-top: 64px;
   }
 }

@@ -111,17 +111,12 @@
 
 @media (760px < width <= 980px) {
   .scheduleColumns {
-    gap: 8px 12px;
-    margin-block: 12px 4px;
+    gap: 14px 16px;
+    margin-block: 14px 6px;
   }
 
-  .scheduleColumn { padding: 12px; }
-  .scheduleColumnTitle { margin-bottom: 8px; }
-
-  .scheduleDates { --timeline-gap: 4px; }
-
   .timelineRow {
-    grid-template-columns: var(--schedule-date-column, 6.125rem) minmax(0, 1fr);
+    grid-template-columns: var(--schedule-date-column, 6.25rem) minmax(0, 1fr);
   }
 }
 

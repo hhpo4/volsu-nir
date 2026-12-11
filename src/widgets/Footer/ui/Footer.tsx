@@ -24,10 +24,10 @@ export function Footer() {
         <div className={styles.admissions}>
           <h2 className={styles.label}>Поступление</h2>
           <Link href={ROUTES.catalog}>Все направления ВолГУ</Link>
-          <Link href={ROUTES.navigator}>ЕГЭ-калькулятор</Link>
-          <Link href={ROUTES.byDiploma}>После колледжа или вуза</Link>
+          <Link href={ROUTES.egeCalculator}>ЕГЭ-калькулятор</Link>
+          <Link href={ROUTES.byDiploma}>Внутренние экзамены</Link>
           <Link href={ROUTES.special}>Особые категории</Link>
-          <a href={admissionsCalendarUrl}>Календарь абитуриента · PDF</a>
+          <a href={admissionsCalendarUrl}>Календарь · PDF</a>
           <Link href={`${ROUTES.home}${ANCHORS.contacts}`}>Приёмная комиссия</Link>
         </div>
         <div className={styles.contacts}>

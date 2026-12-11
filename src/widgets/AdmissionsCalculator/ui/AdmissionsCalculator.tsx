@@ -1,15 +1,20 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { achievementPoints, entryMinimum } from "@/entities/admissions";
-import { subjectNames } from "@/entities/admissions";
+import {
+  achievementPoints,
+  directionMinimum,
+  entryMinimum,
+  setAdmissionScore,
+  setAdmissionTrack,
+  shortSubjectNames,
+  subjectNames,
+  useAdmissionState,
+} from "@/entities/admissions";
 import type {
+  AdmissionDirection,
   AdmissionRules,
   Subject,
-} from "@/entities/admissions";
-import {
-  setAdmissionScore,
-  useAdmissionState,
 } from "@/entities/admissions";
 import { ANCHORS, ROUTES } from "@/shared/config";
 import { ArrowRight } from "@/shared/ui/ArrowRight";
@@ -19,8 +24,7 @@ import styles from "./Calculator.module.css";
 
 const subjects = Object.keys(subjectNames) as Subject[];
 const shortNames: Partial<Record<Subject, string>> = {
-  rus: "Русский",
-  lang: "Иностранный",
+  ...shortSubjectNames,
   soc: "Общество",
 };
 const compactNames: Partial<Record<Subject, string>> = {
@@ -34,6 +38,9 @@ const compactNames: Partial<Record<Subject, string>> = {
 };
 const subjectHint = "Нажми на предмет и впиши балл.";
 const invalidMessage = "Впиши целое число от 0 до 100.";
+// Переход к направлениям из калькулятора ЕГЭ — явный выбор способа «по ЕГЭ»,
+// иначе Навигатор откроет сохранённые ранее внутренние экзамены.
+const chooseEge = () => setAdmissionTrack("ege");
 
 function alignSubjectNote(cell: HTMLElement) {
   const note = cell.querySelector<HTMLElement>("span[id]");
@@ -48,7 +55,17 @@ function alignSubjectNote(cell: HTMLElement) {
   note.style.setProperty("--note-shift", `${shift}px`);
 }
 
-type CalculatorProps = { rules: AdmissionRules; onScoresChange?: () => void; scoreHint?: string };
+type CalculatorProps = {
+  rules: AdmissionRules;
+  onScoresChange?: () => void;
+  scoreHint?: string;
+  /** Конкретное направление — для точной проверки его минимальных порогов. */
+  direction?: AdmissionDirection;
+  /** Только предметы конкретного направления; по умолчанию все предметы ЕГЭ. */
+  subjects?: readonly Subject[];
+  /** Итог под полями ввода, например сравнение с проходным направления. */
+  result?: ReactNode;
+};
 /**
  * Своя лицевая сторона вместо ввода баллов ЕГЭ (например, для внутренних экзаменов).
  * Достижения на обороте остаются общими: они учитываются при любом способе поступления.
@@ -63,6 +80,9 @@ export function AdmissionsCalculator({
   mobileSummary = "full",
   onScoresChange,
   scoreHint,
+  direction,
+  subjects: visibleSubjects,
+  result,
   face,
 }: CalculatorProps & {
   href?: string | null;
@@ -70,8 +90,7 @@ export function AdmissionsCalculator({
   mobileSummary?: MobileSummary;
   face?: CalculatorFace;
 }) {
-  const editorProps = { rules, href, onScoresChange, scoreHint };
-  if (face) return <InlineCalculator {...editorProps} face={face} />;
+  const editorProps = { rules, href, onScoresChange, scoreHint, direction, subjects: visibleSubjects, result, face };
   if (!compactOnMobile) return <InlineCalculator {...editorProps} />;
 
   return (
@@ -88,19 +107,26 @@ function MobileCalculator({
   rules,
   href,
   onScoresChange,
-  scoreHint,
+  direction,
+  subjects: visibleSubjects,
+  result,
+  face,
   summary,
-}: CalculatorProps & { href: string | null; summary: MobileSummary }) {
+}: CalculatorProps & { href: string | null; face?: CalculatorFace; summary: MobileSummary }) {
   const state = useAdmissionState();
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [editing, setEditing] = useState(false);
   const titleId = useId();
-  const scoreEntries = subjects.filter((subject) => state.scores[subject] !== undefined);
+  const scoreEntries = (visibleSubjects ?? subjects).filter(
+    (subject) => state.scores[subject] !== undefined,
+  );
   const bonus = Math.min(achievementPoints(state, rules), rules.achievementsCap);
   const hasScores = scoreEntries.length > 0;
   const fullSummary = summary === "full";
-  const visibleScores = fullSummary ? scoreEntries.slice(0, 3) : scoreEntries;
+  // Сводка помещается в одну строку и на 320 px: три предмета целиком, иначе два и «+N».
+  const visibleScores =
+    fullSummary && scoreEntries.length > 3 ? scoreEntries.slice(0, 2) : scoreEntries;
   const showBonus = fullSummary || bonus > 0;
 
   useEffect(() => {
@@ -115,25 +141,48 @@ function MobileCalculator({
   return (
     <div className={styles.mobileEditor}>
       <div className={fullSummary ? styles.scoreSummary : `${styles.scoreSummary} ${styles.scoreSummaryCompact}`}>
-        <h2>{fullSummary ? "Баллы ЕГЭ и достижения" : "Твои баллы ЕГЭ"}</h2>
-        {(hasScores || showBonus) && (
+        <h2>{face ? "Достижения" : fullSummary ? "Баллы ЕГЭ и достижения" : "Твои баллы ЕГЭ"}</h2>
+        {(face || hasScores || showBonus) && (
           <div className={styles.scoreSummaryStats}>
-            {!hasScores && !scoreHint && fullSummary && <span>Баллы ЕГЭ пока не введены</span>}
-            {visibleScores.map((subject) => {
-              const name = shortNames[subject] ?? subjectNames[subject];
-              return (
-                <span key={subject} aria-label={subjectNames[subject]}>
-                  {fullSummary ? name : compactNames[subject] ?? name} <b>{state.scores[subject]}</b>
-                </span>
-              );
-            })}
-            {fullSummary && scoreEntries.length > visibleScores.length && (
-              <span>Ещё {scoreEntries.length - visibleScores.length}</span>
+            {face ? (
+              <p className={styles.scoreSummaryBonus}>
+                Добавят к сумме экзаменов <b>+{bonus}</b>
+              </p>
+            ) : (
+              <>
+                {!hasScores && fullSummary && (
+                  <p className={styles.scoreSummaryEmpty}>Баллы ЕГЭ пока не введены</p>
+                )}
+                {hasScores && (
+                  <ul className={styles.scoreSummaryScores}>
+                    {visibleScores.map((subject) => {
+                      const name = shortNames[subject] ?? subjectNames[subject];
+                      return (
+                        <li key={subject} aria-label={`${subjectNames[subject]} ${state.scores[subject]}`}>
+                          {compactNames[subject] ?? name} <b>{state.scores[subject]}</b>
+                        </li>
+                      );
+                    })}
+                    {scoreEntries.length > visibleScores.length && (
+                      <li
+                        className={styles.scoreSummaryMore}
+                        aria-label={`и ещё ${scoreEntries.length - visibleScores.length}`}
+                      >
+                        +{scoreEntries.length - visibleScores.length}
+                      </li>
+                    )}
+                  </ul>
+                )}
+                {showBonus && (
+                  <p className={styles.scoreSummaryBonus}>
+                    Достижения <b>+{bonus}</b>
+                  </p>
+                )}
+              </>
             )}
-            {showBonus && <span>Достижения <b>+{bonus}</b></span>}
           </div>
         )}
-        {scoreHint && (fullSummary || hasScores) && <p className={styles.scoreSummaryHint}>{scoreHint}</p>}
+        {!face && hasScores && result}
         <div className={styles.scoreSummaryActions}>
           <Button
             ref={trigger}
@@ -143,35 +192,47 @@ function MobileCalculator({
               setEditing(true);
             }}
           >
-            {hasScores ? "Изменить баллы" : "Ввести баллы"}
+            {face ? "Условия и достижения" : hasScores ? "Изменить баллы" : "Ввести баллы"}
           </Button>
-          {href && <ButtonLink variant="secondary" href={href}>Направления <ArrowRight /></ButtonLink>}
+          {!face && href && (
+            <ButtonLink variant="secondary" href={href} onNavigate={chooseEge}>
+              Направления <ArrowRight />
+            </ButtonLink>
+          )}
         </div>
       </div>
       <dialog
         ref={dialog}
         className={styles.editorDialog}
         aria-labelledby={titleId}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
         onClose={() => {
           setEditing(false);
           trigger.current?.focus({ preventScroll: true });
         }}
       >
-        <div className={styles.editorBar}>
-          <h2 id={titleId}>Баллы ЕГЭ и достижения</h2>
-          <button type="button" aria-label="Закрыть" onClick={() => dialog.current?.close()}>
-            <span aria-hidden="true">×</span>
-          </button>
+        <div className={styles.editorModalBody}>
+          <div className={styles.editorBar}>
+            <h2 id={titleId}>{face ? "Условия и достижения" : "Баллы ЕГЭ и достижения"}</h2>
+            <button type="button" aria-label="Закрыть" onClick={() => dialog.current?.close()}>
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+          {editing && (
+            <InlineCalculator
+              rules={rules}
+              href={href}
+              inDialog
+              onResults={() => dialog.current?.close()}
+              onScoresChange={onScoresChange}
+              direction={direction}
+              subjects={visibleSubjects}
+              face={face}
+            />
+          )}
         </div>
-        {editing && (
-          <InlineCalculator
-            rules={rules}
-            href={href}
-            inDialog
-            onResults={() => dialog.current?.close()}
-            onScoresChange={onScoresChange}
-          />
-        )}
       </dialog>
     </div>
   );
@@ -184,6 +245,9 @@ function InlineCalculator({
   onResults,
   onScoresChange,
   scoreHint,
+  direction,
+  subjects: visibleSubjects = subjects,
+  result,
   face,
 }: CalculatorProps & {
   href: string | null;
@@ -194,7 +258,14 @@ function InlineCalculator({
   const state = useAdmissionState();
   const EditorHeading = inDialog ? "h3" : "h2";
   const resultsAction = href ? (
-    <ButtonLink className={styles.go} href={href} onNavigate={onResults}>
+    <ButtonLink
+      className={styles.go}
+      href={href}
+      onNavigate={() => {
+        if (!face) chooseEge();
+        onResults?.();
+      }}
+    >
       Направления <ArrowRight />
     </ButtonLink>
   ) : onResults && (
@@ -220,21 +291,24 @@ function InlineCalculator({
   const valid = (value: string) => !value || /^\d{1,3}$/.test(value);
   const enteredValue = (subject: Subject) =>
     draft[subject] ?? String(state.scores[subject] ?? "");
+  const subjectMin = (subject: Subject) =>
+    direction ? directionMinimum(subject, direction, rules) : rules.minimums[subject];
+  const subjectEntryMin = (subject: Subject) =>
+    direction ? directionMinimum(subject, direction, rules) : entryMinimum(subject, rules);
   const hasInvalid = Object.values(draft).some((value) => !valid(value ?? ""));
-  const warnings = subjects.filter((subject) => {
+  const warnings = visibleSubjects.filter((subject) => {
     const value = enteredValue(subject);
-    return value !== "" && Number(value) < rules.minimums[subject];
+    return value !== "" && Number(value) < subjectMin(subject);
   });
   const warning = step && warnings.includes(step) ? step : warnings[0];
   const minimumNote = (subject: Subject, value: string) => {
     const name = shortNames[subject] ?? subjectNames[subject];
-    const minimum = entryMinimum(subject, rules);
+    const minimum = subjectEntryMin(subject);
     if (Number(value) < minimum) return `${name}: ниже минимума (от ${minimum}).`;
-    if (subject === "rus") return `${name}: от ${rules.minimums[subject]}, по отдельным направлениям — от ${minimum}.`;
-    return `${name}: от ${rules.minimums[subject]}, по отдельным направлениям — от ${minimum}.`;
+    return `${name}: от ${subjectMin(subject)}, по отдельным направлениям — от ${minimum}.`;
   };
   const warningText = warning ? minimumNote(warning, enteredValue(warning)) : "";
-  const warningRejected = warning && Number(enteredValue(warning)) < entryMinimum(warning, rules);
+  const warningRejected = warning && Number(enteredValue(warning)) < subjectEntryMin(warning);
 
   const clearDraft = (subject: Subject) =>
     setDraft((current) => {
@@ -337,11 +411,11 @@ function InlineCalculator({
             </div>
             <div className={styles.calcBody}>
               <div className={styles.sgrid}>
-                {subjects.map((subject) => {
+                {visibleSubjects.map((subject) => {
                   const value = enteredValue(subject);
                   const invalid = !valid(value);
-                  const below = value !== "" && Number(value) < rules.minimums[subject];
-                  const rejected = below && Number(value) < entryMinimum(subject, rules);
+                  const below = value !== "" && Number(value) < subjectMin(subject);
+                  const rejected = below && Number(value) < subjectEntryMin(subject);
                   const active = value !== "" || step === subject;
                   const name = subjectNames[subject];
                   const noteId = `${id}-${subject}`;
@@ -463,6 +537,7 @@ function InlineCalculator({
                   warnings.length > 1 &&
                   ` · ещё ${warnings.length - 1}`}
               </div>
+              {result}
             </div>
               </>
             )}

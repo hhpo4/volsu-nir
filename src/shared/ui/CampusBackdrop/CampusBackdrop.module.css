@@ -53,34 +53,30 @@
   }
 
   .mobilePhoto {
-    --mobile-campus-height: clamp(16rem, calc(82vw - 2.5rem), 18.5rem);
-    --heading-marker-bg: var(--color-heading-accent);
-    --heading-marker-color: var(--color-on-heading-accent);
-    --heading-marker-radius: 0.3em;
-    --heading-marker-pad: 0.16em;
+    /* Светлый Hero на телефоне с плавным переходом фото в белый фон страницы без резкой кромки. */
     position: relative;
     isolation: isolate;
-    min-block-size: calc(var(--mobile-campus-height) - 66px);
-    color: var(--color-on-image);
+    padding-bottom: 14px;
   }
 
   .mobilePhoto::before {
     content: "";
     filter: none;
+    clip-path: none;
     inset:
       calc(-24px - var(--photo-bleed))
       calc(-1 * var(--content-gutter) - var(--photo-bleed))
-      auto;
-    block-size: calc(var(--mobile-campus-height) + 2 * var(--photo-bleed));
+      -18px;
     background:
-      var(--gradient-hero-copy-overlay-mobile),
-      radial-gradient(ellipse at 100% 48%, rgb(255 255 255 / 30%), transparent 62%),
-      url("/images/admissions/start.jpg") 12% center / cover no-repeat;
-    mask-image: linear-gradient(
-      #000 62%,
-      rgb(0 0 0 / 76%) 75%,
-      rgb(0 0 0 / 30%) 88%,
-      transparent calc(100% - var(--photo-bleed))
-    );
+      linear-gradient(
+        180deg,
+        rgb(255 255 255 / 66%) 0%,
+        rgb(255 255 255 / 62%) 46%,
+        rgb(255 255 255 / 88%) 78%,
+        var(--color-surface) 100%
+      ),
+      url("/images/admissions/start.jpg") 12% 28% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, rgb(0 0 0 / 42%) 78%, transparent 97%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 52%, rgb(0 0 0 / 42%) 78%, transparent 97%);
   }
 }

@@ -16,7 +16,7 @@ import { HeadingAccent } from "@/shared/ui/HeadingAccent";
 import { AdmissionResults } from "@/widgets/AdmissionResults";
 import { AdmissionsCalculator } from "@/widgets/AdmissionsCalculator";
 import { AdmissionsContacts } from "@/widgets/AdmissionsContacts";
-import { CohortSwitch, InternalExamsInfo } from "@/widgets/DirectionsShowcase";
+import { CohortSwitch, DirectionsShowcase, InternalExamsInfo } from "@/widgets/DirectionsShowcase";
 import { SpecialCategories } from "@/widgets/SpecialCategories";
 import styles from "./NavigatorPage.module.css";
 
@@ -27,19 +27,22 @@ const TRACK_ROUTES: Record<NavigatorMode, string> = {
   internal: ROUTES.byDiploma,
 };
 
-function trackUrl(track: NavigatorMode) {
+function trackUrl(track: NavigatorMode, preserveHash = false) {
   const group = new URLSearchParams(window.location.search).get("group");
-  return group ? `${TRACK_ROUTES[track]}?group=${encodeURIComponent(group)}` : TRACK_ROUTES[track];
+  const base = group ? `${TRACK_ROUTES[track]}?group=${encodeURIComponent(group)}` : TRACK_ROUTES[track];
+  return preserveHash && window.location.hash ? `${base}${window.location.hash}` : base;
 }
 
 export function NavigatorPage({
   mode,
   data,
   prefilledScores,
+  explicitEge = false,
 }: {
   mode: NavigatorMode;
   data: AdmissionsData;
   prefilledScores?: Scores;
+  explicitEge?: boolean;
 }) {
   const router = useRouter();
   const admissionState = useAdmissionState();
@@ -53,22 +56,29 @@ export function NavigatorPage({
       ? "Добавь баллы по остальным предметам для расчёта."
       : "Оценка появится после ввода баллов.";
 
-  // Способ поступления общий для сайта. Страница внутренних экзаменов и ссылка с баллами
-  // выбирают его явно; общий вход /navigator открывает каталог выбранного способа.
+  // Способ поступления общий для сайта. Страница внутренних экзаменов, явный вход в ЕГЭ-калькулятор
+  // и ссылка с баллами выбирают его явно; общий вход каталога открывает ранее выбранный способ.
   const storedTrack = admissionState.track;
   const entryChecked = useRef(false);
   useEffect(() => {
-    if (mode === "internal" || prefilledScores) setAdmissionTrack(mode);
-  }, [mode, prefilledScores]);
+    if (mode === "internal" || prefilledScores || explicitEge) setAdmissionTrack(mode);
+    if (explicitEge) {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get("track") === "ege") {
+        url.searchParams.delete("track");
+        window.history.replaceState(null, "", url);
+      }
+    }
+  }, [mode, prefilledScores, explicitEge]);
 
   useEffect(() => {
     // track появляется после чтения localStorage; решаем один раз при входе.
     if (entryChecked.current || storedTrack === undefined) return;
     entryChecked.current = true;
-    if (mode === "ege" && !prefilledScores && storedTrack === "internal") {
-      router.replace(trackUrl("internal"));
+    if (mode === "ege" && !prefilledScores && !explicitEge && storedTrack === "internal") {
+      router.replace(trackUrl("internal", true));
     }
-  }, [mode, prefilledScores, storedTrack, router]);
+  }, [mode, prefilledScores, explicitEge, storedTrack, router]);
 
   useEffect(() => {
     if (prefilledScores) applyPrefilledScores(prefilledScores);
@@ -93,7 +103,8 @@ export function NavigatorPage({
   }
 
   return (
-    <>
+    <div>
+      {/* Один корневой элемент: с несколькими Next 16 при переходе прокручивает к последнему (тур, контакты). */}
       <div className={styles.scope}>
         <section className={`${styles.sHero} ${campusBackdrop.frame}`} data-mode={mode}>
           <div className={`container ${styles.heroGrid}`}>
@@ -119,8 +130,8 @@ export function NavigatorPage({
                     Внутренние <HeadingAccent variant="marker">экзамены</HeadingAccent>
                   </h1>
                   <p className={styles.sub}>
-                    Направления бакалавриата и специалитета для тех, кто сдаёт вступительные
-                    экзамены в университете вместо ЕГЭ.
+                    Направления бакалавриата и специалитета для тех, кто сдаёт внутренние
+                    экзамены ВолГУ вместо ЕГЭ.
                   </p>
                 </>
               )}
@@ -134,7 +145,7 @@ export function NavigatorPage({
                       rules={data}
                       href={null}
                       compactOnMobile
-                      mobileSummary="scores"
+                      mobileSummary="full"
                       onScoresChange={handleScoresEdited}
                       scoreHint={scoreHint}
                     />
@@ -144,7 +155,11 @@ export function NavigatorPage({
                   <AdmissionsCalculator
                     rules={data}
                     href={null}
-                    face={{ name: "Экзамены", content: <InternalExamsInfo /> }}
+                    compactOnMobile
+                    face={{
+                      name: "Условия",
+                      content: <InternalExamsInfo title="Условия поступления" />,
+                    }}
                   />
                 )}
             </div>
@@ -168,12 +183,15 @@ export function NavigatorPage({
                 state={mode === "ege" ? admissionState : undefined}
                 hasCompleteSet={hasCompleteSet}
                 hasPartialScores={mode === "ege" && enteredCount > 0 && !hasCompleteSet}
+                renderDirections={(props) => (
+                  <DirectionsShowcase {...props} data={data} collapsible />
+                )}
               />
             </Suspense>
           </div>
         </section>
       </div>
       <AdmissionsContacts scope="university" />
-    </>
+    </div>
   );
 }

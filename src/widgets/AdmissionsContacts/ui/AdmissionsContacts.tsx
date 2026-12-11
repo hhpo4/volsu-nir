@@ -51,7 +51,7 @@ export function AdmissionsContacts({ scope, spacedRows = false }: Props) {
                 <ContactIcon name="vk" />
                 <span>
                   <strong>{community}</strong>
-                  <small>Открыть сообщество ↗</small>
+                  <small>ВКонтакте</small>
                 </span>
               </a>
             </li>

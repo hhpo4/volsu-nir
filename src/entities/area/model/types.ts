@@ -9,6 +9,5 @@ export type Area = {
   page?: {
     description: string;
     imageAlt: string;
-    professions: string[];
   };
 };
