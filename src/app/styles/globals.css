@@ -27,7 +27,8 @@ a {
 a:hover {
   text-decoration-thickness: 0.15em;
 }
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 3px solid var(--color-action);
   outline-offset: 4px;
   border-radius: 2px;
@@ -41,6 +42,8 @@ h1,
 h2 {
   font-family: var(--font-display);
   font-weight: var(--weight-heavy);
+  /* Без висячего последнего слова в крупных заголовках. */
+  text-wrap: balance;
 }
 h1 {
   font-size: var(--text-default-heading);
@@ -56,4 +59,9 @@ h2 {
   max-width: var(--content-width);
   padding-inline: var(--content-gutter);
   margin-inline: auto;
+}
+
+/* До гидратации не показываем калькулятор ЕГЭ, если в браузере выбраны внутренние экзамены */
+html[data-track="internal"] [data-ege-only] {
+  visibility: hidden;
 }

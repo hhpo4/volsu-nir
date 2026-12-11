@@ -1,22 +1,23 @@
 .scope {
   --tour-radius: 22px;
-  padding-block: 52px;
+  padding-block: var(--section-space) var(--section-join-space);
   line-height: normal;
 }
 .tour {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  margin-top: 28px;
+  margin-top: var(--section-content-gap);
 }
 .tour a {
   position: relative;
   aspect-ratio: 4 / 5;
   border-radius: var(--tour-radius);
   overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgb(10 31 56 / 10%);
   color: var(--color-on-image);
   text-decoration: none;
-  background: transparent;
+  background: var(--color-deep-blue);
   isolation: isolate;
 }
 .tour a:focus-visible {
@@ -44,7 +45,22 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--gradient-tour-photo-overlay);
+  background:
+    linear-gradient(180deg, rgb(10 31 56 / 18%) 0%, transparent 24%),
+    var(--gradient-tour-photo-overlay);
+}
+.badge360 {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  right: 14px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgb(10 20 40 / 48%);
+  backdrop-filter: blur(6px);
+  color: var(--color-on-image);
+  font: var(--font-short-label);
+  letter-spacing: 0.04em;
 }
 .tour .in {
   position: absolute;
@@ -55,33 +71,12 @@
 }
 .tour h3 {
   font: var(--font-photo-heading);
-  margin: 8px 0 4px;
+  margin: 0 0 6px;
 }
 .tour p {
   margin: 0;
   font-size: var(--text-supporting);
-  opacity: 0.88;
-}
-.tour .tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 10px;
-  border-radius: 6px;
-  font: var(--font-short-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  background: color-mix(in srgb, var(--color-on-image) 16%, transparent);
-  color: var(--color-on-image);
-  backdrop-filter: blur(6px);
-}
-
-.tour .tag::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 1px;
-  background: var(--color-blue-light);
+  opacity: 0.94;
 }
 
 @media (max-width: 1180px) {
@@ -90,11 +85,8 @@
   }
 }
 @media (640px < width <= 1180px) {
-  .scope { padding-block: 32px; }
-
   .tour {
     gap: 12px;
-    margin-top: 18px;
   }
 
   .tour a {
@@ -115,7 +107,6 @@
 @media (max-width: 640px) {
   .scope {
     --tour-radius: 14px;
-    padding-block: var(--mobile-section-space);
     background: var(--color-page);
   }
 
@@ -126,7 +117,6 @@
 
   .tour {
     gap: 10px;
-    margin-top: 18px;
   }
 
   .tour a {
@@ -156,7 +146,7 @@
     overflow-wrap: anywhere;
   }
 
-  .tour .tag,
+  .badge360,
   .tour p {
     display: none;
   }

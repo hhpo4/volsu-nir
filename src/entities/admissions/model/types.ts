@@ -13,11 +13,20 @@ export const subjectNames = {
 } as const;
 
 export type Subject = keyof typeof subjectNames;
+
+export const shortSubjectNames: Partial<Record<Subject, string>> = {
+  rus: "Русский",
+  lang: "Иностранный",
+};
 export type Scores = Partial<Record<Subject, number>>;
 export type AchievementValue = boolean | string | Record<string, number>;
+// Способ поступления, общий для всего сайта: по ЕГЭ или по внутренним экзаменам ВолГУ
+// (после колледжа, после вуза и особые категории сдают одни и те же экзамены).
+export type AdmissionTrack = "ege" | "internal";
 export type AdmissionState = {
   scores: Scores;
   ach: Record<string, AchievementValue>;
+  track?: AdmissionTrack;
 };
 export type Achievement = {
   id: string;
@@ -45,6 +54,8 @@ export type AdmissionDirection = {
   budget: number | null;
   avg?: number;
   href?: string;
+  /** Профессии выпускников с лендинга направления на volsu.ru. */
+  professions?: string[];
 };
 export type CalendarDate = {
   date: string;
@@ -55,11 +66,18 @@ export type CalendarDate = {
   egeDeadline?: boolean;
 };
 
+export type DataSource = {
+  label: string;
+  url: string;
+};
+
 export type AdmissionsData = AdmissionRules & {
   directions: AdmissionDirection[];
   areas: { name: string; href?: string }[];
   calendar: CalendarDate[];
   internalExamDates: CalendarDate[];
   additionalCalendar: { cohort: string; title: string; dates: string[][] }[];
-  groups: Record<string, { avg: number; budget: number }>;
+  groups: Record<string, { avg: number | null; budget: number }>;
+  sourcesCheckedAt: string;
+  officialSources: DataSource[];
 };

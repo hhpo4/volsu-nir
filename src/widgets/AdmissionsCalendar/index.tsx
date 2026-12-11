@@ -1,7 +1,7 @@
 import { admissionsCalendarUrl, type AdmissionsData } from "@/entities/admissions";
 import { SECTION_IDS } from "@/shared/config";
 import { HeadingAccent } from "@/shared/ui/HeadingAccent";
-import { SectionHeading } from "@/shared/ui/SectionHeading";
+import { SectionHeading, SectionLabel } from "@/shared/ui/SectionHeading";
 import { CalendarDates, calendarDateOrder } from "./ui/CalendarDates";
 import { CalendarSection } from "./ui/CalendarSection";
 import styles from "./ui/AdmissionsCalendar.module.css";
@@ -14,7 +14,11 @@ export function AdmissionsCalendar({
   const budgetDates = calendar.filter((date) => !date.internalExamDeadline);
   const priorityDates = budgetDates
     .filter(({ sharedWithPriority }) => sharedWithPriority)
-    .map((date) => date.egeDeadline ? { ...date, label: "Последний день подачи документов" } : date);
+    .map((date) =>
+      date.egeDeadline
+        ? { ...date, label: "Последний день подачи (20 июля — с внутренними экзаменами)" }
+        : date,
+    );
   const examDates = [
     ...calendar.filter(({ egeDeadline }) => !egeDeadline),
     ...internalExamDates,
@@ -29,7 +33,7 @@ export function AdmissionsCalendar({
         ...dates.map(([date, description]) => ({ date, description })),
       ],
     })),
-    { cohort: "exams", title: "Бюджет со вступительными в ВолГУ", dates: examDates },
+    { cohort: "exams", title: "Бюджет с внутренними экзаменами", dates: examDates },
   ];
 
   return (
@@ -39,12 +43,18 @@ export function AdmissionsCalendar({
       aria-labelledby="schedule-title"
     >
       <div className="container">
-        <SectionHeading id="schedule-title" className={styles.scheduleHeading}>
+        <SectionLabel>календарь приёма</SectionLabel>
+        <SectionHeading id="schedule-title">
           Сроки <HeadingAccent variant="marker">приёма</HeadingAccent>
         </SectionHeading>
         <div className={styles.scheduleColumns}>
           {calendarSections.map(({ cohort, title, dates }) => (
-            <CalendarSection key={cohort} cohort={cohort} title={title}>
+            <CalendarSection
+              key={cohort}
+              cohort={cohort}
+              title={title}
+              defaultExpanded={cohort === "budget"}
+            >
               <CalendarDates dates={dates} />
             </CalendarSection>
           ))}

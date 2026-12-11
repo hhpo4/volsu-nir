@@ -33,41 +33,43 @@ export function AdmissionsContacts({ scope, spacedRows = false }: Props) {
   return (
     <section
       id={SECTION_IDS.contacts}
-      className={`container ${styles.section}`}
+      className={styles.section}
       tabIndex={-1}
       aria-labelledby="admissions-contacts-title"
     >
-      <div className={styles.panel}>
-        <div>
-          <h2 id="admissions-contacts-title" className={styles.title}>
-            Есть вопрос? <HeadingAccent>Пиши</HeadingAccent> нам
-          </h2>
-          <p className={styles.description}>{description}</p>
+      <div className="container">
+        <div className={styles.panel}>
+          <div>
+            <h2 id="admissions-contacts-title" className={styles.title}>
+              Есть вопрос? <HeadingAccent>Пиши</HeadingAccent> нам
+            </h2>
+            <p className={styles.description}>{description}</p>
+          </div>
+          <ul className={spacedRows ? `${styles.channels} ${styles.spacedRows}` : styles.channels}>
+            <li>
+              <a className={styles.channel} href={communityUrl}>
+                <ContactIcon name="vk" />
+                <span>
+                  <strong>{community}</strong>
+                  <small>ВКонтакте</small>
+                </span>
+              </a>
+            </li>
+            {Object.values(admissionsChannels).map(
+              ({ href, icon, label, value }) => (
+                <li key={href}>
+                  <a className={styles.channel} href={href}>
+                    <ContactIcon name={icon} />
+                    <span>
+                      <strong>{value}</strong>
+                      <small>{label}</small>
+                    </span>
+                  </a>
+                </li>
+              ),
+            )}
+          </ul>
         </div>
-        <ul className={spacedRows ? `${styles.channels} ${styles.spacedRows}` : styles.channels}>
-          <li>
-            <a className={styles.channel} href={communityUrl}>
-              <ContactIcon name="vk" />
-              <span>
-                <strong>{community}</strong>
-                <small>Открыть сообщество ↗</small>
-              </span>
-            </a>
-          </li>
-          {Object.values(admissionsChannels).map(
-            ({ href, icon, label, value }) => (
-              <li key={href}>
-                <a className={styles.channel} href={href}>
-                  <ContactIcon name={icon} />
-                  <span>
-                    <strong>{value}</strong>
-                    <small>{label}</small>
-                  </span>
-                </a>
-              </li>
-            ),
-          )}
-        </ul>
       </div>
     </section>
   );

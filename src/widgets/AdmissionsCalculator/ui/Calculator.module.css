@@ -11,23 +11,65 @@
   color: var(--color-on-action);
 }
 
-.scoreSummary h3 {
+.scoreSummary h2 {
   margin: 0 0 8px;
   font: var(--font-summary-heading);
 }
 
+.scoreSummaryCompact {
+  padding: 14px;
+}
+
 .scoreSummaryStats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
+  display: grid;
+  gap: 8px;
   margin-bottom: 12px;
-  color: color-mix(in oklab, var(--color-on-action) 82%, var(--color-brand));
+  color: color-mix(in oklab, var(--color-on-action) 86%, var(--color-brand));
   font-size: var(--text-small);
-  line-height: 1.4;
+  line-height: 1.3;
+}
+
+.scoreSummaryScores {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scoreSummaryScores > li {
+  display: inline-flex;
+  flex: none;
+  align-items: baseline;
+  gap: 4px;
+  padding: 4px 7px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 12%);
+  white-space: nowrap;
+}
+
+.scoreSummaryScores > .scoreSummaryMore {
+  padding-inline: 6px;
+  background: none;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 24%);
+  font-weight: var(--weight-semibold);
+}
+
+.scoreSummaryEmpty,
+.scoreSummaryBonus {
+  margin: 0;
+}
+
+/* Достижения — отдельная строка под баллами, а не ещё один чип в том же ряду. */
+.scoreSummaryBonus b {
+  margin-left: 2px;
 }
 
 .scoreSummaryStats b {
   color: var(--color-on-action);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
 }
 
 .scoreSummaryActions {
@@ -43,6 +85,10 @@
   border-radius: 10px;
   font-size: var(--text-supporting);
   white-space: normal;
+}
+
+.scoreSummaryActions > :only-child {
+  grid-column: 1 / -1;
 }
 
 .scoreSummaryActions button {
@@ -73,22 +119,37 @@ html:has(.editorDialog[open]) {
 .editorDialog {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 0 16px max(16px, env(safe-area-inset-bottom));
+  width: calc(100% - 32px);
+  max-width: 388px;
+  height: fit-content;
+  max-height: min(72dvh, 556px);
+  margin: auto;
+  padding: 0;
   border: 0;
+  border-radius: 22px;
   overflow: hidden;
   overscroll-behavior: contain;
   background: var(--color-page);
   color: var(--color-text);
+  box-shadow: var(--shadow-dialog);
+}
+
+.editorDialog::backdrop {
+  background: rgb(10 20 40 / 54%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .editorDialog[open] {
+  display: block;
+}
+
+.editorModalBody {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
+  max-height: min(72dvh, 556px);
+  padding: 10px 14px 14px;
+  overflow: hidden;
 }
 
 .editorBar {
@@ -96,7 +157,7 @@ html:has(.editorDialog[open]) {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: max(8px, env(safe-area-inset-top)) 0 8px;
+  padding: 2px 0 10px;
   background: var(--color-page);
 }
 
@@ -106,13 +167,13 @@ html:has(.editorDialog[open]) {
 }
 
 .editorBar button {
-  min-height: 44px;
+  min-height: 38px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--color-surface);
   color: var(--color-action);
   cursor: pointer;
-  flex: 0 0 44px;
+  flex: 0 0 38px;
   font: var(--font-dismiss-icon);
 }
 
@@ -228,9 +289,17 @@ html:has(.editorDialog[open]) {
   background: var(--brand);
   color: var(--on-brand);
   scroll-margin-top: 104px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 .scope .calc2.tilt {
   transform: rotate(1.2deg);
+  box-shadow: var(--shadow-calculator-panel);
+}
+.achCapNote {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+  font-size: var(--text-small);
 }
 .scope .calcFace,
 .scope .achPop {
@@ -241,8 +310,7 @@ html:has(.editorDialog[open]) {
   gap: 12px;
 }
 .scope .calc2.showAch .calcFace {
-  visibility: hidden;
-  pointer-events: none;
+  display: none;
 }
 .scope .calc2.showAch {
   background: var(--paper);
@@ -253,7 +321,7 @@ html:has(.editorDialog[open]) {
   --brand-mute: var(--ink-2);
   --brand-line: var(--line);
 }
-.scope .calcHead h3 {
+.scope .calcHead .editorHeading {
   margin: 0 0 6px;
   font: var(--font-calculator-heading);
 }
@@ -284,7 +352,6 @@ html:has(.editorDialog[open]) {
   min-height: 40px;
   border-radius: 8px;
   background: color-mix(in srgb, var(--color-white) 7%, transparent);
-  transition: background 0.16s;
 }
 .scope .sc > button {
   min-width: 0;
@@ -342,6 +409,9 @@ html:has(.editorDialog[open]) {
 .scope .sc:focus-within,
 .scope .sc:hover {
   z-index: 5;
+}
+.scope .sc:not(.on):hover {
+  background: color-mix(in srgb, var(--color-white) 14%, transparent);
 }
 .scope .scNote {
   display: none;
@@ -419,21 +489,26 @@ html:has(.editorDialog[open]) {
   background: var(--paper);
   color: var(--brand);
 }
+/* Переключение на достижения идёт через нижнюю наклонную полку .achShelf — дублирующие кнопки скрыты. */
+.scope .calcFoot .next,
 .scope .calcFoot .back {
-  color: var(--on-brand);
-  background: color-mix(in srgb, var(--color-white) 10%, transparent);
+  display: none;
+}
+.scope .calcFoot:not(:has(.go)) {
+  display: none;
 }
 .scope .achShelf {
+  display: flex;
   position: absolute;
   inset: auto 12px 0;
-  height: 52px;
-  padding: 18px 16px 8px;
-  display: flex;
+  height: 76px;
+  padding: 42px 16px 8px;
   align-items: center;
   gap: 10px;
   border: 0;
   border-radius: 0 0 20px 20px;
-  background: var(--under);
+  background: var(--paper);
+  box-shadow: var(--shadow-summary-card);
   color: var(--brand);
   font: var(--font-compact-control);
   text-align: left;
@@ -459,13 +534,8 @@ html:has(.editorDialog[open]) {
   color: var(--on-brand);
   font: var(--font-strong-caption);
 }
-.scope [data-ach-chip][hidden] {
-  display: none;
-}
 .scope .achPop[hidden] {
-  display: flex;
-  visibility: hidden;
-  pointer-events: none;
+  display: none;
 }
 .scope .achPop.open {
   animation: card-in 0.22s ease-out;
@@ -486,7 +556,7 @@ html:has(.editorDialog[open]) {
   justify-content: space-between;
   gap: 12px;
 }
-.scope .achPop h4 {
+.scope .achPop .editorHeading {
   margin: 0;
   font: var(--font-calculator-heading);
 }
@@ -753,6 +823,23 @@ html:has(.editorDialog[open]) {
   background: color-mix(in srgb, var(--color-brand) 7%, transparent);
   color: var(--brand);
 }
+.scope .calcFoot :is(.next, .back):hover {
+  background: color-mix(in srgb, var(--color-white) 18%, transparent);
+}
+.scope .calcFoot .go:hover,
+.scope .achPop .calcFoot .back:hover {
+  background: var(--color-surface-blue);
+}
+.scope .achPop .calcFoot .go:hover {
+  background: color-mix(in srgb, var(--brand) 88%, var(--color-white));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scoreSummaryActions :is(button, a),
+  .scope .sc,
+  .scope .calcFoot :is(button, a) {
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .scope .achPop.open {
     animation: none;
@@ -801,6 +888,7 @@ html:has(.editorDialog[open]) {
   }
 
   .scope .achShelf {
+    display: flex;
     inset-inline: 9px;
     height: 57px;
     padding: 15px 15px 7px;
@@ -841,7 +929,44 @@ html:has(.editorDialog[open]) {
   }
 
   .scope.editorMode .calc2 {
-    padding: 12px;
+    padding: 10px 11px 11px;
+  }
+
+  .scope.editorMode .calcErr {
+    min-height: 20px;
+    margin-bottom: 6px;
+  }
+
+  .scope.editorMode .sgrid {
+    gap: 6px;
+  }
+
+  .scope.editorMode .sc > button {
+    min-height: 41px;
+    padding: 6px 0;
+  }
+
+  .scope.editorMode .sc input {
+    height: 32px;
+  }
+
+  .scope.editorMode .achCheck,
+  .scope.editorMode .achSelect {
+    min-height: 42px;
+  }
+
+  .scope.editorMode .achCountRow {
+    min-height: 44px;
+  }
+
+  .scope.editorMode .achPop .calcFoot {
+    position: sticky;
+    bottom: -11px;
+    z-index: 4;
+    margin: 2px -11px -11px;
+    padding: 9px 11px 11px;
+    border-top: 1px solid var(--line);
+    background: var(--paper);
   }
 
   .scope.editorMode .calc2,
@@ -926,9 +1051,12 @@ html:has(.editorDialog[open]) {
     background: var(--paper);
   }
 
-  .scope .calcHead h3,
-  .scope .achPop h4 {
+  .scope .editorHeading {
     font-size: var(--text-panel-title);
+  }
+
+  .scope.editorMode .editorHeading {
+    font-size: var(--text-control);
   }
 
   .scope .calcHead .sub2 {

@@ -1,10 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
+import { areas } from "@/entities/area/index.server";
+import { getDirections } from "@/entities/direction";
 import { ROUTES } from "@/shared/config";
 import { HeaderNavigation } from "./HeaderNavigation";
 import styles from "./Header.module.css";
 
 export function Header() {
+  const contactPaths = [
+    ROUTES.home,
+    ROUTES.navigator,
+    ROUTES.byDiploma,
+    ROUTES.institute("imit"),
+    ...areas.filter((area) => area.page).map((area) => ROUTES.area(area.slug)),
+    ...getDirections()
+      .filter((direction) => direction.page)
+      .map((direction) => ROUTES.direction(direction.slug)),
+  ];
+
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
@@ -17,7 +30,7 @@ export function Header() {
             className={styles.logo}
           />
         </Link>
-        <HeaderNavigation />
+        <HeaderNavigation contactPaths={contactPaths} />
       </div>
     </header>
   );

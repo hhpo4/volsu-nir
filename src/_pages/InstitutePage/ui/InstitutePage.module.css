@@ -1,0 +1,394 @@
+.scope {
+  --brand: var(--color-brand);
+  --inst: var(--color-blue-light);
+  --on-brand: var(--color-on-action);
+  --brand-mute: var(--color-on-brand-muted);
+  --paper: var(--color-surface);
+  --ink: var(--color-text);
+  --ink-2: var(--color-muted);
+  min-width: 0;
+  line-height: normal;
+}
+
+.hero {
+  padding: 32px 0 72px;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.heroEntry {
+  min-width: 0;
+}
+
+.txt {
+  min-width: 0;
+}
+
+.titleLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 8px;
+}
+
+/* Иконка официального сайта рядом с аббревиатурой: радиальный размытый ореол без жёсткого края, плавно переходящий в фон. */
+.siteIcon {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--brand);
+  text-decoration: none;
+  transition: color 150ms ease, transform 150ms ease;
+}
+
+.siteIcon::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgb(255 255 255 / 92%) 0%,
+    rgb(255 255 255 / 66%) 34%,
+    rgb(255 255 255 / 20%) 62%,
+    transparent 100%
+  );
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  mask-image: radial-gradient(circle, #000 0%, #000 26%, rgb(0 0 0 / 52%) 52%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, #000 26%, rgb(0 0 0 / 52%) 52%, transparent 78%);
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.siteIcon:is(:hover, :focus-visible) {
+  color: var(--color-deep-blue);
+  transform: translate(1px, -1px);
+}
+
+.siteIcon:is(:hover, :focus-visible)::before {
+  transform: scale(1.12);
+}
+
+.siteIcon:active {
+  transform: scale(0.96);
+}
+
+.siteIcon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.titleRow {
+  font: var(--font-page-heading);
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+
+.fullName {
+  margin: 0 0 12px;
+  font: var(--weight-medium) var(--text-lead)/1.35 var(--font-body);
+  color: var(--ink-2);
+  max-width: 42ch;
+}
+
+.sub {
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 50ch;
+  margin: 0;
+}
+
+.wins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: var(--section-content-gap, 32px);
+}
+
+.win {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  border: var(--card-on-gray-border);
+  background: var(--paper);
+}
+
+.win:has(.winLink:is(:hover, :focus-visible)) {
+  border-color: var(--color-brand);
+}
+
+/* Растянутая ссылка: кликабельна вся карточка. */
+.winLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.winLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.winMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--color-brand);
+  font-size: var(--text-supporting);
+  font-weight: var(--weight-bold);
+}
+
+.winMore svg {
+  width: 14px;
+  height: 14px;
+  transform: rotate(-45deg);
+}
+
+.winPhoto {
+  position: relative;
+  height: 230px;
+}
+
+.winPhoto img {
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.winBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 22px;
+}
+
+/* Одинаковая высота карточек: заголовок и текст обрезаются по строкам. */
+.win h3 {
+  display: -webkit-box;
+  margin: 0 0 8px;
+  overflow: hidden;
+  font: var(--weight-heavy) var(--text-panel-title)/1.2 var(--font-display);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.win p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: var(--text-control);
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.sect {
+  padding-block: var(--section-space);
+}
+
+.white {
+  background: var(--paper);
+}
+
+.headingTail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.headingInfo {
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+
+.headingInfo button {
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+}
+
+@media (max-width: 1040px) {
+  .hero {
+    padding: 24px 0 36px;
+  }
+
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+/* На планшете короткий заголовок «ИМИТ» иначе оставляет правую половину Hero пустой:
+   ставим переключатель в одну шапку с заголовком, а полное название и описание пускаем на всю ширину. */
+@media (640px < width <= 1040px) {
+  .txt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "crumbs crumbs"
+      "title switch"
+      "name name"
+      "sub sub";
+    align-items: center;
+    column-gap: 16px;
+  }
+
+  .txt > nav:first-child {
+    grid-area: crumbs;
+  }
+
+  .titleLine {
+    grid-area: title;
+    margin: 10px 0 6px;
+  }
+
+  .heroSwitch {
+    grid-area: switch;
+    justify-self: end;
+  }
+
+  .heroSwitch > div {
+    margin-top: 6px;
+  }
+
+  .fullName {
+    grid-area: name;
+    max-width: none;
+    margin-bottom: 6px;
+  }
+
+  .sub {
+    grid-area: sub;
+    max-width: 68ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 18px 0 14px;
+  }
+
+  .hero + .sect {
+    padding-top: 22px;
+  }
+
+  .heroGrid {
+    gap: 10px;
+  }
+
+  .txt > nav:first-child {
+    display: none;
+  }
+
+  .titleLine {
+    margin: 4px 0 6px;
+    gap: 8px;
+  }
+
+  .siteIcon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .siteIcon svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .fullName {
+    font-size: var(--text-supporting);
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+
+  /* На мобильном фото убираем длинное описание (как на главной), чтобы не было каши из мелкого текста */
+  .sub {
+    display: none;
+  }
+
+  /* На телефоне не выделяем секцию побед отдельной серой полосой и балансируем стыки с соседними блоками. */
+  .winsSect {
+    background: var(--paper);
+    padding-block: 4px 20px;
+  }
+
+  .wins {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  /* Компактные серые карточки побед со сбалансированными внутренними отступами вокруг миниатюры и текста. */
+  .win {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    height: auto;
+    padding: 10px 12px 10px 10px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--color-page);
+  }
+
+  .winPhoto {
+    width: 76px;
+    height: 76px;
+    min-height: 0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .winBody {
+    min-height: 0;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .winMore {
+    display: none;
+  }
+
+  /* Заголовок победы — как у остальных карточек на телефоне, без крупного акцидентного шрифта. */
+  .win h3 {
+    font: var(--font-item-heading);
+    font-size: var(--text-supporting);
+    line-height: 1.25;
+    margin-bottom: 3px;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .win p {
+    font-size: var(--text-small);
+    line-height: 1.38;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}

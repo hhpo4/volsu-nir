@@ -1,2 +1,3 @@
-export const admissionsCalendarUrl =
-  "https://volsu.ru/Abitur/Календарь%20абитуриента%202026.pdf";
+import { EXTERNAL_LINKS } from "@/shared/config";
+
+export const admissionsCalendarUrl = EXTERNAL_LINKS.calendar2026Pdf;

@@ -1,69 +1,66 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useAdmissionState } from "@/entities/admissions";
 import { ANCHORS, ROUTES } from "@/shared/config";
-import { ButtonLink } from "@/shared/ui/Button";
+import { ButtonLink, IconButtonLink } from "@/shared/ui/Button";
 import styles from "./Header.module.css";
 
-export function HeaderNavigation() {
+export function HeaderNavigation({ contactPaths }: { contactPaths: readonly string[] }) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
+  const hasLocalContacts = contactPaths.includes(pathname);
+  const { track } = useAdmissionState();
+  const directionsHref = track === "internal" ? ROUTES.byDiploma : ROUTES.navigator;
+  const askHref = hasLocalContacts ? ANCHORS.contacts : `${ROUTES.home}${ANCHORS.contacts}`;
+  const isDirectionsActive =
+    pathname === ROUTES.navigator ||
+    pathname === ROUTES.byDiploma ||
+    pathname.startsWith("/areas/") ||
+    pathname.startsWith("/directions/") ||
+    pathname.startsWith("/institutes/");
 
   return (
-    <div
-      className={styles.navigation}
-      data-open={open}
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && open) {
-          setOpen(false);
-          toggle.current?.focus();
-        }
-      }}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) {
-          setOpen(false);
-        }
-      }}
-    >
-      <button
-        ref={toggle}
-        className={styles.toggle}
-        type="button"
-        aria-label="Меню"
-        aria-controls="main-nav"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
+    <nav className={styles.menu} aria-label="Основное">
+      <ButtonLink
+        variant="subtle"
+        size="sm"
+        className={styles.navLink}
+        href={directionsHref}
+        data-active={isDirectionsActive}
       >
-        <span aria-hidden="true">☰</span>
-      </button>
-      <nav id="main-nav" className={styles.menu} aria-label="Основное">
-        <Link
-          className={styles.navLink}
-          href={ROUTES.navigator}
-          aria-current={pathname === ROUTES.navigator ? "page" : undefined}
-          onClick={() => setOpen(false)}
-        >
-          ЕГЭ-калькулятор
-        </Link>
-        <Link
-          className={styles.navLink}
-          href={`${ROUTES.home}${ANCHORS.areas}`}
-          data-active={pathname === "/" || pathname.startsWith("/areas/") || pathname.startsWith("/directions/")}
-          onClick={() => setOpen(false)}
-        >
-          Направления
-        </Link>
-        <ButtonLink
-          className={styles.askLink}
-          href={pathname === ROUTES.home ? ANCHORS.contacts : `${ROUTES.home}${ANCHORS.contacts}`}
-          onClick={() => setOpen(false)}
-        >
-          Задать вопрос
-        </ButtonLink>
-      </nav>
-    </div>
+        <svg className={styles.navIcon} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="6" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.7" />
+          <rect x="11.5" y="2.5" width="6" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.7" />
+          <rect x="2.5" y="11.5" width="6" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.7" />
+          <rect x="11.5" y="11.5" width="6" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.7" />
+        </svg>
+        <span>Направления</span>
+      </ButtonLink>
+      <ButtonLink size="sm" className={styles.askLink} href={askHref}>
+        Задать вопрос
+      </ButtonLink>
+      <IconButtonLink
+        size="sm"
+        className={styles.askIconLink}
+        href={askHref}
+        aria-label="Задать вопрос"
+        title="Задать вопрос"
+      >
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path
+            d="M4.3 3.8h11.4a1.8 1.8 0 0 1 1.8 1.8v6.5a1.8 1.8 0 0 1-1.8 1.8H9.3l-3.4 2.6v-2.6H4.3a1.8 1.8 0 0 1-1.8-1.8V5.6a1.8 1.8 0 0 1 1.8-1.8Z"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M6.7 7.6h6.6M6.7 10.4h4.2"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+          />
+        </svg>
+      </IconButtonLink>
+    </nav>
   );
 }

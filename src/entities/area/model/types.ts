@@ -6,5 +6,8 @@ export type Area = {
   image: string;
   directionCount: number;
   institutes: (keyof typeof institutes)[];
-  page?: { description: string; imageAlt: string };
+  page?: {
+    description: string;
+    imageAlt: string;
+  };
 };

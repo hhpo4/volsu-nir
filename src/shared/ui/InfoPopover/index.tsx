@@ -1,20 +1,29 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import styles from "./InfoPopover.module.css";
 
 export function InfoPopover({
   text,
   label = "Пояснение",
   inline = false,
-  openOnHover = false,
+  openOnHover = true,
+  triggerContent,
+  href,
+  linkLabel,
 }: {
   text: string;
   label?: string;
   inline?: boolean;
   openOnHover?: boolean;
+  triggerContent?: ReactNode;
+  href?: string;
+  linkLabel?: string;
 }) {
   const id = useId();
+  const router = useRouter();
   const trigger = useRef<HTMLButtonElement>(null);
   const content = useRef<HTMLSpanElement>(null);
   const hoverOpened = useRef(false);
@@ -24,7 +33,7 @@ export function InfoPopover({
 
   return (
     <span
-      className={inline ? `${styles.info} ${styles.inline}` : styles.info}
+      className={[styles.info, inline && styles.inline, triggerContent && styles.custom].filter(Boolean).join(" ")}
       onPointerEnter={openOnHover ? (event) => {
         if (event.pointerType !== "mouse" || !window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches) return;
         window.clearTimeout(dismissTimer.current);
@@ -50,13 +59,23 @@ export function InfoPopover({
         type="button"
         aria-label={label}
         popoverTarget={id}
-        onClick={openOnHover ? (event) => {
-          if (!hoverOpened.current || !content.current?.matches(":popover-open")) return;
+        onClick={(event) => {
+          if (
+            href &&
+            event.detail > 0 &&
+            window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches
+          ) {
+            event.preventDefault();
+            content.current?.hidePopover();
+            router.push(href);
+            return;
+          }
+          if (!openOnHover || !hoverOpened.current || !content.current?.matches(":popover-open")) return;
           event.preventDefault();
           hoverOpened.current = false;
-        } : undefined}
+        }}
       >
-        i
+        {triggerContent ?? "i"}
       </button>
       <span
         ref={content}
@@ -67,7 +86,16 @@ export function InfoPopover({
           if (!event.currentTarget.matches(":popover-open")) hoverOpened.current = false;
         } : undefined}
       >
-        {text}
+        <span>{text}</span>
+        {href && (
+          <Link
+            href={href}
+            className={styles.popoverLink}
+            onClick={() => content.current?.hidePopover()}
+          >
+            {linkLabel ?? "Перейти"} →
+          </Link>
+        )}
       </span>
     </span>
   );

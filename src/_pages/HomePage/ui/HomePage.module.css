@@ -1,6 +1,8 @@
+/* Сферы на сером фоне, как на телефоне: соседняя белая секция календаря не сливается с ней
+   и между блоками не получается двойной отступ. */
 .section {
-  background: var(--color-surface);
-  padding-block: 52px;
+  background: var(--color-page);
+  padding-block: var(--section-space);
   line-height: normal;
 }
 
@@ -13,11 +15,16 @@
   margin: 34px 0 0;
 }
 
+.areas > li {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .card {
   display: grid;
   gap: 14px;
   min-width: 0;
-  height: 100%;
   color: inherit;
   text-decoration: none;
 }
@@ -69,12 +76,29 @@
 }
 
 .label {
-  position: relative;
-  padding: 4px 6px 0 2px;
+  padding: 4px 2px 0;
 }
 
 .label > div {
   min-width: 0;
+}
+
+.labelHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.labelHead svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--color-brand);
+  transition: transform 150ms ease;
+}
+
+.card:hover .labelHead svg {
+  transform: translateX(3px);
 }
 
 .label h3 {
@@ -85,7 +109,7 @@
 
 .label small {
   display: block;
-  margin-top: 4px;
+  margin-top: 6px;
   color: var(--color-meta);
   font-size: var(--text-supporting);
 }
@@ -95,115 +119,139 @@
   flex-wrap: wrap;
   gap: 6px 12px;
   margin-top: 8px;
-}
-
-.label svg {
-  position: absolute;
-  top: 50%;
-  right: 6px;
+  padding-inline: 2px;
 }
 
 .college {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  padding: 22px 26px;
-  margin-top: 44px;
+  gap: 16px;
+  padding: 20px 24px;
+  margin-top: var(--section-content-gap);
   border-radius: 22px;
-  background: var(--color-page);
+  border: var(--card-on-gray-border);
+  background: var(--color-surface);
   color: inherit;
   text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.college:is(:hover, :focus-visible) {
+  background: var(--color-surface-blue);
+  border-color: color-mix(in oklab, var(--color-brand) 24%, transparent);
 }
 
 .college b {
-  font: var(--font-panel-heading);
+  font: var(--font-item-heading);
 }
 
 .college span {
+  font-size: var(--text-supporting);
   color: var(--color-muted);
 }
 
-.college .collegeLink {
-  color: var(--color-text);
-  font-weight: var(--weight-bold);
-  text-decoration: underline;
-  text-decoration-color: var(--color-blue-light);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 4px;
+.collegeIcon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--color-brand);
+  transition: transform 150ms ease;
+}
+
+.college:is(:hover, :focus-visible) .collegeIcon {
+  transform: translate(1.5px, -1.5px);
 }
 
 @media (max-width: 980px) {
-  .section { padding-block: 48px; }
-
-  .card {
-    grid-template-rows: auto 1fr;
-  }
-}
-
-@media (max-width: 760px) {
   .areas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 22px;
   }
 
   .card {
-    gap: 18px;
+    grid-template-rows: auto 1fr;
+  }
+
+  .label h3 {
+    font-family: var(--font-body);
+    font-weight: var(--weight-bold);
+    font-size: 1.125rem;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 760px) {
+  .card {
+    gap: 14px;
   }
 
   .photo {
-    height: 180px;
+    height: 170px;
   }
 }
 
 @media (max-width: 640px) {
-  .section {
-    padding-block: var(--mobile-section-space);
-    background: var(--color-page);
-  }
-
   .section .areasHeading {
-    font-size: var(--text-section-title-compact);
-    line-height: 1.12;
+    font: var(--font-compact-section-heading);
   }
 
   .areas { margin-top: 20px; }
 
   .college {
     background: var(--color-surface);
-    margin-top: 28px;
-    padding: 14px 16px;
-    gap: 8px;
-    border-radius: 16px;
-    font-size: var(--text-supporting);
-    line-height: 1.4;
+    margin-top: 18px;
+    padding: 10px 13px;
+    gap: 10px;
+    border-radius: 12px;
+    font-size: var(--text-small);
+    line-height: 1.3;
   }
 
+  /* Компактный вторичный вопрос в мобильной шкале 13px без утяжеления жирным заголовком карточки. */
   .college b {
-    font-size: var(--text-body);
-    line-height: 1.3;
+    font: var(--weight-semibold) var(--text-small)/1.3 var(--font-body);
+  }
+
+  .college div br,
+  .college div span {
+    display: none;
+  }
+
+  .collegeIcon {
+    width: 15px;
+    height: 15px;
   }
 }
 
 @media (max-width: 520px) {
   .areas {
-    column-gap: 16px;
+    column-gap: 14px;
   }
 
   .photo {
-    height: 120px;
+    height: 118px;
   }
 
   .photo::before {
     transform: translate(8px, 8px);
+    border-radius: 16px;
+  }
+
+  .photo img {
+    border-radius: 16px;
   }
 
   .label {
     padding-inline: 2px 0;
   }
 
-  .label svg {
+  .label h3 {
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+
+  .labelHead svg {
     display: none;
   }
 }
@@ -214,29 +262,7 @@
 }
 
 .hero {
-  position: relative;
-  isolation: isolate;
   padding: 44px 0 76px;
-  background: var(--color-surface);
-}
-
-.hero::before,
-.hero::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  content: "";
-  pointer-events: none;
-}
-
-.hero::before {
-  background: url("/images/admissions/start.jpg") center 52% / cover no-repeat;
-  mask-image: var(--gradient-hero-photo-fade);
-}
-
-.hero::after {
-  background: var(--gradient-hero-copy-overlay);
-  mask-image: var(--gradient-hero-overlay-fade);
 }
 
 .heroLayout {
@@ -269,25 +295,41 @@
   grid-area: links;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 28px;
-  margin-top: 30px;
+  gap: 8px 16px;
+  margin-top: 26px;
   line-height: normal;
 }
 
 .heroLinks a {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 10px;
+  margin-inline: -10px 0;
+  border-radius: 10px;
   color: var(--color-text);
-  font-weight: var(--weight-bold);
-  text-decoration: underline 3px var(--color-blue-light);
-  text-underline-offset: 4px;
+  font-weight: var(--weight-semibold);
+  text-decoration: var(--link-underline);
+  text-underline-offset: 5px;
+  transition: background-color 150ms ease, color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.heroLinks a:hover {
+  background: color-mix(in oklab, var(--color-brand) 8%, transparent);
+  color: var(--color-brand);
+  text-decoration-color: transparent;
 }
 
 .heroLinks svg {
   width: 16px;
   height: 16px;
   flex: none;
+  transition: transform 150ms ease;
+}
+
+.heroLinks a:hover svg {
+  transform: translateX(3px);
 }
 
 .heroLinks .pathShort {
@@ -298,7 +340,7 @@
   .hero { padding: 36px 0 52px; }
   .heroLayout {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "intro" "links" "calculator";
+    grid-template-areas: "intro" "calculator" "links";
     grid-template-rows: none;
     gap: 0;
   }
@@ -306,45 +348,18 @@
 
   .hero h1 { margin-bottom: 16px; }
 
-  .heroLinks { margin-top: 24px; }
-  .hero::before {
-    background-position: 60% -35px;
-    /* На узком экране сохраняем кадр высотой 520px, на широком фото без боковых полос. */
-    background-size: max(100%, calc(520px * 1900 / 1258)) auto;
-    mask-image: var(--gradient-hero-photo-fade-medium);
+  .heroLinks { margin-top: 28px; }
+
+  .college b {
+    font-size: var(--text-control);
   }
 }
 
 @media (max-width: 640px) {
-  .hero { padding: 24px 0 var(--mobile-section-space); }
+  .hero { padding: 24px 0 var(--section-join-space); }
 
-  .hero::before,
-  .hero::after,
   .heroDescription {
     display: none;
-  }
-
-  .heroIntro {
-    --color-muted: var(--color-blue-light);
-    position: relative;
-    isolation: isolate;
-    padding-bottom: 104px;
-    color: var(--color-on-action);
-  }
-
-  .heroIntro::before {
-    position: absolute;
-    z-index: -1;
-    inset: -24px calc(-1 * var(--content-gutter)) -32px;
-    background:
-      var(--gradient-hero-copy-overlay-mobile),
-      url("/images/admissions/start.jpg") center 52% / cover no-repeat;
-    mask-image: var(--gradient-hero-photo-fade-mobile);
-    content: "";
-  }
-
-  .hero h1 > span {
-    color: inherit;
   }
 
   .hero h1 {
@@ -357,13 +372,13 @@
     grid-template-areas: "intro" "calculator" "links";
   }
 
-  .heroCalculator { margin-top: 0; }
+  .heroCalculator { margin-top: 12px; }
 
   .heroLinks {
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     gap: 0 4px;
-    margin-top: 4px;
+    margin-top: 6px;
   }
 
   .heroLinks a {
@@ -372,10 +387,10 @@
     padding-inline: 4px;
     border-radius: 6px;
     color: var(--color-action);
-    font-size: var(--text-caption);
+    font-size: var(--text-small);
     line-height: 1.25;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    text-decoration: var(--link-underline);
+    text-underline-offset: 4px;
   }
 
   .heroLinks a:is(:hover, :focus-visible) {
@@ -393,5 +408,14 @@
 
   .heroLinks .pathShort {
     display: inline;
+  }
+
+  /* На телефоне метки институтов в узких карточках сфер переносятся и раздувают сетку */
+  .marks {
+    display: none;
+  }
+
+  .areas {
+    gap: 20px 14px;
   }
 }

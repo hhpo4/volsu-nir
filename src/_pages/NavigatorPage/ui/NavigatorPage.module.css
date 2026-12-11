@@ -1,0 +1,103 @@
+.scope {
+  --brand: var(--color-brand);
+  --inst: var(--color-blue-light);
+  --on-brand: var(--color-on-action);
+  --brand-mute: var(--color-on-brand-muted);
+  --paper: var(--color-surface);
+  --ink: var(--color-text);
+  --ink-2: var(--color-muted);
+  min-width: 0;
+  line-height: normal;
+}
+
+.scope .sect {
+  padding: var(--section-space) 0;
+  position: relative;
+}
+
+/* Компактный рабочий верх с фоном кампуса */
+.scope .sHero {
+  padding: 32px 0 56px;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.scope .sHero .txt {
+  min-width: 0;
+}
+
+.scope .sHero h1 {
+  font: var(--font-compact-section-heading);
+  margin: 14px 0 12px;
+  letter-spacing: -0.025em;
+}
+
+.scope .sHero .sub {
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 46ch;
+  margin: 0;
+}
+
+.scope .entry {
+  min-width: 0;
+}
+
+.scope .entry .calcSlot {
+  min-width: 0;
+}
+
+/* Каталог и выдача на спокойной светло-серой подложке */
+.scope .results {
+  background: var(--paper);
+  padding-block: 40px var(--section-space);
+  scroll-margin-top: 84px;
+}
+
+.specialCatalog {
+  margin-bottom: var(--section-space);
+  scroll-margin-top: 84px;
+}
+
+@media (max-width: 1040px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .scope .sHero {
+    padding: 18px 0 14px;
+  }
+
+  .heroGrid {
+    gap: 10px;
+  }
+
+  .scope .txt > nav:first-child {
+    display: none;
+  }
+
+  .scope .sHero h1 {
+    margin: 10px 0 8px;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .scope .sHero .sub {
+    font-size: var(--text-supporting);
+    line-height: 1.4;
+  }
+
+  .scope .results {
+    padding-block: 22px var(--section-space);
+    scroll-margin-top: 64px;
+  }
+}

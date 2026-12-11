@@ -1,0 +1,212 @@
+.scope {
+  --brand: var(--color-brand);
+  --inst: var(--color-blue-light);
+  --on-brand: var(--color-on-action);
+  --paper: var(--color-surface);
+  --warm: var(--color-page);
+  --under: var(--color-surface-blue);
+  --ink: var(--color-text);
+  --ink-2: var(--color-muted);
+  --r: 22px;
+  min-width: 0;
+  line-height: normal;
+}
+
+.aHero {
+  padding: 40px 0 72px;
+  overflow-x: clip;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.heroEntry {
+  min-width: 0;
+}
+
+.aHero h1 {
+  font: var(--font-page-heading);
+  margin: 16px 0 20px;
+  letter-spacing: -0.03em;
+  hyphens: manual;
+  text-wrap: wrap;
+}
+
+.sub {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 520px;
+  margin: 0;
+}
+
+.sect {
+  padding-block: var(--section-space);
+}
+
+.white {
+  background: var(--paper);
+}
+
+.headingTail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.headingInfo {
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+
+.headingInfo button {
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+}
+
+.instituteLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 1040px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .aHero {
+    padding: 18px 0 14px;
+  }
+
+  .aHero + .sect {
+    padding-top: 22px;
+  }
+
+  .heroGrid {
+    gap: 10px;
+  }
+
+  .heroGrid > div:first-child > nav:first-child {
+    display: none;
+  }
+
+  .aHero h1 {
+    margin: 0 0 10px;
+  }
+
+  .sub {
+    font-size: var(--text-supporting);
+    line-height: 1.4;
+  }
+}
+
+/* Бегущие строки профессий: 3 ленты из единого списка профессий направлений сферы. */
+.marqueeWrap {
+  display: grid;
+  gap: 12px;
+  margin-top: var(--section-content-gap);
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.marqueeRow {
+  display: flex;
+  overflow: hidden;
+}
+
+.marqueeTrack {
+  display: flex;
+  flex: none;
+  gap: 12px;
+  padding-right: 12px;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.marqueeReverse {
+  animation-direction: reverse;
+  animation-duration: 48s;
+}
+
+.rowTone2 {
+  animation-duration: 38s;
+}
+
+.profChip {
+  flex: none;
+  padding: 11px 18px;
+  border: var(--card-on-gray-border);
+  border-radius: 14px;
+  background: var(--paper);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-control);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.rowTone1 .profChip {
+  background: var(--under);
+  border-color: color-mix(in oklab, var(--brand) 16%, transparent);
+  color: var(--brand);
+}
+
+.rowTone2 .profChip {
+  background: color-mix(in oklab, var(--color-heading-accent) 28%, var(--paper));
+  border-color: color-mix(in oklab, var(--color-heading-accent) 55%, transparent);
+  color: var(--ink);
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeWrap {
+    mask-image: none;
+  }
+
+  .marqueeTrack {
+    animation: none;
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+  }
+
+  .profChip[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .marqueeWrap {
+    gap: 8px;
+  }
+
+  .marqueeTrack {
+    gap: 8px;
+    padding-right: 8px;
+  }
+
+  .profChip {
+    padding: 8px 13px;
+    border-radius: 11px;
+    font-size: var(--text-supporting);
+  }
+}

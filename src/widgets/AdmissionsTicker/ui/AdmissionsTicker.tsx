@@ -1,13 +1,17 @@
 import { Fragment } from "react";
 import { admissionsChannels } from "@/entities/admissions";
 import { getAdmissionsData } from "@/entities/admissions/index.server";
+import { pluralRu } from "@/shared/lib";
 import styles from "./AdmissionsTicker.module.css";
 
 export function AdmissionsTicker() {
   const { calendar, directions } = getAdmissionsData();
   const items = [
     ...calendar.map(({ date, description }) => [date, description]),
-    [String(directions.length), "направлений бакалавриата и специалитета"],
+    [
+      String(directions.length),
+      `${pluralRu(directions.length, ["направление", "направления", "направлений"])} бакалавриата и специалитета`,
+    ],
     [admissionsChannels.phone.value, "горячая линия приёмной комиссии"],
   ];
 

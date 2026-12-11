@@ -1,17 +1,19 @@
-import type { Metadata } from "next";
-import { ROUTES, SECTION_IDS } from "@/shared/config";
-import { ButtonLink } from "@/shared/ui/Button";
-import { RouteStatus } from "@/shared/ui/RouteStatus";
+import { redirect } from "next/navigation";
+import { ROUTES } from "@/shared/config";
 
-export const metadata: Metadata = {
-  title: "ЕГЭ-калькулятор",
-  robots: { index: false },
-};
-
-export default function Page() {
-  return (
-    <RouteStatus id={SECTION_IDS.results} title="ЕГЭ-калькулятор" description="Навигатор по направлениям готовится к запуску.">
-      <ButtonLink href={ROUTES.home}>На главную</ButtonLink>
-    </RouteStatus>
-  );
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  if (params.tab === "college") redirect(ROUTES.byDiploma);
+  if (params.tab === "special") redirect(ROUTES.special);
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (typeof value === "string") query.set(key, value);
+    else if (Array.isArray(value)) value.forEach((v) => query.append(key, v));
+  }
+  const qs = query.toString();
+  redirect(qs ? `${ROUTES.navigator}?${qs}` : ROUTES.navigator);
 }
