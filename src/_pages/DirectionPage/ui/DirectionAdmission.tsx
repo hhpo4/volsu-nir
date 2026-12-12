@@ -207,27 +207,31 @@ function Verdict({ admission, data }: Omit<Props, "page">) {
 }
 
 function InternalExams({ admission, data }: Omit<Props, "page">) {
+  const exams = [
+    ...admission.req.map((subject) => ({ subject, required: true })),
+    ...admission.choice.map((subject) => ({ subject, required: false })),
+  ];
+
   return (
     <div className={styles.internalExams}>
-      <h3>Внутренние экзамены</h3>
-      <ul>
-        {[...admission.req, ...admission.choice].map((subject) => {
-          const required = admission.req.includes(subject);
-          return (
-            <li key={subject}>
-              <span>
-                <b>{internalExamNames[subject]}</b>
-                <small>{required ? "обязательный" : "на выбор"}</small>
-              </span>
-              <span className={styles.minimum}>от {directionMinimum(subject, admission, data)}</span>
-            </li>
-          );
-        })}
+      <div className={styles.internalExamsHead}>
+        <h3>Внутренние экзамены</h3>
+        <InfoPopover
+          label="Как засчитываются внутренние экзамены"
+          text="Из предметов на выбор засчитывается один с лучшим баллом."
+        />
+      </div>
+      <ul className={styles.internalExamList}>
+        {exams.map(({ subject, required }) => (
+          <li key={subject}>
+            <span className={styles.internalExamName}>
+              <b>{internalExamNames[subject]}</b>
+              <small>{required ? "обязательный" : "на выбор"}</small>
+            </span>
+            <span className={styles.minimum}>от {directionMinimum(subject, admission, data)}</span>
+          </li>
+        ))}
       </ul>
-      <p>
-        Из предметов на выбор засчитывается один с лучшим баллом. Проходной считается по ЕГЭ,
-        поэтому для внутренних экзаменов его не показываем.
-      </p>
     </div>
   );
 }
@@ -263,7 +267,7 @@ export function DirectionAdmission({ admission, data, page }: Props) {
         </div>
       </div>
 
-      <div className={styles.admit}>
+      <div className={styles.admit} data-internal={internal || undefined}>
         <div className={styles.admitInfo}>
           {internal ? (
             <InternalExams admission={admission} data={data} />
@@ -280,7 +284,10 @@ export function DirectionAdmission({ admission, data, page }: Props) {
               rules={data}
               href={null}
               compactOnMobile
-              face={{ name: "Условия", content: <InternalExamsInfo /> }}
+              face={{
+                name: "Условия",
+                content: <InternalExamsInfo title="Кто сдаёт вместо ЕГЭ" />,
+              }}
             />
           ) : (
             <div data-ege-only>

@@ -130,9 +130,18 @@
   border-radius: 22px;
   border: var(--card-on-gray-border);
   background: var(--paper);
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
 }
 
-.win:has(.winLink:is(:hover, :focus-visible)) {
+@media (hover: hover) and (pointer: fine) {
+  .win:has(.winLink:hover) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: color-mix(in oklab, var(--color-brand) 24%, transparent);
+  }
+}
+
+.win:has(.winLink:focus-visible) {
   border-color: var(--color-brand);
 }
 

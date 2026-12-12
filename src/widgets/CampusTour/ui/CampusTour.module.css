@@ -24,12 +24,6 @@
   outline: 2px solid var(--color-on-image);
   outline-offset: -5px;
 }
-.tour a:nth-child(odd) {
-  transform: rotate(-1.2deg);
-}
-.tour a:nth-child(even) {
-  transform: rotate(1.2deg);
-}
 .tour img {
   position: absolute;
   inset: -2px;
