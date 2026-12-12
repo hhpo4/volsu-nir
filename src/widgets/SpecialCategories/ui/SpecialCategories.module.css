@@ -1,13 +1,22 @@
 .heading {
-  line-height: 1.24;
+  line-height: 1.26;
 }
 
-/* 8 компактных карточек без лишних пояснений: 4×2 на ПК и планшете, 2×4 на телефоне. */
+.lead {
+  max-width: 64ch;
+  margin: 10px 0 0;
+  color: var(--color-muted);
+  font-size: var(--text-supporting);
+  line-height: 1.45;
+}
+
+/* 8 компактных ячеек 4×2 на ПК и планшете, 2×4 на телефоне:
+   7 информационных пунктов с маркером списка (не выглядят как кнопки) + 8-я ссылка на правила приёма. */
 .list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
-  margin: var(--section-content-gap) 0 0;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -16,16 +25,29 @@
 .itemLink {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 46px;
-  padding: 11px 14px;
+  min-height: 44px;
+  padding: 10px 14px;
   border-radius: 13px;
-  background: var(--color-page);
+  line-height: 1.25;
+}
+
+.item {
+  justify-content: flex-start;
+  gap: 9px;
+  border: 1px solid color-mix(in oklab, var(--color-text) 6.5%, transparent);
+  background: color-mix(in oklab, var(--color-page) 68%, var(--color-surface));
   color: var(--color-text);
   font-size: var(--text-supporting);
-  font-weight: var(--weight-semibold);
-  line-height: 1.25;
+  font-weight: var(--weight-medium);
+}
+
+.item::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--color-brand) 42%, transparent);
 }
 
 .itemLinkWrap {
@@ -34,23 +56,35 @@
 }
 
 .itemLink {
+  justify-content: space-between;
+  gap: 8px;
   width: 100%;
+  border: 1px solid color-mix(in oklab, var(--color-brand) 14%, transparent);
+  background: var(--color-page);
+  color: var(--color-brand);
+  font-size: var(--text-supporting);
+  font-weight: var(--weight-semibold);
   text-decoration: none;
-  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, color 150ms ease;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.itemLinkText {
+  text-decoration: var(--link-underline);
+  text-underline-offset: 4px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .itemLink:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-card-hover);
+    border-color: color-mix(in oklab, var(--color-brand) 26%, transparent);
     background: var(--color-surface-blue);
-    color: var(--color-brand);
   }
 }
 
 .itemLink:focus-visible {
+  border-color: color-mix(in oklab, var(--color-brand) 26%, transparent);
   background: var(--color-surface-blue);
-  color: var(--color-brand);
 }
 
 .externalIcon {
@@ -68,10 +102,16 @@
 }
 
 @media (max-width: 760px) {
+  .lead {
+    margin-top: 6px;
+    font-size: var(--text-small);
+    line-height: 1.38;
+  }
+
   .list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
-    margin-top: 12px;
+    margin-top: 10px;
   }
 
   .item,
@@ -81,6 +121,15 @@
     border-radius: 10px;
     font-size: var(--text-caption);
     line-height: 1.22;
+  }
+
+  .item {
+    gap: 7px;
+  }
+
+  .item::before {
+    width: 4px;
+    height: 4px;
   }
 
   .externalIcon {

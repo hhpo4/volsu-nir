@@ -140,7 +140,13 @@
     overflow-wrap: anywhere;
   }
 
-  .badge360,
+  .badge360 {
+    top: 8px;
+    right: 8px;
+    padding: 3px 7px;
+    font-size: var(--text-size-10);
+  }
+
   .tour p {
     display: none;
   }

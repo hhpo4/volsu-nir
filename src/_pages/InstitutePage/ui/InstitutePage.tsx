@@ -17,6 +17,7 @@ import {
   HeroEntry,
   InternalExamsInfo,
 } from "@/widgets/DirectionsShowcase";
+import { InternalSpecialCategories } from "@/widgets/SpecialCategories";
 import styles from "./InstitutePage.module.css";
 
 type InstituteInfo = {
@@ -114,7 +115,10 @@ export function InstitutePage({
                     rules={data}
                     href={null}
                     compactOnMobile
-                    face={{ name: "Условия", content: <InternalExamsInfo /> }}
+                    face={{
+                      name: "Условия",
+                      content: <InternalExamsInfo specialHref={`#${SECTION_IDS.special}`} />,
+                    }}
                   />
                 }
               />
@@ -124,6 +128,7 @@ export function InstitutePage({
 
         <section className={`${styles.sect} ${styles.white}`} aria-labelledby="inst-directions">
           <div className="container">
+            <InternalSpecialCategories className={styles.specialCatalog} />
             <SectionLabel>бакалавриат</SectionLabel>
             <DirectionsShowcase
               directions={directions}
@@ -181,7 +186,7 @@ export function InstitutePage({
           </div>
         </section>
       </div>
-      <AdmissionsContacts scope="imit" />
+      <AdmissionsContacts scope="imit" topSurface="whiteOnMobile" />
     </div>
   );
 }

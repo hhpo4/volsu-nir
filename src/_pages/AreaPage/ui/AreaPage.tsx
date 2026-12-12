@@ -2,7 +2,7 @@ import type { AdmissionsData } from "@/entities/admissions";
 import { sortShowcaseDirections } from "@/entities/admissions";
 import type { Area } from "@/entities/area";
 import { InstituteMark } from "@/entities/area";
-import { ROUTES } from "@/shared/config";
+import { ROUTES, SECTION_IDS } from "@/shared/config";
 import { hyphenateAreaName } from "@/shared/lib";
 import { Breadcrumbs } from "@/shared/ui/Breadcrumbs";
 import campusBackdrop from "@/shared/ui/CampusBackdrop/CampusBackdrop.module.css";
@@ -17,6 +17,7 @@ import {
   HeroEntry,
   InternalExamsInfo,
 } from "@/widgets/DirectionsShowcase";
+import { InternalSpecialCategories } from "@/widgets/SpecialCategories";
 import styles from "./AreaPage.module.css";
 
 export function AreaPage({ area, data }: { area: Area; data: AdmissionsData }) {
@@ -74,7 +75,10 @@ export function AreaPage({ area, data }: { area: Area; data: AdmissionsData }) {
                     rules={data}
                     href={null}
                     compactOnMobile
-                    face={{ name: "Условия", content: <InternalExamsInfo /> }}
+                    face={{
+                      name: "Условия",
+                      content: <InternalExamsInfo specialHref={`#${SECTION_IDS.special}`} />,
+                    }}
                   />
                 }
               />
@@ -84,6 +88,7 @@ export function AreaPage({ area, data }: { area: Area; data: AdmissionsData }) {
 
         <section className={`${styles.sect} ${styles.white}`} aria-labelledby="area-directions">
           <div className="container">
+            <InternalSpecialCategories className={styles.specialCatalog} />
             <SectionLabel>направления</SectionLabel>
             <DirectionsShowcase
               directions={areaDirections}
@@ -157,7 +162,10 @@ export function AreaPage({ area, data }: { area: Area; data: AdmissionsData }) {
           </section>
         )}
       </div>
-      <AdmissionsContacts scope="university" />
+      <AdmissionsContacts
+        scope="university"
+        topSurface={marqueeRows.length > 0 ? "page" : "white"}
+      />
     </div>
   );
 }

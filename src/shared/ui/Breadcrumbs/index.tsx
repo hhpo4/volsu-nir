@@ -16,13 +16,16 @@ export function Breadcrumbs({ parents, current, className }: Props) {
   return (
     <nav className={className ? `${styles.nav} ${className}` : styles.nav} aria-label="Хлебные крошки">
       <ol className={styles.list}>
-        {parents.map(({ href, label }) => (
-          <li key={href}>
+        {parents.map(({ href, label }, index) => (
+          <li
+            key={href}
+            data-last-parent={index === parents.length - 1 ? "true" : undefined}
+          >
             <Link href={href}>{label}</Link>
-            <span aria-hidden="true">{" / "}</span>
+            <span className={styles.sep} aria-hidden="true">{" / "}</span>
           </li>
         ))}
-        <li aria-current="page">{current}</li>
+        <li data-current="true" aria-current="page">{current}</li>
       </ol>
     </nav>
   );
