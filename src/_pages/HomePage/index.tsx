@@ -116,7 +116,7 @@ export function HomePage() {
       </section>
       <AdmissionsCalendar data={admissions} />
       <CampusTour />
-      <AdmissionsContacts scope="university" spacedRows />
+      <AdmissionsContacts scope="university" spacedRows topSurface="page" />
     </div>
   );
 }

@@ -183,7 +183,13 @@ export function CohortSwitch({
 }
 
 /** Лицевая сторона калькулятора для внутренних экзаменов; на обороте — те же достижения. */
-export function InternalExamsInfo({ title = "Внутренние экзамены" }: { title?: string }) {
+export function InternalExamsInfo({
+  title = "Внутренние экзамены",
+  specialHref = ROUTES.special,
+}: {
+  title?: string;
+  specialHref?: string;
+}) {
   return (
     <div className={styles.examsFace}>
       <h2>{title}</h2>
@@ -194,7 +200,7 @@ export function InternalExamsInfo({ title = "Внутренние экзамен
         <li>Особые категории</li>
       </ul>
       <div className={styles.examsLinks}>
-        <Link href={ROUTES.special}>
+        <Link href={specialHref}>
           Все особые категории <ArrowRight />
         </Link>
         <a href={EXTERNAL_LINKS.admissionRules2026} className={styles.examsExternal}>

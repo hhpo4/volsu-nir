@@ -10,6 +10,8 @@ import styles from "./AdmissionsContacts.module.css";
 type Props = {
   scope: AdmissionContactScope;
   spacedRows?: boolean;
+  /** Цвет секции непосредственно над контактами для бесшовного старта градиента в футер */
+  topSurface?: "white" | "page" | "whiteOnMobile";
 };
 
 type IconName =
@@ -27,12 +29,17 @@ function ContactIcon({ name }: { name: IconName }) {
   );
 }
 
-export function AdmissionsContacts({ scope, spacedRows = false }: Props) {
+export function AdmissionsContacts({
+  scope,
+  spacedRows = false,
+  topSurface = "white",
+}: Props) {
   const { community, communityUrl, description } = getAdmissionContacts(scope);
 
   return (
     <section
       id={SECTION_IDS.contacts}
+      data-top-surface={topSurface}
       className={styles.section}
       tabIndex={-1}
       aria-labelledby="admissions-contacts-title"

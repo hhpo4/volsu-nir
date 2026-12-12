@@ -27,3 +27,29 @@
   text-decoration-color: var(--link-underline-color);
 }
 
+@media (max-width: 640px) {
+  .nav {
+    margin-bottom: 6px;
+    font-size: var(--text-small);
+  }
+
+  .list li:not([data-last-parent="true"]),
+  .sep {
+    display: none;
+  }
+
+  .list li[data-last-parent="true"] a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-brand);
+    text-decoration-color: color-mix(in oklab, var(--color-brand) 30%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  .list li[data-last-parent="true"] a::before {
+    content: "←";
+    text-decoration: none;
+  }
+}
+
