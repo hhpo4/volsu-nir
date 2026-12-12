@@ -505,9 +505,9 @@ html:has(.editorDialog[open]) {
   padding: 42px 16px 8px;
   align-items: center;
   gap: 10px;
-  border: 0;
+  border: 1px solid color-mix(in oklab, var(--brand) 14%, transparent);
   border-radius: 0 0 20px 20px;
-  background: var(--paper);
+  background: var(--color-surface-blue);
   box-shadow: var(--shadow-summary-card);
   color: var(--brand);
   font: var(--font-compact-control);

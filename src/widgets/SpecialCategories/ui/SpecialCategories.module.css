@@ -36,10 +36,19 @@
 .itemLink {
   width: 100%;
   text-decoration: none;
-  transition: background-color 150ms ease, color 150ms ease;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, color 150ms ease;
 }
 
-.itemLink:is(:hover, :focus-visible) {
+@media (hover: hover) and (pointer: fine) {
+  .itemLink:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+    background: var(--color-surface-blue);
+    color: var(--color-brand);
+  }
+}
+
+.itemLink:focus-visible {
   background: var(--color-surface-blue);
   color: var(--color-brand);
 }

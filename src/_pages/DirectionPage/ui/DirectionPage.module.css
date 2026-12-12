@@ -474,52 +474,81 @@
   line-height: 1.35;
 }
 
-.internalExams h3 {
-  margin: 0 0 14px;
+.internalExams {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+}
+
+.internalExamsHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.internalExamsHead h3 {
+  margin: 0;
   font: var(--font-panel-heading);
 }
 
-.internalExams ul {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  max-width: 460px;
+.internalExamsHead button {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
 }
 
-.internalExams li {
+.internalExamList {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  margin: 0;
+  padding: 4px 16px;
+  border-radius: 14px;
+  background: var(--paper);
+  list-style: none;
+}
+
+.internalExamList li {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: var(--warm);
+  flex: 1;
+  padding: 10px 0;
 }
 
-.internalExams li b {
-  display: block;
-  font-size: var(--text-control);
+.internalExamList li + li {
+  border-top: 1px solid var(--color-border);
 }
 
-.internalExams li small {
-  font-size: var(--text-small);
+.internalExamName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+}
+
+.internalExamName b {
+  font-size: var(--text-supporting);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+}
+
+.internalExamName small {
+  font-size: var(--text-caption);
   color: var(--ink-3);
 }
 
 .minimum {
   flex: none;
-  font-weight: var(--weight-bold);
-  color: var(--brand);
-}
-
-.internalExams p {
-  margin: 16px 0 0;
-  max-width: 460px;
   font-size: var(--text-supporting);
-  line-height: 1.5;
-  color: var(--ink-2);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+  white-space: nowrap;
 }
 
 /* ---------- шаг второй: обучение ---------- */
@@ -919,35 +948,16 @@
     grid-column: 1 / -1;
   }
 
-  .internalExams h3 {
-    margin-bottom: 10px;
+  .internalExams {
+    gap: 10px;
   }
 
-  .internalExams ul {
-    gap: 0;
+  .internalExamList {
     padding: 2px 14px;
-    border-radius: 14px;
-    background: var(--warm);
   }
 
-  .internalExams li {
-    padding: 10px 0;
-    border-radius: 0;
-    background: none;
-  }
-
-  .internalExams li + li {
-    border-top: 1px solid var(--color-border);
-  }
-
-  .internalExams li b {
-    font-size: var(--text-supporting);
-  }
-
-  .internalExams p {
-    margin-top: 10px;
-    font-size: var(--text-small);
-    line-height: 1.4;
+  .internalExamList li {
+    padding: 9px 0;
   }
 
   /* На телефоне фото направления ставим мягким светлым фоном секции обучения в стиле мобильного Hero. */
