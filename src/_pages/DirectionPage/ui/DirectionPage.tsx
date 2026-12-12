@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import type { AdmissionDirection, AdmissionsData } from "@/entities/admissions";
 import { sortShowcaseDirections } from "@/entities/admissions";
 import type { Area } from "@/entities/area";
-import { InstituteMark } from "@/entities/area";
+import { InstituteBand, InstituteMark } from "@/entities/area";
 import type { Direction } from "@/entities/direction";
 import { ROUTES } from "@/shared/config";
 import { ArrowRight } from "@/shared/ui/ArrowRight";
@@ -161,14 +161,16 @@ export function DirectionPage({ direction, admission, area, data }: Props) {
           className={`${styles.scope} ${styles.sect} ${styles.white} ${styles.joinWhite}`}
           aria-labelledby="direction-others"
         >
-          <div className="container">
-            <SectionLabel>посмотри ещё</SectionLabel>
-            <DirectionsShowcase
-              directions={others}
-              data={data}
-              headerLeft={
+          <InstituteBand
+            institutes={instituteId ? [instituteId] : []}
+            showCornerMarks={false}
+            hideLeadTick
+            className={styles.othersBand}
+            header={
+              <>
+                <SectionLabel>посмотри ещё</SectionLabel>
                 <SectionHeading id="direction-others">
-                  Другие <HeadingAccent variant="marker">направления</HeadingAccent>{" "}
+                  Другие направления{" "}
                   <span className={styles.headingTail}>
                     {instituteId}
                     <span className={styles.headingInfo}>
@@ -179,8 +181,10 @@ export function DirectionPage({ direction, admission, area, data }: Props) {
                     </span>
                   </span>
                 </SectionHeading>
-              }
-            />
+              </>
+            }
+          >
+            <DirectionsShowcase directions={others} data={data} />
             {area && (
               <p className={styles.more}>
                 <Link className={styles.moreLink} href={ROUTES.area(area.slug)}>
@@ -188,7 +192,7 @@ export function DirectionPage({ direction, admission, area, data }: Props) {
                 </Link>
               </p>
             )}
-          </div>
+          </InstituteBand>
         </section>
       )}
 

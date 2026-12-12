@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { AdmissionsData } from "@/entities/admissions";
 import { sortShowcaseDirections } from "@/entities/admissions";
+import { InstituteBand } from "@/entities/area";
 import { EXTERNAL_LINKS, ROUTES, SECTION_IDS } from "@/shared/config";
 import { ArrowRight } from "@/shared/ui/ArrowRight";
 import { Breadcrumbs } from "@/shared/ui/Breadcrumbs";
@@ -17,6 +18,7 @@ import {
   HeroEntry,
   InternalExamsInfo,
 } from "@/widgets/DirectionsShowcase";
+import { InternalSpecialCategories } from "@/widgets/SpecialCategories";
 import styles from "./InstitutePage.module.css";
 
 type InstituteInfo = {
@@ -114,7 +116,10 @@ export function InstitutePage({
                     rules={data}
                     href={null}
                     compactOnMobile
-                    face={{ name: "Условия", content: <InternalExamsInfo /> }}
+                    face={{
+                      name: "Условия",
+                      content: <InternalExamsInfo specialHref={`#${SECTION_IDS.special}`} />,
+                    }}
                   />
                 }
               />
@@ -123,16 +128,19 @@ export function InstitutePage({
         </section>
 
         <section className={`${styles.sect} ${styles.white}`} aria-labelledby="inst-directions">
-          <div className="container">
-            <SectionLabel>бакалавриат</SectionLabel>
-            <DirectionsShowcase
-              directions={directions}
-              data={data}
-              headerLeft={
+          <InternalSpecialCategories className={`container ${styles.specialCatalog}`} />
+          <InstituteBand
+            institutes={[institute.id]}
+            showCornerMarks={false}
+            hideLeadTick
+            className={styles.podBand}
+            header={
+              <>
+                <SectionLabel>бакалавриат</SectionLabel>
                 <SectionHeading id="inst-directions">
                   Направления{" "}
                   <span className={styles.headingTail}>
-                    <HeadingAccent variant="marker">{institute.id}</HeadingAccent>
+                    {institute.showFullName ? institute.name : institute.id}
                     <span className={styles.headingInfo}>
                       <InfoPopover
                         label="Пояснение проходного балла"
@@ -141,9 +149,11 @@ export function InstitutePage({
                     </span>
                   </span>
                 </SectionHeading>
-              }
-            />
-          </div>
+              </>
+            }
+          >
+            <DirectionsShowcase directions={directions} data={data} />
+          </InstituteBand>
         </section>
 
         <section className={`${styles.sect} ${styles.winsSect}`} aria-labelledby="inst-wins">
@@ -181,7 +191,7 @@ export function InstitutePage({
           </div>
         </section>
       </div>
-      <AdmissionsContacts scope="imit" />
+      <AdmissionsContacts scope="imit" topSurface="whiteOnMobile" />
     </div>
   );
 }

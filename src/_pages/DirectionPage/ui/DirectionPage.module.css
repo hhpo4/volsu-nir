@@ -162,6 +162,10 @@
   margin: 16px 0 0;
 }
 
+.othersBand {
+  padding-block: 0;
+}
+
 /* ссылка строчная, чтобы при переносе стрелка оставалась у текста, а не уезжала к краю */
 .moreLink {
   color: var(--color-brand);
@@ -820,10 +824,6 @@
     padding-top: 0.875rem;
   }
 
-  .heroText > nav:first-child {
-    display: none;
-  }
-
   .title {
     margin: 4px 0 0;
   }
@@ -848,6 +848,7 @@
 
   .facts dt {
     font-size: var(--text-size-10);
+    color: color-mix(in oklab, var(--color-text) 56%, var(--color-meta));
   }
 
   .facts dd {

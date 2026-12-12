@@ -1,0 +1,241 @@
+.band {
+  position: relative;
+  width: 100%;
+  padding-block: 9px;
+  scroll-margin-top: 84px;
+  --showcase-columns: 3;
+  --showcase-gap: 18px;
+  --showcase-top-gap: 16px;
+  --showcase-card-bg: #ffffff;
+  --showcase-card-hover-bg: #ffffff;
+  --showcase-card-shadow:
+    0 0 0 1px var(--band-card-ring),
+    0 2px 8px -2px rgb(10 31 56 / 3.5%);
+  --showcase-contest-bg: color-mix(in oklab, var(--veil-contest-bg) 72%, #ffffff);
+  --showcase-contest-shadow: inset 0 0 0 1px var(--band-contest-ring);
+  --showcase-contest-title: var(--color-text);
+}
+
+.inner {
+  position: relative;
+}
+
+/* Аккуратная воздушная капсула строго внутри ширины контейнера (с чистыми белыми полями по краям экрана ПК) */
+.surface {
+  position: relative;
+  isolation: isolate;
+  padding: 22px 24px 24px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 58% 76% at 94% 6%,
+    var(--veil-strong-bg) 0%,
+    var(--veil-bg) 48%,
+    color-mix(in oklab, var(--veil-bg) 36%, #f9fbfd) 100%
+  );
+  box-shadow: inset 0 0 0 1px var(--band-card-ring);
+}
+
+/* В капсуле сферы с двумя институтами — ровный спокойный нейтрально-серый тон без двухстороннего градиента */
+.band[data-dual="true"] .surface {
+  background: linear-gradient(165deg, #f7f8f9 0%, #f1f2f5 100%);
+}
+
+.headBar {
+  position: relative;
+}
+
+/* Интерактивный угловой шильдик института: полупрозрачная светлая капсула с тонким контуром,
+   при наведении/клике показывает полное название института и ведёт на его страницу. */
+.cornerMarks {
+  position: relative;
+  z-index: 2;
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px 16px;
+}
+
+.signWrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.signWrap button {
+  border-radius: 11px;
+}
+
+.signText {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 11px;
+  background: rgb(255 255 255 / 78%);
+  box-shadow: inset 0 0 0 1px var(--sign-ring);
+  font: 700 clamp(0.875rem, 1.15vw, 1rem)/1.05 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--sign-rest);
+  white-space: nowrap;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.signText[data-long="true"] {
+  font-size: clamp(0.8125rem, 1.05vw, 0.9375rem);
+}
+
+.signText[data-compact="true"] {
+  padding: 6px 10px;
+  font-size: clamp(0.78125rem, 0.98vw, 0.875rem);
+}
+
+.signWrap button:is(:hover, :focus-visible) .signText,
+.signWrap:has(:popover-open) .signText {
+  background: #ffffff;
+  color: var(--sign-hover);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--sign-hover) 32%, transparent),
+    0 3px 10px -2px rgb(10 31 56 / 8%);
+  transform: translateY(-1px);
+}
+
+.headMain {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+/* Тонкий вертикальный цветной штрих (3.5px) слева у названия сферы */
+.headMain[data-lead-tick="true"] {
+  padding-left: 13px;
+}
+
+.headMain[data-lead-tick="true"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 3.5px;
+  height: 22px;
+  border-radius: 99px;
+  background: var(--inst-accent);
+}
+
+.body {
+  position: relative;
+  z-index: 1;
+  clear: both;
+}
+
+@media (max-width: 1040px) {
+  .band {
+    --showcase-gap: 14px;
+    --showcase-top-gap: 15px;
+  }
+
+  .surface {
+    padding: 18px 20px 20px;
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 760px) {
+  .band {
+    padding-block: 7px;
+    --showcase-gap: 9px;
+    --showcase-top-gap: 12px;
+  }
+
+  .surface {
+    padding: 15px 14px 16px;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .band {
+    scroll-margin-top: 66px;
+    --showcase-contest-bg: color-mix(in oklab, var(--veil-contest-mobile-bg) 76%, #ffffff);
+  }
+
+  .surface {
+    padding: 14px 13px 15px;
+    border-radius: 18px;
+  }
+
+  .band[data-dual="true"] .surface {
+    background: linear-gradient(165deg, #f6f7f9 0%, #eff1f4 100%);
+  }
+
+  .cornerMarks {
+    margin: 0 0 4px 10px;
+    gap: 6px;
+  }
+
+  .signWrap button {
+    border-radius: 9px;
+  }
+
+  .signText {
+    padding: 5px 9px;
+    border-radius: 9px;
+    background: rgb(255 255 255 / 84%);
+    color: var(--sign-mobile);
+    font-size: 0.78125rem;
+  }
+
+  .signText[data-long="true"] {
+    font-size: 0.75rem;
+  }
+
+  /* У сферы с двумя институтами на узком экране телефона длинный заголовок «Социогуманитарные»
+     идёт на первой строке целиком без разрыва слова, а пара шильдиков ИФМКК / ИИМОСТ — аккуратной строкой под ним. */
+  .headBar[data-dual-marks="true"] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .headBar[data-dual-marks="true"] .headMain {
+    order: 1;
+    width: 100%;
+  }
+
+  .headBar[data-dual-marks="true"] .cornerMarks {
+    order: 2;
+    float: none;
+    margin: 0 0 0 11px;
+    gap: 6px;
+  }
+
+  .signText[data-compact="true"] {
+    padding: 5px 9px;
+    font-size: 0.75rem;
+  }
+
+  .headMain[data-lead-tick="true"] {
+    padding-left: 11px;
+  }
+
+  .headMain[data-lead-tick="true"]::before {
+    top: 3px;
+    width: 3px;
+    height: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signText {
+    transition: none;
+  }
+
+  .signWrap button:is(:hover, :focus-visible) .signText,
+  .signWrap:has(:popover-open) .signText {
+    transform: none;
+  }
+}

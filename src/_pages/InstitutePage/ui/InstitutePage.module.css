@@ -222,6 +222,15 @@
   background: var(--paper);
 }
 
+.podBand {
+  padding-block: 0;
+}
+
+.specialCatalog {
+  margin-bottom: var(--section-space);
+  scroll-margin-top: 84px;
+}
+
 .headingTail {
   display: inline-flex;
   align-items: center;

@@ -10,7 +10,7 @@ import type {
   AdmissionsData,
 } from "@/entities/admissions";
 import { admissionScore, passingScore } from "@/entities/admissions";
-import { areaDirectory, InstituteMark, institutes } from "@/entities/area";
+import { areaDirectory, InstituteBand, institutes } from "@/entities/area";
 import { ROUTES, SECTION_IDS } from "@/shared/config";
 import { hyphenateAreaName, pluralRu } from "@/shared/lib";
 import { HeadingAccent } from "@/shared/ui/HeadingAccent";
@@ -43,9 +43,21 @@ export function AdmissionResults({
   const searchParams = useSearchParams();
   const byInstitute = searchParams.get("group") === "institute";
   const showMatches = Boolean(state) && hasCompleteSet && searchParams.get("view") !== "all";
-  const matches = state && hasCompleteSet
-    ? data.directions.filter((direction) => admissionScore(direction, state, data) != null)
-    : [];
+
+  function setGroupExpanded(targetKey: string, open: boolean) {
+    setExpanded((current) =>
+      open
+        ? current.includes(targetKey)
+          ? current
+          : [...current, targetKey]
+        : current.filter((key) => key !== targetKey),
+    );
+  }
+
+  const matches =
+    state && hasCompleteSet
+      ? data.directions.filter((direction) => admissionScore(direction, state, data) != null)
+      : [];
   const displayed = showMatches ? matches : data.directions;
   // Переключатель «Подходят / Все» имеет смысл, только когда подбор что-то отсекает:
   // при 51 из 51 или неполном наборе баллов он только загромождает шапку.
@@ -65,6 +77,7 @@ export function AdmissionResults({
           const showFull = "showFullName" in institute && institute.showFullName;
           return {
             key: `institute:${id}`,
+            instituteId: id,
             name: showFull ? institute.name : id,
             fullName: showFull ? undefined : institute.name,
             color: institute.color,
@@ -78,6 +91,7 @@ export function AdmissionResults({
         const slug = area?.slug ?? name.replaceAll(" ", "-");
         return {
           key: `area:${name}`,
+          instituteId: undefined,
           name,
           fullName: undefined,
           color: undefined,
@@ -119,54 +133,79 @@ export function AdmissionResults({
     if ((view === "ege") !== showMatches) toggleResultOption("view", "all");
   }
 
+  const visibleGroups = groups
+    .map((group) => {
+      const rank = (direction: AdmissionDirection) =>
+        (direction.href ? 0 : 2) + (passingScore(direction, data) ? 0 : 1);
+      const directions = displayed
+        .filter(group.includes)
+        .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "ru"));
+      if (!directions.length) return null;
+      const all = data.directions.filter(group.includes);
+      const allMarks = [...new Set(all.map((direction) => direction.inst))].filter(
+        (id): id is string => Boolean(id),
+      );
+      const marks = allMarks.filter((id) => directions.some((direction) => direction.inst === id));
+      const bandInstitutes = group.instituteId
+        ? [group.instituteId]
+        : marks.length > 0
+          ? marks
+          : allMarks;
+      return {
+        group,
+        directions,
+        all,
+        bandInstitutes,
+        showCardInstitute: !byInstitute && allMarks.length > 1,
+      };
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null);
+
   return (
     <div className={styles.catalog}>
-      <SectionLabel>{showMatches ? "результат" : "каталог"}</SectionLabel>
-      <div className={styles.resultsHeaderRow}>
-        <SectionHeading
-          size="compact"
-          className={styles.resultsHeading}
-          aria-labelledby={count === null ? titleId : `${titleId} ${countId}`}
-        >
-          <span id={titleId}>
-            {!state
-              ? <>Все <HeadingAccent variant="marker">направления</HeadingAccent></>
-              : showMatches
-                ? displayed.length > 0
-                  ? <>Тебе <HeadingAccent variant="marker">подходят</HeadingAccent></>
-                  : "Подбор по ЕГЭ"
-                : <>Все <HeadingAccent variant="marker">направления</HeadingAccent></>}
-          </span>
-          <span className={styles.resultsHeadingMeta}>
-            {count !== null && (
-              <span id={countId} className={styles.headingCount} aria-label={countLabel}>{count}</span>
+      <div className="container">
+        <SectionLabel>{showMatches ? "результат" : "каталог"}</SectionLabel>
+        <div className={styles.resultsHeaderRow}>
+          <SectionHeading
+            id={titleId}
+            aria-describedby={count ? countId : undefined}
+            className={styles.resultsHeading}
+          >
+            {showMatches ? (
+              <>
+                Тебе <HeadingAccent variant="marker">подходят</HeadingAccent>
+              </>
+            ) : (
+              <>
+                Направления <HeadingAccent variant="marker">ВолГУ</HeadingAccent>
+              </>
             )}
-            <InfoPopover
-              label={state ? undefined : "Внутренние экзамены и минимальные баллы"}
-              text={
-                state
-                  ? "Проходной — балл последнего зачисленного на бюджет (среднее за 3 года или 2025 год). Звёздочкой (*) отмечены обязательные предметы ЕГЭ, из остальных (если указаны) нужен один." +
-                    (showMatches ? " Оценка по твоим баллам — ориентир для поступления." : "")
-                  : "Внутренние экзамены ВолГУ (вместо ЕГЭ) и минимальные баллы 2026 года. Звёздочкой (*) отмечены обязательные экзамены, из остальных (если указаны) нужен один. «Многопрофильный конкурс» — общий набор экзаменов на бюджет и договор."
-              }
-            />
-          </span>
-        </SectionHeading>
-        <div className={styles.resultsActions}>
-          {showViewSwitch && (
-            <SegmentedControl<"all" | "ege">
-              label="Какие направления показать"
-              value={showMatches ? "ege" : "all"}
-              onChange={changeView}
-              size="sm"
-              options={[
-                { value: "ege", label: "Подходящие" },
-                { value: "all", label: "Все" },
-              ]}
-            />
-          )}
-          {displayed.length > 0 && (
-            <SegmentedControl<"area" | "institute">
+            <span className={styles.resultsHeadingMeta}>
+              {count && (
+                <span id={countId} className={styles.headingCount} aria-label={countLabel}>
+                  {count}
+                </span>
+              )}
+              <InfoPopover
+                label="Пояснение проходного балла"
+                text="Проходной — балл последнего зачисленного на бюджет. Где известно среднее за 3 года, показываем его, иначе проходной 2025 года. Звёздочкой (*) отмечены обязательные предметы, из остальных засчитывается один с лучшим баллом."
+              />
+            </span>
+          </SectionHeading>
+          <div className={styles.resultsActions}>
+            {showViewSwitch && (
+              <SegmentedControl
+                label="Какие направления показывать"
+                value={showMatches ? "ege" : "all"}
+                onChange={changeView}
+                size="sm"
+                options={[
+                  { value: "ege", label: `Подходящие (${matches.length})` },
+                  { value: "all", label: `Все (${data.directions.length})` },
+                ]}
+              />
+            )}
+            <SegmentedControl
               label="Группировка направлений"
               value={byInstitute ? "institute" : "area"}
               onChange={changeGrouping}
@@ -176,86 +215,77 @@ export function AdmissionResults({
                 { value: "institute", label: "Институты" },
               ]}
             />
-          )}
+          </div>
         </div>
-      </div>
-      {hasPartialScores && (
-        <p className={styles.partialNotice} role="status">
-          Показаны все направления — добавь баллы по остальным предметам ЕГЭ выше, чтобы
-          увидеть персональный подбор и оценку шансов.
-        </p>
-      )}
-      <div data-results>
+        {hasPartialScores && (
+          <p className={styles.partialNotice} role="status">
+            Показаны все направления — добавь баллы по остальным предметам ЕГЭ выше, чтобы
+            увидеть персональный подбор и оценку шансов.
+          </p>
+        )}
         {displayed.length === 0 && (
-          <div className={styles.empty}>
-            <b>Подходящих направлений пока нет</b>
-            Для направлений с этим набором предметов баллы ниже вступительного минимума.
+          <div className={styles.emptyWrap}>
+            <div className={styles.empty}>
+              <b>Подходящих направлений пока нет</b>
+              Для направлений с этим набором предметов баллы ниже вступительного минимума.
+            </div>
           </div>
         )}
-        {groups.map((group) => {
-          const rank = (direction: AdmissionDirection) =>
-            (direction.href ? 0 : 2) + (passingScore(direction, data) ? 0 : 1);
-          const directions = displayed
-            .filter(group.includes)
-            .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "ru"));
-          if (!directions.length) return null;
-          const all = data.directions.filter(group.includes);
-          const marks = [...new Set(all.map((direction) => direction.inst))].filter(
-            (id) => id && directions.some((direction) => direction.inst === id),
-          );
-          const showCardInstitute = !byInstitute && marks.length > 1;
-
-          return (
-            <div
-              className={styles.area}
-              id={group.anchor}
-              key={group.key}
-            >
-              <div className={styles.areaHead}>
-                <div className={byInstitute ? `${styles.areaTitle} ${styles.instituteTitle}` : styles.areaTitle}>
-                  <h3 className={styles.areaHeading}>
-                    <Link href={group.href} className={styles.groupHeadingLink}>
-                      {group.color && (
-                        <i
-                          className={styles.instituteColor}
-                          aria-hidden="true"
-                          style={{ backgroundColor: group.color }}
-                        />
-                      )}
-                      <span className={styles.groupHeadingMain}>
-                        {hyphenateAreaName(group.name)}
-                      </span>
-                      {group.fullName && (
-                        <span className={styles.instituteFullName}>{group.fullName}</span>
-                      )}
-                    </Link>
-                  </h3>
-                  <span
-                    className={styles.cnt}
-                    aria-label={showMatches ? undefined : `Всего направлений: ${all.length}`}
-                  >
-                    {showMatches ? `${directions.length} из ${all.length}` : all.length}
-                  </span>
-                </div>
-                {!byInstitute && (
-                  <span className={styles.marks}>
-                    {marks.map((id) => id && <InstituteMark key={id} id={id} interactive />)}
-                  </span>
-                )}
-              </div>
-              {renderDirections({
-                directions,
-                showInstitute: showCardInstitute,
-                expanded: expanded.includes(group.key),
-                onExpandedChange: (open) =>
-                  setExpanded((current) =>
-                    open ? [...current, group.key] : current.filter((key) => key !== group.key),
-                  ),
-              })}
-            </div>
-          );
-        })}
       </div>
+
+      {visibleGroups.length > 0 && (
+        <div data-results className={styles.bands}>
+          {visibleGroups.map(
+            ({ group, directions, all, bandInstitutes, showCardInstitute }) => (
+              <InstituteBand
+                id={group.anchor}
+                key={group.key}
+                institutes={bandInstitutes}
+                showCornerMarks={!byInstitute}
+                hideLeadTick={Boolean(group.color)}
+                header={
+                  <div className={styles.areaHead}>
+                    <div className={styles.areaTitleRow}>
+                      <h3 className={styles.areaHeading}>
+                        <Link href={group.href} className={styles.groupHeadingLink}>
+                          {group.color && (
+                            <i
+                              className={styles.instituteColor}
+                              aria-hidden="true"
+                              style={{ backgroundColor: group.color }}
+                            />
+                          )}
+                          <span className={styles.groupHeadingMain}>
+                            {hyphenateAreaName(group.name)}
+                          </span>
+                        </Link>
+                      </h3>
+                      <span
+                        className={styles.cnt}
+                        aria-label={showMatches ? undefined : `Всего направлений: ${all.length}`}
+                      >
+                        {showMatches ? `${directions.length} из ${all.length}` : all.length}
+                      </span>
+                    </div>
+                    {group.fullName && (
+                      <Link href={group.href} className={styles.instituteFullName}>
+                        {group.fullName}
+                      </Link>
+                    )}
+                  </div>
+                }
+              >
+                {renderDirections({
+                  directions,
+                  showInstitute: showCardInstitute,
+                  expanded: expanded.includes(group.key),
+                  onExpandedChange: (open) => setGroupExpanded(group.key, open),
+                })}
+              </InstituteBand>
+            ),
+          )}
+        </div>
+      )}
     </div>
   );
 }

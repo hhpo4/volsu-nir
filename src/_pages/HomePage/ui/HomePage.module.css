@@ -170,7 +170,20 @@
   }
 
   .card {
+    height: 100%;
     grid-template-rows: auto 1fr;
+  }
+
+  .label,
+  .label > div {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .label small {
+    margin-top: auto;
+    padding-top: 6px;
   }
 
   .label h3 {
@@ -246,13 +259,19 @@
     padding-inline: 2px 0;
   }
 
+  .labelHead {
+    gap: 6px;
+  }
+
   .label h3 {
     font-size: 0.9375rem;
     line-height: 1.25;
   }
 
   .labelHead svg {
-    display: none;
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
   }
 }
 

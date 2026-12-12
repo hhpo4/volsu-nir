@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useState, useSyncExternalStore } from "react";
 import type {
   AdmissionDirection,
@@ -23,7 +23,7 @@ import {
   subjectNames,
   useAdmissionState,
 } from "@/entities/admissions";
-import { InstituteMark } from "@/entities/area";
+import { getInstitutePalette, InstituteMark } from "@/entities/area";
 import { EXTERNAL_LINKS, ROUTES } from "@/shared/config";
 import { pluralRu } from "@/shared/lib";
 import { ArrowRight } from "@/shared/ui/ArrowRight";
@@ -183,7 +183,13 @@ export function CohortSwitch({
 }
 
 /** Лицевая сторона калькулятора для внутренних экзаменов; на обороте — те же достижения. */
-export function InternalExamsInfo({ title = "Внутренние экзамены" }: { title?: string }) {
+export function InternalExamsInfo({
+  title = "Внутренние экзамены",
+  specialHref = ROUTES.special,
+}: {
+  title?: string;
+  specialHref?: string;
+}) {
   return (
     <div className={styles.examsFace}>
       <h2>{title}</h2>
@@ -194,7 +200,7 @@ export function InternalExamsInfo({ title = "Внутренние экзамен
         <li>Особые категории</li>
       </ul>
       <div className={styles.examsLinks}>
-        <Link href={ROUTES.special}>
+        <Link href={specialHref}>
           Все особые категории <ArrowRight />
         </Link>
         <a href={EXTERNAL_LINKS.admissionRules2026} className={styles.examsExternal}>
@@ -306,6 +312,13 @@ export function DirectionsShowcase({
           if (!first) return null;
           const groupStatus =
             activeState && hasComplete ? directionScoreChance(first, activeState, data) : null;
+          const contestPalette = showInstitute ? getInstitutePalette(first.inst) : undefined;
+          const contestVars = contestPalette
+            ? ({
+                "--showcase-contest-bg": `color-mix(in oklab, ${contestPalette.contestBg} 72%, #ffffff)`,
+                "--showcase-contest-shadow": `inset 0 0 0 1px ${contestPalette.contestRing}`,
+              } as CSSProperties)
+            : undefined;
 
           return (
             <div
@@ -314,6 +327,7 @@ export function DirectionsShowcase({
               data-tone={groupStatus?.tone}
               data-size={Math.min(groupedDirections.length, 3)}
               data-span={item.span >= 3 ? 3 : item.span}
+              style={contestVars}
             >
               <div className={styles.contestHeader}>
                 <div className={styles.contestLead}>

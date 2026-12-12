@@ -70,9 +70,9 @@
     background:
       linear-gradient(
         180deg,
-        rgb(255 255 255 / 66%) 0%,
-        rgb(255 255 255 / 62%) 46%,
-        rgb(255 255 255 / 88%) 78%,
+        rgb(255 255 255 / 76%) 0%,
+        rgb(255 255 255 / 78%) 48%,
+        rgb(255 255 255 / 93%) 78%,
         var(--color-surface) 100%
       ),
       url("/images/admissions/start.jpg") 12% 28% / cover no-repeat;

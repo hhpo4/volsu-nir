@@ -9,7 +9,7 @@
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr 0.8fr;
   gap: 28px;
-  padding-block: 40px 28px;
+  padding-block: 22px 28px;
 }
 
 .logo {
@@ -64,7 +64,7 @@
   .columns {
     grid-template-columns: 1.25fr 1fr 1fr 0.65fr;
     gap: 18px;
-    padding-block: 28px 20px;
+    padding-block: 18px 20px;
   }
 
   .logo {
@@ -76,7 +76,7 @@
   .columns {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
-    padding-block: 18px 14px;
+    padding-block: 12px 14px;
   }
 
   .identity .logo {
@@ -87,9 +87,25 @@
   .description,
   .address,
   .volsu,
-  .admissions,
+  .admissions .label,
   .contacts .label {
     display: none;
+  }
+
+  .admissions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 14px;
+    padding-top: 8px;
+    border-top: 1px solid color-mix(in oklab, var(--color-on-action) 14%, var(--color-deep-blue));
+  }
+
+  .admissions a {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    padding-block: 2px;
+    font-size: var(--text-small);
   }
 
   .contacts {

@@ -17,10 +17,13 @@ const CATEGORIES = [
 export function SpecialCategories() {
   return (
     <div>
-      <SectionLabel>особые категории</SectionLabel>
+      <SectionLabel>внутренние экзамены</SectionLabel>
       <SectionHeading size="compact" className={styles.heading}>
-        Кто сдаёт <HeadingAccent variant="marker">внутренние экзамены</HeadingAccent>
+        Особые <HeadingAccent variant="marker">категории</HeadingAccent>
       </SectionHeading>
+      <p className={styles.lead}>
+        Выпускники колледжей (по профилю) и вузов также сдают внутренние экзамены ВолГУ вместо ЕГЭ.
+      </p>
       <ul className={styles.list}>
         {CATEGORIES.map((title) => (
           <li key={title} className={styles.item}>
@@ -33,7 +36,7 @@ export function SpecialCategories() {
             href={EXTERNAL_LINKS.admissionRules2026}
             aria-label="Другие категории — в правилах приёма 2026"
           >
-            <span>Другие категории</span>
+            <span className={styles.itemLinkText}>Другие категории</span>
             <ExternalLinkIcon className={styles.externalIcon} />
           </a>
         </li>

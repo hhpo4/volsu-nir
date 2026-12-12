@@ -170,25 +170,23 @@ export function NavigatorPage({
           className={`${styles.sect} ${styles.results}`}
           id={SECTION_IDS.results}
         >
-          <div className="container">
-            {/* Кто может сдавать внутренние экзамены — до каталога, как и в карточке наверху. */}
-            {mode === "internal" && (
-              <div className={styles.specialCatalog} id={SECTION_IDS.special}>
-                <SpecialCategories />
-              </div>
-            )}
-            <Suspense fallback={null}>
-              <AdmissionResults
-                data={data}
-                state={mode === "ege" ? admissionState : undefined}
-                hasCompleteSet={hasCompleteSet}
-                hasPartialScores={mode === "ege" && enteredCount > 0 && !hasCompleteSet}
-                renderDirections={(props) => (
-                  <DirectionsShowcase {...props} data={data} collapsible />
-                )}
-              />
-            </Suspense>
-          </div>
+          {/* Кто может сдавать внутренние экзамены — до каталога, как и в карточке наверху. */}
+          {mode === "internal" && (
+            <div className={`container ${styles.specialCatalog}`} id={SECTION_IDS.special}>
+              <SpecialCategories />
+            </div>
+          )}
+          <Suspense fallback={null}>
+            <AdmissionResults
+              data={data}
+              state={mode === "ege" ? admissionState : undefined}
+              hasCompleteSet={hasCompleteSet}
+              hasPartialScores={mode === "ege" && enteredCount > 0 && !hasCompleteSet}
+              renderDirections={(props) => (
+                <DirectionsShowcase {...props} data={data} collapsible />
+              )}
+            />
+          </Suspense>
         </section>
       </div>
       <AdmissionsContacts scope="university" />
